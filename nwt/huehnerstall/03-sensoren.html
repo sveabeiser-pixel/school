@@ -64,7 +64,7 @@
       <div class="wb-section-break"></div>
     </section>
 
-    <section data-wb-page="2" data-wb-page-title="KY-015 anschließen">
+    <section data-wb-page="2" data-wb-page-title="KY-015 und DHT11 anschließen">
       <h1>KY-015 / DHT11 an den ESP32 anschließen</h1>
       <p>Beim Joy-it X40 verwendest du den KY-015. Das ist ein fertiges DHT11-Modul mit drei Anschlüssen. Das ist einfacher als ein nackter 4-Pin-DHT11, weil die Zusatzbeschaltung auf dem Modul bereits vorbereitet ist.</p>
 
@@ -99,6 +99,68 @@
         <div style="margin-top:12px"><div class="p2-col-title">Gelöst</div><div class="p2-solved" data-solved></div></div>
       </div>
       <div class="wb-section-break"></div>
+
+      <h2 id="dht11-vierpins">Alternative: Vierbeinigen DHT11 am ESP32 DevKit anschließen</h2>
+      <p>Dieser DHT11 sitzt <strong>nicht auf einer Modulplatine</strong>. Er misst dieselben Größen wie der KY-015, hat aber vier Beinchen und braucht einen externen Pull-up-Widerstand. Der folgende Aufbau nutzt einen ESP32 DevKit mit einem herausgeführten Anschluss <code>27</code> oder <code>IO27</code>. Bei anderen Boards vergleichst du die Pinbelegung und prüfst, ob der Pin frei ist.</p>
+      <ol>
+        <li><strong>Strom trennen:</strong> Zieh das USB-Kabel ab und trenne eine eventuell angeschlossene externe Versorgung. Halte den Sensor so, dass das blaue Gitter zu dir und die Beinchen nach unten zeigen. Zähle von links nach rechts.</li>
+        <li><strong>Sensor einsetzen:</strong> Stecke jedes Beinchen in eine eigene elektrisch getrennte Kontaktreihe. Verdrahte nach der Tabelle. Die Schaltung gilt für eine DHT11-Ausführung, deren Datenblatt <strong>3,3 V erlaubt</strong>.</li>
+      </ol>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Anschlussbelegung des vierbeinigen DHT11">
+        <table class="coop-comparison">
+          <thead><tr><th scope="col">DHT11-Pin von links</th><th scope="col">Anschluss am ESP32</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">1 · VDD (Versorgung)</th><td><code>3V3</code></td></tr>
+            <tr><th scope="row">2 · DATA (Daten)</th><td><code>GPIO27</code>, beschriftet mit <code>27</code> oder <code>IO27</code></td></tr>
+            <tr><th scope="row">3 · NC (unbelegt)</th><td>Frei lassen</td></tr>
+            <tr><th scope="row">4 · GND (Masse)</th><td><code>GND</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figure style="margin:1rem 0">
+        <svg viewBox="0 0 400 191" role="img" aria-labelledby="dht11-skizze-titel dht11-skizze-info" style="display:block;width:min(100%,460px);height:auto;margin:auto;background:#f8fafc;border-radius:8px">
+          <title id="dht11-skizze-titel">DHT11 von vorne: Anschluss an den ESP32 DevKit mit 3,3 Volt</title>
+          <desc id="dht11-skizze-info">Von links: Pin 1 an 3V3, Pin 2 an GPIO27, Pin 3 bleibt frei, Pin 4 an GND. Der 10-Kiloohm-Widerstand verbindet Pin 1 und Pin 2.</desc>
+          <rect x="42" y="12" width="316" height="79" rx="6" fill="#c9e7f7" stroke="#234a65" stroke-width="2"/>
+          <path d="M110 45h180m-180 8h180m-180 8h180" stroke="#356c90" stroke-width="3" stroke-linecap="round"/>
+          <g fill="#192f42" font-family="system-ui,sans-serif" font-size="16" text-anchor="middle">
+            <text x="200" y="34" font-weight="700">DHT11 · Vorderseite</text>
+            <text x="72" y="81">1</text><text x="157" y="81">2</text><text x="242" y="81">3</text><text x="327" y="81">4</text>
+          </g>
+          <g fill="none" stroke-width="3" stroke-linecap="round">
+            <path d="M72 91v65" stroke="#a02b29"/>
+            <path d="M157 91v65" stroke="#216984"/>
+            <path d="M242 91v22" stroke="#64748b" stroke-dasharray="4 5"/>
+            <path d="M327 91v65" stroke="#273848"/>
+            <path d="M72 131h19m47 0h19" stroke="#ad5521"/>
+          </g>
+          <rect x="91" y="124" width="47" height="14" rx="2" fill="#fee7c6" stroke="#ad5521" stroke-width="2"/>
+          <circle cx="72" cy="131" r="4" fill="#a02b29"/><circle cx="157" cy="131" r="4" fill="#216984"/>
+          <g fill="#192f42" font-family="system-ui,sans-serif" font-size="16" text-anchor="middle">
+            <text x="115" y="117">10 kΩ</text><text x="72" y="176">3V3</text><text x="157" y="176">GPIO27</text><text x="242" y="176">frei</text><text x="327" y="176">GND</text>
+          </g>
+        </svg>
+        <figcaption>Vorderansicht mit dem Gitter zu dir. Der Widerstand verbindet die Datenleitung mit 3V3; er liegt nicht in Reihe zwischen Sensor und GPIO27.</figcaption>
+      </figure>
+      <ol start="3">
+        <li><strong>Pull-up einsetzen:</strong> Stecke einen <strong>10-kΩ-Widerstand zwischen Pin 1 und Pin 2</strong>. Ein Ende kommt in dieselbe Kontaktreihe wie das 3V3-Kabel, das andere in dieselbe Reihe wie das Kabel zu GPIO27. Der Widerstand zieht die Datenleitung im Ruhezustand auf HIGH, wenn kein Teilnehmer sie auf LOW zieht.</li>
+        <li><strong>Testen:</strong> Kontrolliere die Verdrahtung und verwende für den ersten Test kurze Steckbrückenkabel. Schließe USB wieder an. Setze im Arduino-Sketch <code>#define DHTPIN 27</code> und belasse <code>#define DHTTYPE DHT11</code>. Prüfe die Werte im seriellen Monitor bei <strong>115200 Baud</strong>.</li>
+      </ol>
+      <div class="wb-callout">
+        <strong>Wenn dein DHT11 mindestens 3,5 V braucht</strong>
+        <p>Die Mindestspannung hängt von der Ausführung ab: Adafruit beschreibt den Versuch mit 3,3 V; ein Aosong-Handbuch nennt 3,5 V als Untergrenze, ein anderes erlaubt 3,3 V. Liefert der Sensor trotz korrekter Verdrahtung, kurzem Kabel und passendem Sketch keine Werte, prüfe das Datenblatt deines Exemplars.</p>
+        <p>Verwende für den 5-V-Aufbau einen <strong>bidirektionalen 3,3-V/5-V-Pegelwandler</strong>. Sensor-Pin 1 kommt an die geeignete 5-V-Versorgung, Pin 4 an die gemeinsame Masse von Sensor, Wandler und ESP32. Verbinde Sensor-Pin 2 mit einem Kanal auf der 5-V-Seite des Wandlers und GPIO27 mit dem zugehörigen Anschluss auf der 3,3-V-Seite. Versorge die Low-Seite des Wandlers mit 3,3 V, die High-Seite mit 5 V. Der Pull-up auf der Sensorseite führt an 5 V, der auf der ESP32-Seite an 3,3 V. Hat der Wandler passende Pull-ups eingebaut, brauchst du sie nicht zusätzlich. <strong>Verbinde die 5-V-Datenleitung niemals direkt mit GPIO27.</strong></p>
+      </div>
+      <div class="wb-section-break"></div>
+      <div data-wb-type="mcq">
+        <script type="application/json" class="wb-config">
+        {"id":"dht11_vierpins_check","title":"Check: Widerstand und Datenpin","hint":"Wähle pro Frage eine Antwort.","questions":[
+          {"text":"Wo steckst du den Pull-up im 3,3-V-Aufbau ein?","choices":[{"id":"a","label":"Zwischen Pin 1 (VDD) und Pin 2 (DATA)."},{"id":"b","label":"Zwischen Pin 2 (DATA) und Pin 4 (GND)."},{"id":"c","label":"In Reihe zwischen DATA und GPIO27."}],"correct":["a"],"explain":"Der Pull-up zieht die Datenleitung im Ruhezustand Richtung 3V3."},
+          {"text":"Der Sensor benötigt 5 V. Was schützt GPIO27?","choices":[{"id":"a","label":"DATA direkt mit GPIO27 verbinden und nur den Sensortyp ändern."},{"id":"b","label":"Einen bidirektionalen Pegelwandler verwenden: DATA auf die 5-V-Seite und GPIO27 auf die 3,3-V-Seite."},{"id":"c","label":"Pin 3 mit GPIO27 verbinden, damit die Spannung sinkt."}],"correct":["b"],"explain":"Der DHT11 und der ESP32 nutzen die Datenleitung abwechselnd. Der Wandler trennt die Spannungspegel in beiden Richtungen."}
+        ]}
+        </script>
+      </div>
+      <div class="wb-section-break"></div>
     </section>
 
     <section data-wb-page="3" data-wb-page-title="Bibliothek und Testprogramm">
@@ -114,6 +176,7 @@
       </ol>
 
       <h2>Einfachstes Testprogramm</h2>
+      <p>Der folgende Sketch nutzt beim KY-015 <code>DHTPIN 4</code>. Hast du stattdessen den vierbeinigen DHT11 an <code>GPIO27</code> angeschlossen, ändere nur <code>#define DHTPIN 4</code> zu <code>#define DHTPIN 27</code>. Der Sensortyp <code>DHT11</code> bleibt bei beiden Varianten gleich.</p>
       <pre><code>#include &lt;DHT.h&gt;
 
 #define DHTPIN 4
@@ -253,7 +316,7 @@ void loop() {
 
   delay(2000);
 }</code></pre>
-      <p><code>isnan(...)</code> prüft, ob ein Messwert keine gültige Zahl ist. Wenn die Fehlermeldung erscheint, prüfst du zuerst 3V3, GND, Signalpin und ob im Code wirklich GPIO 4 steht.</p>
+      <p><code>isnan(...)</code> prüft, ob ein Messwert keine gültige Zahl ist. Wenn die Fehlermeldung erscheint, prüfst du zuerst Versorgung, gemeinsame Masse und Signalpin. <code>DHTPIN</code> muss zum Aufbau passen: hier <code>4</code> für KY-015 oder <code>27</code> für den vierbeinigen DHT11. Prüfe bei der Steckbrettvariante auch den Pull-up zwischen Versorgung und Datenleitung.</p>
 
       <div class="wb-section-break"></div>
       <div data-wb-type="verify">
@@ -325,12 +388,14 @@ void loop() {
       </div>
       <div class="wb-section-break"></div>
 
-      <div class="wb-callout"><strong>Jetzt hast du das gelernt:</strong><p>Du kannst den KY-015/DHT11 am ESP32 anschließen, die passende Arduino-Bibliothek installieren, Temperatur und Luftfeuchtigkeit auslesen, ungültige Messwerte erkennen und aus Messwerten einfache Entscheidungen ableiten.</p></div>
+      <div class="wb-callout"><strong>Jetzt hast du das gelernt:</strong><p>Du kannst das KY-015-Modul oder den vierbeinigen DHT11 am ESP32 anschließen. Du passt den Datenpin im Sketch an den Aufbau an, liest Temperatur und Luftfeuchtigkeit aus und erkennst ungültige Messwerte.</p></div>
 
       <h2>Quellen &amp; Weiterforschen</h2>
       <ul>
         <li><a href="https://github.com/adafruit/DHT-sensor-library" target="_blank" rel="noopener">Adafruit: DHT sensor library</a></li>
         <li><a href="https://learn.adafruit.com/dht/using-a-dhtxx-sensor-with-arduino" target="_blank" rel="noopener">Adafruit Learning System: Using a DHTxx Sensor with Arduino</a></li>
+        <li><a href="https://learn.adafruit.com/dht/connecting-to-a-dhtxx-sensor">Adafruit: vierbeinige DHT-Sensoren anschließen</a></li>
+        <li>Aosong DHT11: <a href="https://aosong.com/userfiles/files/media/DHT11%E6%95%B0%E5%AD%97%E6%B8%A9%E6%B9%BF%E5%BA%A6%E4%BC%A0%E6%84%9F%E5%99%A8%E6%A8%A1%E5%9D%97.pdf">Herstellerdatenblatt mit 3,3 V Mindestspannung</a> und <a href="https://www.manualslib.com/manual/1553445/Aosong-Dht11.html?page=3#manual">Herstellerhandbuch mit 3,5 V Mindestspannung</a>.</li>
         <li><a href="https://github.com/adafruit/Adafruit_Sensor" target="_blank" rel="noopener">Adafruit: Unified Sensor Driver</a></li>
       </ul>
     </section>

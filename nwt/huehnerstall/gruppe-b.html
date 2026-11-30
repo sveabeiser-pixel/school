@@ -214,6 +214,8 @@ rpicam-vid -n -t 10000 -o test.h264</code></pre>
     <p><strong>Messwerte:</strong> Der Pi liest <code>GET /api/aktuell</code> lokal und sendet den letzten freigegebenen Datensatz als HTTPS-POST an <code>/api/publish</code> des freigegebenen Hosts. Die Homepage liest diesen Host, nicht den Pi. Verwende <a href="material/gruppe-a/veroeffentlichen.py" download>veroeffentlichen.py</a> und die <a href="gruppe-a.html#page-7">gemeinsame Einrichtungsanleitung</a>. Der Host braucht eine serverseitige Upload-Schnittstelle. Tailscale bleibt für berechtigte Projektgeräte und ersetzt keine öffentliche Hostinglösung.</p>
     <p><strong>Video:</strong> Keine direkte Weiterleitung des Kamera-Ports. Erst nach Freigabe von Bildausschnitt, Zugriff, Aufbewahrung und Bandbreite wird ein geeigneter Player oder Streamdienst angebunden. Wenn noch keine Freigabe vorliegt, bleibt die lokale Vorschau der Nachweis. Zeige bei Kameraausfall einen klaren Status, ohne gültige Messwerte auszublenden.</p>
     <div class="wb-section-break"></div>
+    <p><strong>Plattformoption:</strong> <a href="09-streaming-homepage.html#page-3">Twitch statt YouTube</a>, mit verschlüsseltem Ingest, getrenntem Videodienst und geplanter Unterbrechung beim Neustart nach 47 Stunden.</p>
+    <div class="wb-section-break"></div>
     <div data-p2 class="p2" data-p2-id="groupb_wege" data-p2-title="Datenweg und Zugriffsbereich">
       <p class="p2-hint">Verbinde die jeweils passende Aussage.</p>
       <div class="p2-banks">

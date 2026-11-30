@@ -42,13 +42,13 @@ Automatisch erzeugt mit `node scripts/sync-index-musterloesungen.cjs`.
 | [Arduino-Wiederholung: Systemcheck, Ablaufspuren und Fehlerlabor](nwt/arduino-wiederholung.html) | [Musterlösung](nwt/arduino-wiederholung-wasserzeichen52.html) |
 | [1. Systemaufbau, Sicherheit und Datenschutz](nwt/huehnerstall/01-systemaufbau.html) | [Musterlösung](nwt/huehnerstall/01-systemaufbau-kiesel83.html) |
 | [2. ESP32: Board, Pins und Programmierung](nwt/huehnerstall/02-esp32.html) | [Musterlösung](nwt/huehnerstall/02-esp32-segel47.html) |
-| [3. KY-015: Temperatur und Luftfeuchtigkeit messen](nwt/huehnerstall/03-sensoren.html) | [Musterlösung](nwt/huehnerstall/03-sensoren-mosaik92.html) |
+| [3. KY-015 und vierbeiniger DHT11: Temperatur und Luftfeuchtigkeit messen](nwt/huehnerstall/03-sensoren.html) | [Musterlösung](nwt/huehnerstall/03-sensoren-mosaik92.html) |
 | [4. KY-018: LDR, Spannungsteiler und ADC](nwt/huehnerstall/04-ldr-adc.html) | [Musterlösung](nwt/huehnerstall/04-ldr-adc-koffer61.html) |
 | [5. Messfehler, Datenqualität und Auswertung](nwt/huehnerstall/05-messdaten.html) | [Musterlösung](nwt/huehnerstall/05-messdaten-tulpe28.html) |
-| [6. WLAN, IP, HTTP und ESP32-Webserver](nwt/huehnerstall/06-netzwerk-http.html) | [Musterlösung](nwt/huehnerstall/06-netzwerk-http-bogen75.html) |
+| [6. Schul-WLAN einrichten: ALKS ESP32, Raspberry Pi, HTTP und API-Schlüssel](nwt/huehnerstall/06-netzwerk-http.html) | [Musterlösung](nwt/huehnerstall/06-netzwerk-http-bogen75.html) |
 | [7. Raspberry Pi: Hardware, Linux und SSH](nwt/huehnerstall/07-pi-linux.html) | [Musterlösung](nwt/huehnerstall/07-pi-linux-prisma39.html) |
 | [8. Kamera: NoIR, Infrarot und Bildaufnahme](nwt/huehnerstall/08-kamera-noir.html) | [Musterlösung](nwt/huehnerstall/08-kamera-noir-feder86.html) |
-| [9. Video, Streaming und eigene Homepage](nwt/huehnerstall/09-streaming-homepage.html) | [Musterlösung](nwt/huehnerstall/09-streaming-homepage-vase53.html) |
+| [9. Video, Twitch als Streaming-Option und Schulhomepage](nwt/huehnerstall/09-streaming-homepage.html) | [Musterlösung](nwt/huehnerstall/09-streaming-homepage-vase53.html) |
 | [10. Ausfallsicherheit, Abnahme und Projektreflexion](nwt/huehnerstall/10-ausfallsicherheit-abgabe.html) | [Musterlösung](nwt/huehnerstall/10-ausfallsicherheit-abgabe-wolke19.html) |
 | [Gruppe A: ESP32, Flask-API, CSV, Temperaturdiagramm und Homepage](nwt/huehnerstall/gruppe-a.html) | [Musterlösung](nwt/huehnerstall/gruppe-a-anker64.html) |
 | [Gruppe B: Raspberry Pi, Flask-API, Testhomepage, Autostart und Kamera](nwt/huehnerstall/gruppe-b.html) | [Musterlösung](nwt/huehnerstall/gruppe-b-laterne97.html) |
