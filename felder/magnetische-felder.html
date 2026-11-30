@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Magnetische Felder 1: Grundlagen</title>
   <link rel="stylesheet" href="../assets/allgemeines_format.css">
-  <link rel="stylesheet" href="../assets/felder-simulations.css?v=20261123-lorentz-indizes">
+  <link rel="stylesheet" href="../assets/felder-simulations.css?v=20261130-leiterschleife">
   <style>
     .wb-book .mf-grid[data-course-media="paired"]{display:grid;grid-template-columns:minmax(180px,300px) minmax(0,1fr);gap:22px;align-items:center!important;margin:18px 0}
     .wb-book .mf-grid[data-course-media="paired"]>*{min-width:0;align-self:center!important}
@@ -518,6 +518,28 @@
 
     <aside class="mf-image-note" id="mf1-image-note-9"><p>Drahtrahmen im Magnetfeld: Nur die passende Leiterseite liefert die messbare Kraft.</p></aside>
     </div>
+    <div class="wb-section-break"></div>
+    <h2>Simulation: Leiterschleife als Spannungsquelle</h2>
+    <p>Im Bild oben gibt eine äußere Quelle die Stromrichtung vor. In der Simulation gibt es keine Batterie. Stattdessen bewegst du den Rahmen relativ zum Feld. Beim Ein- und Austritt ändert sich die vom Feld durchsetzte Fläche; bei einer Drehung ändert sich ihre Ausrichtung. In beiden Fällen entsteht eine <strong>Induktionsspannung</strong>.</p>
+    <p>Die Messung vergleicht das Potenzial von <strong>A mit B</strong>. Ist der Kreis offen, zeigt die Simulation nur die Ladungstrennung an den Klemmen. Ist er über eine Last geschlossen, zeigen blaue Punkte und Pfeile die Elektronenbewegung. Die technische Stromrichtung ist dazu entgegengesetzt. Der Drahtwiderstand und die Trägheit des Stroms werden im Modell vernachlässigt.</p>
+    <div class="field-sim-card" data-field-sim="loop-voltage" data-wb-simulation></div>
+    <p class="mf-mini">Der Rahmen ist 12 cm breit und 10 cm hoch. Der Zeitregler wählt eine Momentaufnahme des Versuchs. Die Drehung ist in Schrägansicht dargestellt. Bei 0° steht die Rahmenfläche senkrecht zu den Feldlinien.</p>
+    <div class="wb-section-break"></div>
+    <div data-wb-type="heftaufgabe">
+      <script class="wb-config" type="application/json">
+      {
+        "id":"mf_loop_voltage_heft",
+        "title":"Mini-Aufgaben: Spannung und Elektronenfluss",
+        "hint":"Lass die Starteinstellungen für B und die Feldrichtung unverändert. Nutze den Zeitregler für die Vergleiche.",
+        "tasks":[
+          {"prompt":"Vergleiche die Spannung und die Elektronenrichtung beim Eintritt, bei ganz eingetauchtem Rahmen und beim Austritt.","hint":"Verfolge, wie viel Rahmenfläche im blauen Bereich liegt. Ändert sie sich gerade, oder bleibt sie gleich?"},
+          {"prompt":"Wähle einen Zeitpunkt mitten im Eintritt. Öffne den Kreis und vergleiche Spannung, Polung und Elektronenbewegung mit dem geschlossenen Aufbau.","hint":"Unterscheide Ladungstrennung an zwei Klemmen von einem dauerhaften Umlauf der Elektronen."},
+          {"prompt":"Wechsle zu „Drehen“. Vergleiche die Spannung bei 0°, 90°, 180° und 270°. Begründe, wann die Elektronen ihre Flussrichtung wechseln.","hint":"Achte auf die Änderung des magnetischen Flusses, nicht nur darauf, wie viel Fläche das Feld gerade senkrecht durchsetzt."}
+        ]
+      }
+      </script>
+    </div>
+    <div class="wb-section-break"></div>
     <div class="mf-details">
         <p>Für jedes Magnetfeld ist der Quotient aus Kraft, Stromstärke und wirksamer Leiterlänge konstant. Je größer dieser Quotient ist, desto stärker ist das Magnetfeld.</p>
         <div class="wb-callout">
@@ -818,7 +840,7 @@
 </div>
 <script src="../assets/wb-webhook-loader.js"></script>
 <script src="../assets/allgemeines_format.js"></script>
-<script src="../assets/felder-simulations.js?v=20261123-lorentz-direkt"></script>
+<script src="../assets/felder-simulations.js?v=20261130-leiterschleife"></script>
 <script>SBBook.autoMount();SBBlocks.autoMount();SBLibrary.autoMountAll();FieldSim.mountAll();</script>
 </body>
 </html>

@@ -9,6 +9,32 @@
 .field-sim-controls select:focus{outline:3px solid rgba(37,99,235,.18);border-color:#2563eb}
 .field-sim-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;font-size:13px;color:var(--wb-muted,#6b7280);white-space:pre-wrap;margin-top:8px}
 .field-sim-note{border-left:5px solid #2563eb;background:rgba(37,99,235,.08);padding:12px;border-radius:8px;margin-top:14px}
+[data-field-sim="loop-voltage"]{border-radius:8px;box-shadow:none}
+.loop-voltage-toolbar,.loop-voltage-modes{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.loop-voltage-toolbar{justify-content:space-between;padding:0 0 12px;border-bottom:1px solid var(--wb-line,#d8e1e9)}
+.loop-voltage-modes .wb-btn,.loop-voltage-playback .wb-btn{min-height:44px;font-size:.88rem;padding:8px 12px}
+.loop-voltage-parameters,.loop-voltage-stage{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;margin:14px 0;align-items:start}
+.loop-voltage-parameters label,.loop-voltage-playback label{display:block;min-width:0;font-size:.88rem;font-weight:750}
+.loop-voltage-parameters output{font-weight:600;color:var(--wb-muted,#475569);white-space:nowrap}
+[data-field-sim="loop-voltage"] input[type="range"]{width:100%;display:block;min-height:32px;accent-color:#1763bc}
+.loop-voltage-switch,.loop-voltage-parameters .loop-voltage-switch{display:flex;align-items:center;gap:7px;min-height:42px;font-size:.88rem;font-weight:750}
+.loop-voltage-switch input{width:18px;height:18px;flex-shrink:0;accent-color:#1763bc}
+.loop-voltage-scene,.loop-voltage-graph{display:block;width:100%;box-sizing:border-box;border:1px solid #cbd8e2;border-radius:6px;background:#f8fbfd;color:#162b3a;font-family:system-ui,sans-serif}
+.loop-voltage-scene{aspect-ratio:420/392;max-width:430px;margin:auto}
+.loop-voltage-scene [data-role^="terminal-"]{font-size:18px;font-weight:800;fill:#243444}
+.loop-voltage-graph{aspect-ratio:400/175}
+.loop-voltage-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin:6px 0 0;font-size:.82rem;color:var(--wb-muted,#475569)}
+.loop-voltage-legend i{display:inline-block;width:.62em;height:.62em;border-radius:50%;background:#1763bc;margin-right:3px}
+.loop-voltage-legend span+span i{border-radius:1px;background:#9a4c18}
+.loop-voltage-meters dl{margin:0;display:grid;grid-template-columns:1fr;gap:0}
+.loop-voltage-meters dl div{padding:7px 0;border-bottom:1px solid var(--wb-line,#d8e1e9)}
+.loop-voltage-meters dt{font-size:.82rem;color:var(--wb-muted,#475569)}
+.loop-voltage-meters dd{margin:3px 0 0;font-weight:800;font-size:1rem;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.loop-voltage-meters dd[data-role="voltage"]{font-size:1.4rem}
+.loop-voltage-meters p[data-role="status"]{font-size:.9rem;line-height:1.45;min-height:3em;margin:10px 0}
+.loop-voltage-playback{margin-top:12px;padding-top:10px;border-top:1px solid var(--wb-line,#d8e1e9)}
+@media(max-width:1050px){.loop-voltage-stage{grid-template-columns:1fr}}
+@media(max-width:460px){.loop-voltage-parameters{grid-template-columns:1fr;gap:6px}}
 [data-field-sim^="lorentz-"]{border-radius:8px;box-shadow:none}
 .lorentz-grid{grid-template-columns:minmax(220px,.65fr) minmax(0,1.35fr);gap:22px}
 .lorentz-grid .field-sim-controls label{font-size:.88rem;margin-top:12px}
