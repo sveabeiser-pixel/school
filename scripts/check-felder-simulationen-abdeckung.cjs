@@ -23,8 +23,66 @@ async function main() {
       const lessons = rows.filter(row => !row.solution && row.file !== 'felder-simulationen.html');
       return types.map(type => ({ type, lessons: lessons.flatMap(lesson => lesson.simulations.filter(sim => sim.type === type).map(sim => ({ file: lesson.file, page: sim.page }))) }));
     }, sources);
-    assert.equal(coverage.length, 13);
+    assert.equal(coverage.length, 14);
     assert.deepEqual(coverage.filter(row => !row.lessons.length), [], 'Missing simulation in field lessons');
+    const framePages = [
+      ['felder/magnetische-felder.html', 7, 1440],
+      ['felder/felder-simulationen.html', 3, 390],
+      ['felder/felder-simulationen.html', 3, 320]
+    ];
+    await page.route('https://**/*', route => route.abort());
+    for (const [file, number, width] of framePages) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(pathToFileURL(path.join(root, file)).href + '#page-' + number, { waitUntil: 'domcontentloaded' });
+      const frame = page.locator(`section[data-wb-page="${number}"] [data-field-sim="loop-force"]`);
+      await frame.waitFor();
+      const role = name => frame.locator(`[data-role="${name}"]`);
+      const set = (name, value) => role(name).fill(String(value));
+      const forceY = () => role('force').locator('line').getAttribute('y2').then(Number);
+      if (width < 500) await page.locator('.wb-hamburger').click();
+      await page.locator(`.wb-page-list [data-wb-page="${number}"] .wb-nav-sim-badge`).waitFor();
+      if (width < 500) await page.locator('.wb-page-list [data-wb-page="' + number + '"]').first().click();
+      if (number === 3) {
+        assert.ok(await frame.evaluate(node => Boolean(node.compareDocumentPosition(
+          node.closest('section').querySelector('[data-field-sim="magnetic-trajectory"]')
+        ) & Node.DOCUMENT_POSITION_FOLLOWING)));
+      }
+      await role('reverse-current').uncheck();
+      await set('b', 100);
+      await set('i', 2);
+      await set('s', 10);
+      assert.equal(await role('force-value').innerText(), '20 mN');
+      const initialY = await forceY();
+      assert.ok(initialY > 212);
+      const initialMarks = await role('field-marks').locator('circle').count();
+      const initialWire = await role('wire').getAttribute('d');
+      await set('i', 4);
+      assert.equal(await role('force-value').innerText(), '40 mN');
+      assert.ok(await forceY() > initialY);
+      await role('reverse-current').check();
+      assert.ok(await forceY() < 212);
+      assert.equal(await role('force-value').innerText(), '40 mN');
+      await set('b', 0);
+      assert.equal(await role('force-value').innerText(), '0 mN');
+      assert.ok(await role('force').isHidden());
+      assert.equal(await role('field-marks').locator('circle').count(), 0);
+      assert.ok(await role('electron-left').evaluate(node => getComputedStyle(node).display !== 'none'));
+      await set('i', 2);
+      await set('b', 50);
+      assert.ok(await role('field-marks').locator('circle').count() < initialMarks);
+      assert.equal(await role('force-value').innerText(), '10 mN');
+      await set('s', 20);
+      assert.equal(await role('force-value').innerText(), '20 mN');
+      assert.notEqual(await role('wire').getAttribute('d'), initialWire);
+      assert.ok(await frame.evaluate(node =>
+        [...node.querySelectorAll('svg,input,.loop-force-readout')].every(element => {
+          const box = element.getBoundingClientRect();
+          return box.left >= 0 && box.right <= innerWidth + 1;
+        })
+      ));
+      await frame.screenshot({path: path.join(output, `rahmenkraft-${width}.png`)});
+    }
+    await page.setViewportSize({ width: 1440, height: 1000 });
     const markupModes = await page.evaluate(sources => {
       const modes = file => [...new DOMParser().parseFromString(sources.find(s => s.file === file).html, 'text/html').querySelectorAll('[data-field-sim="induction-lab"] [data-role="mode"] option')].map(n => n.value);
       return { overview: modes('felder-simulationen.html'), lesson: modes('induktion.html') };
@@ -66,12 +124,12 @@ async function main() {
       results.push({ mode, original, doubled, reversed });
     }
     await lab.locator('[data-role="reset"]').click();
-    const fields = page.locator('section[data-wb-page="6"] textarea');
-    assert.equal(await fields.count(), 4);
-    await fields.first().fill('Beobachtung: Die Spannung ist bei konstantem Fluss null.');
-    await page.reload({ waitUntil: 'domcontentloaded' });
-    await page.locator('.wb-page-list [data-wb-page="6"]').evaluate(node => node.click());
-    assert.match(await fields.first().inputValue(), /konstantem Fluss/);
+    const tasks = page.locator('section[data-wb-page="6"] .wb-heft-task');
+    assert.equal(await tasks.count(), 4);
+    const tip = tasks.first().locator('.wb-heft-tip');
+    await tip.locator('summary').click();
+    assert.equal(await tip.evaluate(node => node.open), true);
+    assert.match(await tip.locator('p').innerText(), /vom Feld durchsetzte/);
 
     for (const width of [1440, 820, 390, 320]) {
       await page.setViewportSize({ width, height: 1000 });

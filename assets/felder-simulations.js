@@ -2622,270 +2622,143 @@
     draw();
   }
 
-  function initLoopVoltageSim(root) {
-    if (find(root, "loop")) return;
+  function initLoopForceSim(root) {
     root.innerHTML = `
-      <div class="loop-voltage-toolbar">
-        <div class="loop-voltage-modes" role="group" aria-label="Bewegungsart">
-          <button class="wb-btn primary" type="button" data-role="translate" aria-pressed="true">Hinein und heraus</button>
-          <button class="wb-btn" type="button" data-role="rotate" aria-pressed="false">Drehen</button>
+      <div class="field-sim-grid">
+        <div class="field-sim-controls">
+          <label>Magnetische Flussdichte <i>B</i>: <output data-role="b-value"></output>
+            <input data-role="b" type="range" min="0" max="200" value="100" step="5">
+          </label>
+          <label>Stromstärke <i>I</i>: <output data-role="i-value"></output>
+            <input data-role="i" type="range" min="0" max="4" value="2" step="0.1">
+          </label>
+          <label>Wirksame Leiterlänge <i>s</i>: <output data-role="s-value"></output>
+            <input data-role="s" type="range" min="4" max="20" value="10" step="1">
+          </label>
+          <label class="loop-force-switch"><input data-role="reverse-current" type="checkbox"> Stromrichtung umkehren</label>
         </div>
-        <label class="loop-voltage-switch"><input type="checkbox" data-role="closed" checked> Mit Last geschlossen</label>
-      </div>
-      <div class="loop-voltage-parameters">
-        <label>Magnetische Flussdichte B <output data-role="field-value"></output><input data-role="field" type="range" min="0" max="200" step="5" value="100"></label>
-        <label><span data-role="speed-label">Geschwindigkeit v</span> <output data-role="speed-value"></output><input data-role="speed" type="range" min="5" max="30" value="20"></label>
-        <label class="loop-voltage-switch"><input type="checkbox" data-role="reverse"> Magnetfeld umkehren</label>
-      </div>
-      <div class="loop-voltage-stage">
-        <div>
-          <svg class="loop-voltage-scene" viewBox="0 0 420 392" role="img" aria-label="Bewegte Leiterschleife mit den Messklemmen A und B und blauen Elektronen">
-            <rect data-role="field-zone" x="16" width="388" rx="5" fill="#e1effd"/>
-            <g data-role="symbols" fill="#3c77a7" text-anchor="middle" font-size="17" aria-hidden="true"></g>
-            <path data-role="axis" stroke="#6e8190" stroke-width="1.5" stroke-dasharray="5 6" fill="none"/>
-            <path data-role="loop" stroke="#243444" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-            <path data-role="load" stroke="#9a4c18" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-            <g data-role="electrons" fill="#1763bc" stroke="#fff" stroke-width="1.4"></g>
-            <path data-role="flow-arrows" fill="#1763bc"/>
-            <g data-role="terminal-a"><circle r="6.5" fill="#fff" stroke="#243444" stroke-width="2"/><text x="-12" y="-14" text-anchor="end">A</text><text data-role="polarity-a" y="-14" text-anchor="middle"></text></g>
-            <g data-role="terminal-b"><circle r="6.5" fill="#fff" stroke="#243444" stroke-width="2"/><text x="12" y="-14">B</text><text data-role="polarity-b" y="-14" text-anchor="middle"></text></g>
-            <g data-role="charge" fill="#1763bc" stroke="#fff" stroke-width="1"><circle cx="-5" cy="4" r="3.5"/><circle cx="4" cy="4" r="3.5"/><circle cy="9" r="3.5"/></g>
-            <text data-role="field-symbol" x="27" fill="#17476d" font-size="17" font-weight="700"></text>
+        <div class="loop-force-stage">
+          <svg class="loop-force-scene" viewBox="0 0 440 344" role="img" aria-label="Feststehender Drahtrahmen, dessen unterer Teil im Magnetfeld liegt. Blaue Pfeile zeigen die Elektronenrichtung, der rote Pfeil zeigt die resultierende Kraft.">
+            <rect data-role="field" x="10" y="106" width="420" height="228" rx="4" fill="#dbeaf8"/>
+            <g data-role="field-marks" fill="none" stroke="#719ac2" stroke-width="1.2"></g>
+            <text data-role="field-label" x="23" y="128" fill="#25476c" font-size="16" font-weight="650">B ins Blatt</text>
+            <path data-role="wire" fill="none" stroke="#263844" stroke-width="4" stroke-linejoin="round"/>
+            <g stroke="#263844" stroke-width="3" stroke-linecap="round">
+              <line data-role="battery-left" x1="210" x2="210" y1="39" y2="49"/>
+              <line data-role="battery-right" x1="230" x2="230" y1="34" y2="54"/>
+            </g>
+            <g fill="#263844" font-size="19" font-weight="700" text-anchor="middle">
+              <text data-role="polarity-left" x="200" y="28">−</text>
+              <text data-role="polarity-right" x="240" y="28">+</text>
+            </g>
+            <g fill="#1660a6" stroke="#1660a6">
+              <g data-role="electron-left"><line stroke-width="3"/><polygon stroke="none"/></g>
+              <g data-role="electron-right"><line stroke-width="3"/><polygon stroke="none"/></g>
+            </g>
+            <g fill="#4a5560" stroke="#4a5560">
+              <g data-role="side-left"><line stroke-width="2.5"/><polygon stroke="none"/></g>
+              <g data-role="side-right"><line stroke-width="2.5"/><polygon stroke="none"/></g>
+            </g>
+            <text data-role="length-label" x="220" y="198" fill="#263844" font-size="19" font-style="italic" text-anchor="middle">s</text>
+            <g data-role="force" fill="#ac351f" stroke="#ac351f">
+              <line stroke-width="4" stroke-linecap="round"/><polygon stroke="none"/>
+            </g>
+            <text data-role="force-label" x="232" fill="#ac351f" font-size="19" font-weight="800" font-style="italic">F</text>
           </svg>
-          <div class="loop-voltage-legend"><span><i></i> Elektronen</span><span><i></i> Last</span></div>
+          <div class="loop-force-legend"><span>Blau: Elektronenrichtung</span><span>Grau: Seitenkräfte</span><span>Rot: resultierende Kraft</span></div>
+          <p class="loop-force-readout">F = B · I · s = <strong data-role="force-value"></strong> <span data-role="direction"></span></p>
         </div>
-        <div class="loop-voltage-meters">
-          <dl><div><dt>Spannung U<sub>AB</sub> = V<sub>A</sub> − V<sub>B</sub></dt><dd data-role="voltage"></dd></div>
-              <div><dt>Messzeitpunkt</dt><dd data-role="moment"></dd></div></dl>
-          <p data-role="status"></p>
-          <svg class="loop-voltage-graph" viewBox="0 0 400 175" role="img" aria-label="Spannungs-Zeit-Diagramm mit Markierung des aktuellen Messzeitpunkts">
-            <path d="M58 29V139H382 M58 84H382" fill="none" stroke="#98a8b8" stroke-width="1.4"/>
-            <g fill="#273e51" font-size="14"><text x="14" y="20">mV</text><text x="48" y="89" text-anchor="end">0</text><text x="48" y="44" text-anchor="end" data-role="graph-high"></text><text x="48" y="134" text-anchor="end" data-role="graph-low"></text><text x="58" y="160">0</text><text x="382" y="160" text-anchor="end" data-role="graph-time"></text></g>
-            <path data-role="graph-line" fill="none" stroke="#b7480f" stroke-width="2.7" stroke-linejoin="round"/>
-            <path data-role="graph-cursor" fill="none" stroke="#1f354a" stroke-width="1.5" stroke-dasharray="4 4"/>
-            <circle data-role="graph-point" r="4.5" fill="#b7480f" stroke="#fff" stroke-width="1.4"/>
-          </svg>
-        </div>
-      </div>
-      <div class="loop-voltage-playback">
-        <label>Messzeitpunkt<input data-role="progress" type="range" min="0" max="1000" value="0"></label>
-        <div class="wb-row"><button class="wb-btn primary" type="button" data-role="play">Start</button><button class="wb-btn" type="button" data-role="reset">Zurücksetzen</button></div>
       </div>`;
 
-    const nodes = Object.fromEntries([...root.querySelectorAll("[data-role]")].map(el => [el.dataset.role, el]));
-    const svg = "http://www.w3.org/2000/svg";
-    const width = 0.12;
-    const height = 0.10;
-    const scale = 800;
-    const startY = 72;
-    const fieldTop = 125;
-    const fieldBottom = 269;
-    const distance = 0.34;
-    const halfHeight = height * scale / 2;
-    const halfWidth = width * scale / 2;
-    const changes = [fieldTop - halfHeight, fieldTop + halfHeight, fieldBottom - halfHeight, fieldBottom + halfHeight]
-      .map(y => (y - startY) / (distance * scale));
-    const corners = [[-22, -halfHeight], [-halfWidth, -halfHeight], [-halfWidth, halfHeight],
-      [halfWidth, halfHeight], [halfWidth, -halfHeight], [22, -halfHeight]];
-    const bridge = [corners[5], [12, -halfHeight], [8, -halfHeight - 5], [4, -halfHeight + 5],
-      [0, -halfHeight - 5], [-4, -halfHeight + 5], [-8, -halfHeight - 5], [-12, -halfHeight], corners[0]];
-    const track = corners.concat(bridge.slice(1));
-    const lengths = track.slice(1).map(([x,y], i) => Math.hypot(x - track[i][0], y - track[i][1]));
-    const perimeter = lengths.reduce((sum, length) => sum + length, 0);
-    const particles = Array.from({length: 17}, () => {
-      const dot = document.createElementNS(svg, "circle");
-      dot.setAttribute("r", "4.1");
-      nodes.electrons.appendChild(dot);
-      return dot;
-    });
-    const phases = ["Außerhalb", "Eintritt ins Feld", "Ganz im Feld", "Austritt aus dem Feld", "Außerhalb"];
-    let mode = "translate", phase = 0, drift = 0, running = false, frame = 0, lastTime = null;
-    let fieldKey = "", graphKey = "";
+    var bInput = find(root, "b");
+    var iInput = find(root, "i");
+    var sInput = find(root, "s");
+    var reverse = find(root, "reverse-current");
+    var fieldMarks = find(root, "field-marks");
+    var previousB;
 
-    function model() {
-      const B = Number(nodes.field.value) / 1000 * (nodes.reverse.checked ? 1 : -1);
-      const speed = Number(nodes.speed.value) / 100;
-      const omega = 2 * Math.PI * speed;
-      const rotating = mode === "rotate";
-      const peak = Math.abs(B) * width * (rotating ? height * omega : speed);
-      return {B, speed, omega, rotating, peak, duration: rotating ? 1 / speed : distance / speed};
+    function vector(role, x, y, dx, dy) {
+      var group = find(root, role);
+      var length = Math.hypot(dx, dy);
+      group.style.display = length ? "" : "none";
+      if (!length) return;
+      var line = group.querySelector("line");
+      var tipX = x + dx;
+      var tipY = y + dy;
+      var ux = dx / length;
+      var uy = dy / length;
+      var head = Math.min(9, length * 0.55);
+      var baseX = tipX - head * ux;
+      var baseY = tipY - head * uy;
+      line.setAttribute("x1", x);
+      line.setAttribute("y1", y);
+      line.setAttribute("x2", baseX);
+      line.setAttribute("y2", baseY);
+      group.querySelector("polygon").setAttribute("points",
+        tipX + "," + tipY + " " + (baseX - 0.6 * head * uy) + "," + (baseY + 0.6 * head * ux) +
+        " " + (baseX + 0.6 * head * uy) + "," + (baseY - 0.6 * head * ux));
     }
 
-    // The path through the wire from A to B is counterclockwise at zero angle.
-    // The open terminal voltage V_A - V_B has the opposite sign to the emf along that path.
-    function voltageAt(p, m) {
-      if (m.rotating) return -m.B * width * height * m.omega * Math.sin(p * 2 * Math.PI);
-      const sign = p >= changes[0] && p < changes[1] ? 1 : p >= changes[2] && p < changes[3] ? -1 : 0;
-      return m.B * width * m.speed * sign;
-    }
-
-    function project([x,y], angle, cy) {
-      const depth = x * Math.sin(angle);
-      return [210 + x * Math.cos(angle) + depth * 0.38, cy + y + depth * 0.48];
-    }
-
-    function pathThrough(points, angle, cy) {
-      return points.map((point, i) => (i ? "L" : "M") + project(point, angle, cy).join(" ")).join(" ");
-    }
-
-    function dotAt(offset) {
-      let s = ((offset % 1 + 1) % 1) * perimeter;
-      let i = 0;
-      while (i < lengths.length - 1 && s > lengths[i]) s -= lengths[i++];
-      const t = s / lengths[i];
-      return [track[i][0] + (track[i+1][0] - track[i][0]) * t, track[i][1] + (track[i+1][1] - track[i][1]) * t];
-    }
-
-    function drawField(m) {
-      const key = mode + ":" + m.B;
-      if (key === fieldKey) return;
-      fieldKey = key;
-      const top = m.rotating ? 46 : fieldTop;
-      const bottom = m.rotating ? 353 : fieldBottom;
-      nodes["field-zone"].setAttribute("y", top);
-      nodes["field-zone"].setAttribute("height", bottom - top);
-      nodes["field-zone"].setAttribute("opacity", m.B ? "1" : "0");
-      nodes["field-symbol"].setAttribute("y", top + 23);
-      const glyph = m.B < 0 ? "⊗" : "⊙";
-      nodes["field-symbol"].textContent = m.B ? "B " + glyph : "B = 0";
-      const marks = [];
-      const step = 49 - Math.abs(m.B) * 100;
-      if (m.B) for (let y = top + 47; y < bottom - 8; y += step) {
-        for (let x = 39; x <= 388; x += step) marks.push(`<text x="${x}" y="${y}">${glyph}</text>`);
-      }
-      nodes.symbols.innerHTML = marks.join("");
-      nodes.axis.setAttribute("d", m.rotating ? "M210 89V305" : "");
-    }
-
-    function drawGraph(m, voltage) {
-      const key = mode + ":" + m.B + ":" + m.speed;
-      const x = p => 58 + 324 * p;
-      const y = u => 84 - 44 * u / (m.peak || 1);
-      if (key !== graphKey) {
-        graphKey = key;
-        const points = [];
-        if (m.rotating) {
-          for (let i = 0; i <= 160; i++) points.push([i / 160, voltageAt(i / 160, m)]);
-        } else {
-          const edges = [0, ...changes, 1];
-          for (let i = 0; i < edges.length - 1; i++) {
-            const u = voltageAt((edges[i] + edges[i + 1]) / 2, m);
-            points.push([edges[i],u],[edges[i+1],u]);
-          }
+    function renderField(b) {
+      if (b === previousB) return;
+      previousB = b;
+      find(root, "field").style.display = b ? "" : "none";
+      find(root, "field-label").textContent = b ? "B ins Blatt" : "B = 0";
+      var count = b ? Math.round(4 + 8 * Math.sqrt(b / 200)) : 0;
+      var rows = Math.round(count / 2);
+      var marks = "";
+      for (var row = 0; row < rows; row++) {
+        for (var col = 0; col < count; col++) {
+          var x = 25 + (col + 0.5) * 390 / count;
+          var y = 139 + (row + 0.5) * 190 / rows;
+          marks += `<circle cx="${x}" cy="${y}" r="6"/><path d="M${x - 3.5} ${y - 3.5}l7 7m0 -7l-7 7"/>`;
         }
-        nodes["graph-line"].setAttribute("d", points.map(([p,u],i) => (i ? "L" : "M") + x(p) + " " + y(u)).join(" "));
-        nodes["graph-high"].textContent = m.peak ? "+" + formatNumber(m.peak * 1000, 1) : "";
-        nodes["graph-low"].textContent = m.peak ? "−" + formatNumber(m.peak * 1000, 1) : "";
-        nodes["graph-time"].textContent = formatNumber(m.duration, 2) + " s";
       }
-      const cx = x(phase);
-      nodes["graph-cursor"].setAttribute("d", `M${cx} 29V139`);
-      nodes["graph-point"].setAttribute("cx", cx);
-      nodes["graph-point"].setAttribute("cy", y(voltage));
+      fieldMarks.innerHTML = marks;
     }
 
-    function draw() {
-      const m = model();
-      const closed = nodes.closed.checked;
-      const raw = voltageAt(phase, m);
-      const u = Math.abs(raw) < 1e-9 ? 0 : raw;
-      const angle = m.rotating ? phase * 2 * Math.PI : 0;
-      const cy = m.rotating ? 197 : startY + phase * distance * scale;
-      const direction = u < 0 ? "B → A im Draht" : "A → B im Draht";
-      drawField(m);
-      nodes.loop.setAttribute("d", pathThrough(corners, angle, cy));
-      nodes.load.setAttribute("d", closed ? pathThrough(bridge, angle, cy) : "");
-      [["a", corners[0], u], ["b", corners[5], -u]].forEach(([which, point, sign]) => {
-        const [x, y] = project(point, angle, cy);
-        nodes["terminal-" + which].setAttribute("transform", `translate(${x} ${y})`);
-        nodes["polarity-" + which].textContent = sign > 0 ? "+" : sign < 0 ? "−" : "";
-        nodes["polarity-" + which].setAttribute("fill", sign > 0 ? "#9a400c" : "#155ab5");
-      });
-      particles.forEach((dot,i) => {
-        const [x,y] = project(dotAt(i / particles.length + drift), angle, cy);
-        dot.setAttribute("cx", x);
-        dot.setAttribute("cy", y);
-      });
-      nodes.electrons.setAttribute("opacity", closed ? "1" : "0");
-      const sign = Math.sign(u);
-      const arrow = (x, d) => pathThrough([[x, d * 8], [x - 4, -d * 3], [x + 4, -d * 3]], angle, cy) + "Z";
-      nodes["flow-arrows"].setAttribute("d", closed && sign ? arrow(-halfWidth-11, sign) + arrow(halfWidth+11, -sign) : "");
-      if (!closed && sign) {
-        const [x,y] = project(u < 0 ? corners[0] : corners[5], angle, cy);
-        nodes.charge.setAttribute("transform", `translate(${x} ${y})`);
-      }
-      nodes.charge.setAttribute("opacity", !closed && sign ? "1" : "0");
-      nodes.voltage.textContent = (u > 0 ? "+" : u < 0 ? "−" : "") + formatNumber(Math.abs(u) * 1000, 2) + " mV";
-      nodes.moment.textContent = m.rotating ? `${formatNumber(phase * 360, 0)}° · ${formatNumber(phase * m.duration, 2)} s`
-        : phases[changes.filter(edge => phase >= edge).length] + " · " + formatNumber(phase * m.duration, 2) + " s";
-      nodes.status.textContent = !u ? "Keine Induktionsspannung und kein Induktionsstrom."
-        : closed ? "Elektronen fließen " + direction + "; über die Last geht es zurück."
-        : "Die Klemmen haben unterschiedliche Polung. Kein dauerhafter Elektronenfluss im offenen Kreis.";
-      nodes["field-value"].textContent = formatNumber(Math.abs(m.B) * 1000, 0) + " mT";
-      nodes["speed-value"].textContent = m.rotating ? formatNumber(m.speed, 2) + " Hz" : formatNumber(m.speed * 100, 0) + " cm/s";
-      nodes.progress.setAttribute("aria-valuetext", nodes.moment.textContent);
-      drawGraph(m, u);
+    function render() {
+      var b = Number(bInput.value);
+      var i = Number(iInput.value);
+      var s = Number(sInput.value);
+      var sign = reverse.checked ? -1 : 1;
+      var force = b * i * s / 100; // mT * A * cm converted to mN.
+      var half = 35 + (s - 4) * 4.5;
+      var left = 220 - half;
+      var right = 220 + half;
+      var bottom = 212;
+
+      find(root, "b-value").textContent = formatNumber(b, 0) + " mT";
+      find(root, "i-value").textContent = formatNumber(i, 1) + " A";
+      find(root, "s-value").textContent = formatNumber(s, 0) + " cm";
+      find(root, "force-value").textContent = force.toLocaleString("de-DE", { maximumFractionDigits: 3 }) + " mN";
+      find(root, "direction").textContent = force ? (sign > 0 ? "nach unten" : "nach oben") : "";
+      find(root, "wire").setAttribute("d", `M210 44H${left}V${bottom}H${right}V44H230`);
+      find(root, "length-label").setAttribute("x", left + 16);
+      find(root, "polarity-left").textContent = sign > 0 ? "−" : "+";
+      find(root, "polarity-right").textContent = sign > 0 ? "+" : "−";
+      find(root, "battery-left").setAttribute("y1", sign > 0 ? 39 : 34);
+      find(root, "battery-left").setAttribute("y2", sign > 0 ? 49 : 54);
+      find(root, "battery-right").setAttribute("y1", sign > 0 ? 34 : 39);
+      find(root, "battery-right").setAttribute("y2", sign > 0 ? 54 : 49);
+      vector("electron-left", left - 11, 77 - sign * 15, 0, i ? sign * 30 : 0);
+      vector("electron-right", right + 11, 77 + sign * 15, 0, i ? -sign * 30 : 0);
+      var side = force ? sign * (17 + 27 * b * i / 800) : 0;
+      vector("side-left", left, 158, -side, 0);
+      vector("side-right", right, 158, side, 0);
+      // Enlarge small forces so the direction is still legible on a phone.
+      var dy = force ? sign * (22 + 84 * force / 160) : 0;
+      vector("force", 220, bottom, 0, dy);
+      var label = find(root, "force-label");
+      label.style.display = force ? "" : "none";
+      label.setAttribute("y", bottom + dy + 6);
+      renderField(b);
     }
 
-    function pause() {
-      running = false;
-      lastTime = null;
-      window.cancelAnimationFrame(frame);
-      nodes.play.textContent = "Start";
-    }
-
-    function tick(ts) {
-      if (!running) return;
-      const dt = lastTime === null ? 0 : Math.min((ts - lastTime) / 1000, 0.06);
-      lastTime = ts;
-      const m = model();
-      if (nodes.closed.checked) drift += dt * 80 * voltageAt(phase, m);
-      phase += dt / m.duration;
-      phase = m.rotating ? phase % 1 : Math.min(1, phase);
-      nodes.progress.value = Math.round(phase * 1000);
-      draw();
-      if (!m.rotating && phase === 1) pause();
-      else frame = window.requestAnimationFrame(tick);
-    }
-
-    function setMode(next) {
-      pause();
-      mode = next;
-      phase = drift = 0;
-      nodes.progress.value = "0";
-      nodes.speed.min = mode === "rotate" ? "15" : "5";
-      nodes.speed.max = mode === "rotate" ? "100" : "30";
-      nodes.speed.value = mode === "rotate" ? "35" : "20";
-      nodes["speed-label"].textContent = mode === "rotate" ? "Drehfrequenz f" : "Geschwindigkeit v";
-      ["translate", "rotate"].forEach(key => {
-        nodes[key].setAttribute("aria-pressed", String(mode === key));
-        nodes[key].classList.toggle("primary", mode === key);
-      });
-      draw();
-    }
-
-    nodes.translate.addEventListener("click", () => { if (mode !== "translate") setMode("translate"); });
-    nodes.rotate.addEventListener("click", () => { if (mode !== "rotate") setMode("rotate"); });
-    ["field", "speed", "reverse", "closed"].forEach(key => nodes[key].addEventListener("input", draw));
-    nodes.progress.addEventListener("input", () => {
-      pause();
-      phase = Number(nodes.progress.value) / 1000;
-      draw();
+    [bInput, iInput, sInput, reverse].forEach(function (control) {
+      control.addEventListener("input", render);
     });
-    nodes.play.addEventListener("click", () => {
-      if (running) { pause(); return; }
-      if (phase === 1) phase = 0;
-      running = true;
-      nodes.play.textContent = "Pause";
-      frame = window.requestAnimationFrame(tick);
-    });
-    nodes.reset.addEventListener("click", () => {
-      nodes.field.value = "100";
-      nodes.reverse.checked = false;
-      nodes.closed.checked = true;
-      setMode("translate");
-    });
-    draw();
+    render();
   }
 
   function initElectrostaticShieldingSim(root) {
@@ -3551,7 +3424,7 @@
   register("lorentz-current-wire", initLorentzConductor);
   register("helix-trajectory", initHelixTrajectorySim);
   register("induction-lab", initInductionLab);
-  register("loop-voltage", initLoopVoltageSim);
+  register("loop-force", initLoopForceSim);
   register("electrostatic-shielding", initElectrostaticShieldingSim);
   register("candle-flame", initCandleFlameSim);
   register("electrostatic-propeller", initElectrostaticPropellerSim);

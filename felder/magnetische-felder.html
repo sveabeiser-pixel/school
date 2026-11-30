@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Magnetische Felder 1: Grundlagen</title>
   <link rel="stylesheet" href="../assets/allgemeines_format.css">
-  <link rel="stylesheet" href="../assets/felder-simulations.css?v=20261130-leiterschleife">
+  <link rel="stylesheet" href="../assets/felder-simulations.css?v=20261130-rahmenkraft">
   <style>
     .wb-book .mf-grid[data-course-media="paired"]{display:grid;grid-template-columns:minmax(180px,300px) minmax(0,1fr);gap:22px;align-items:center!important;margin:18px 0}
     .wb-book .mf-grid[data-course-media="paired"]>*{min-width:0;align-self:center!important}
@@ -519,22 +519,21 @@
     <aside class="mf-image-note" id="mf1-image-note-9"><p>Drahtrahmen im Magnetfeld: Nur die passende Leiterseite liefert die messbare Kraft.</p></aside>
     </div>
     <div class="wb-section-break"></div>
-    <h2>Simulation: Leiterschleife als Spannungsquelle</h2>
-    <p>Im Bild oben gibt eine äußere Quelle die Stromrichtung vor. In der Simulation gibt es keine Batterie. Stattdessen bewegst du den Rahmen relativ zum Feld. Beim Ein- und Austritt ändert sich die vom Feld durchsetzte Fläche; bei einer Drehung ändert sich ihre Ausrichtung. In beiden Fällen entsteht eine <strong>Induktionsspannung</strong>.</p>
-    <p>Die Messung vergleicht das Potenzial von <strong>A mit B</strong>. Ist der Kreis offen, zeigt die Simulation nur die Ladungstrennung an den Klemmen. Ist er über eine Last geschlossen, zeigen blaue Punkte und Pfeile die Elektronenbewegung. Die technische Stromrichtung ist dazu entgegengesetzt. Der Drahtwiderstand und die Trägheit des Stroms werden im Modell vernachlässigt.</p>
-    <div class="field-sim-card" data-field-sim="loop-voltage" data-wb-simulation></div>
-    <p class="mf-mini">Der Rahmen ist 12 cm breit und 10 cm hoch. Der Zeitregler wählt eine Momentaufnahme des Versuchs. Die Drehung ist in Schrägansicht dargestellt. Bei 0° steht die Rahmenfläche senkrecht zu den Feldlinien.</p>
+    <h2>Simulation: Kraft auf die Leiterschleife</h2>
+    <p>Wie im Bild gibt eine Spannungsquelle die Stromrichtung vor. Der Rahmen bleibt fest. Das Magnetfeld zeigt in die Zeichenebene hinein und erfasst nur den unteren Teil des Rahmens. Die blauen Pfeile zeigen die Elektronenrichtung, also die Gegenrichtung zum technischen Strom.</p>
+    <p>Die Kräfte auf die beiden Seiten sind gleich groß und entgegengesetzt. Das obere Leiterstück liegt außerhalb des Feldes. Deshalb bleibt als <strong>resultierende Kraft</strong> nur die Kraft auf das untere Leiterstück der Länge \(s\). Der rote Pfeil zeigt ihre Richtung und wächst mit ihrem Betrag.</p>
+    <div class="field-sim-card" data-field-sim="loop-force" data-wb-simulation></div>
     <div class="wb-section-break"></div>
     <div data-wb-type="heftaufgabe">
       <script class="wb-config" type="application/json">
       {
-        "id":"mf_loop_voltage_heft",
-        "title":"Mini-Aufgaben: Spannung und Elektronenfluss",
-        "hint":"Lass die Starteinstellungen für B und die Feldrichtung unverändert. Nutze den Zeitregler für die Vergleiche.",
+        "id":"mf_loop_force_heft",
+        "title":"Mini-Aufgaben: Kraft auf den Drahtrahmen",
+        "hint":"Halte beim Vergleichen jeweils die anderen Regler fest.",
         "tasks":[
-          {"prompt":"Vergleiche die Spannung und die Elektronenrichtung beim Eintritt, bei ganz eingetauchtem Rahmen und beim Austritt.","hint":"Verfolge, wie viel Rahmenfläche im blauen Bereich liegt. Ändert sie sich gerade, oder bleibt sie gleich?"},
-          {"prompt":"Wähle einen Zeitpunkt mitten im Eintritt. Öffne den Kreis und vergleiche Spannung, Polung und Elektronenbewegung mit dem geschlossenen Aufbau.","hint":"Unterscheide Ladungstrennung an zwei Klemmen von einem dauerhaften Umlauf der Elektronen."},
-          {"prompt":"Wechsle zu „Drehen“. Vergleiche die Spannung bei 0°, 90°, 180° und 270°. Begründe, wann die Elektronen ihre Flussrichtung wechseln.","hint":"Achte auf die Änderung des magnetischen Flusses, nicht nur darauf, wie viel Fläche das Feld gerade senkrecht durchsetzt."}
+          {"prompt":"Berechne die Kraft bei den Startwerten (100 mT, 2,0 A, 10 cm). Verdopple anschließend nur die Stromstärke und vergleiche die Kraftpfeile und Messwerte.","hint":"Rechne Millitesla in Tesla und Zentimeter in Meter um."},
+          {"prompt":"Sage voraus, was sich an der Kraft ändert, wenn du den Strom umkehrst. Prüfe deine Vorhersage. Was passiert bei ausgeschaltetem Magnetfeld?","hint":"Unterscheide Betrag und Richtung. Die Elektronen können auch ohne Magnetfeld fließen."},
+          {"prompt":"Stell dir vor, der Rahmen liegt ganz im selben homogenen Magnetfeld. Begründe, warum dann keine resultierende Kraft auf ihn wirkt.","hint":"Vergleiche jetzt auch den Strom im unteren mit dem Strom im oberen waagerechten Leiterstück."}
         ]
       }
       </script>
@@ -840,7 +839,7 @@
 </div>
 <script src="../assets/wb-webhook-loader.js"></script>
 <script src="../assets/allgemeines_format.js"></script>
-<script src="../assets/felder-simulations.js?v=20261130-leiterschleife"></script>
+<script src="../assets/felder-simulations.js?v=20261130-rahmenkraft"></script>
 <script>SBBook.autoMount();SBBlocks.autoMount();SBLibrary.autoMountAll();FieldSim.mountAll();</script>
 </body>
 </html>

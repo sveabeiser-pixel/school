@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Felder-Simulationen</title>
   <link rel="stylesheet" href="../assets/allgemeines_format.css">
-  <link rel="stylesheet" href="../assets/felder-simulations.css?v=20261123-lorentz-indizes">
+  <link rel="stylesheet" href="../assets/felder-simulations.css?v=20261130-rahmenkraft">
   <script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']]}};</script>
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 </head>
@@ -321,6 +321,23 @@
     <p><strong>Jetzt hast du gelernt:</strong> Im offenen Leiter entsteht eine begrenzte Ladungstrennung mit elektrischem Gegenfeld. Im Stromkreis hält eine Quelle die Elektronenbewegung aufrecht; die magnetischen Kräfte ergeben zusammen die Leiterkraft. Bei beiden Versuchen ist die Parallelstellung ein wichtiger Nullfall.</p>
     <p class="wb-muted">Modell zu den Leiterversuchen im Arbeitsblatt „Übungen Lorentzkraft“, PDF-Seiten 31–33. Die Bewegungs- und Umladezeiten sowie die Elektronenabstände sind zur Beobachtung vergrößert.</p>
     <div class="wb-section-break"></div>
+    <h2>Simulation: Kraft auf die Leiterschleife</h2>
+    <p>Der stromdurchflossene Drahtrahmen bleibt fest und reicht nur teilweise ins Magnetfeld. Die Seitenkräfte heben sich auf. Der rote Pfeil zeigt die Kraft auf das untere waagerechte Leiterstück und damit die resultierende Kraft auf den Rahmen.</p>
+    <div class="field-sim-card" data-field-sim="loop-force" data-wb-simulation></div>
+    <div class="wb-section-break"></div>
+    <div data-wb-type="heftaufgabe">
+      <script class="wb-config" type="application/json">
+      {
+        "id":"felder_sim_loop_force_heft",
+        "title":"Mini-Aufgabe: Gleiche Kraft bei anderen Einstellungen",
+        "hint":"Starte mit 100 mT, 2,0 A und 10 cm.",
+        "tasks":[
+          {"prompt":"Halbiere die Flussdichte und verdopple die wirksame Leiterlänge. Sage voraus, wie sich Kraftbetrag und Kraftrichtung ändern. Prüfe beides in der Simulation und begründe dein Ergebnis.","hint":"Vergleiche die Produkte aus Flussdichte und Leiterlänge. Was bleibt an der Stromrichtung unverändert?"}
+        ]
+      }
+      </script>
+    </div>
+    <div class="wb-section-break"></div>
     <h2>Freie Ladungen: die Kreisbahn</h2>
     <p>In dieser Simulation fliegt ein geladenes Teilchen waagrecht in ein homogenes Magnetfeld. Das Magnetfeld steht senkrecht zur Flugbahn: Es zeigt entweder aus der Zeichenfläche heraus oder in die Zeichenfläche hinein.</p>
     <p>Die Lorentzkraft steht immer senkrecht zur momentanen Bewegungsrichtung. Dadurch wird das Teilchen nicht schneller oder langsamer, sondern seine Bewegungsrichtung ändert sich fortlaufend. So entsteht eine Kreisbahn.</p>
@@ -550,7 +567,7 @@
 </div>
 <script src="../assets/wb-webhook-loader.js"></script>
 <script src="../assets/allgemeines_format.js"></script>
-  <script src="../assets/felder-simulations.js?v=20261123-lorentz-direkt"></script>
+  <script src="../assets/felder-simulations.js?v=20261130-rahmenkraft"></script>
 <script>SBBook.autoMount();SBBlocks.autoMount();SBLibrary.autoMountAll();FieldSim.mountAll();</script>
 </body>
 </html>
