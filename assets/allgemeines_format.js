@@ -40,8 +40,10 @@
     const descriptions = (node.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean)
       .filter(id => !Object.values(gradingDescriptions).includes(id));
     if(state){
+      const descriptionId = gradingDescriptions[state];
+      if(!document.getElementById(descriptionId)) document.body.appendChild(el("span", {id:descriptionId,class:"wb-grade-description"}, [state === "correct" ? "Antwort richtig." : "Antwort falsch."]));
       node.setAttribute("data-wb-grade",state);
-      descriptions.push(gradingDescriptions[state]);
+      descriptions.push(descriptionId);
     }else node.removeAttribute("data-wb-grade");
     if(descriptions.length) node.setAttribute("aria-describedby",descriptions.join(" "));
     else node.removeAttribute("aria-describedby");
@@ -73,9 +75,6 @@
 
   function mountGradingFeedback(){
     if(gradingObserver || !document.body || qs('meta[name="musterloesung-source"]')) return;
-    Object.entries(gradingDescriptions).forEach(([state,id]) => {
-      if(!document.getElementById(id)) document.body.appendChild(el("span", {id,class:"wb-grade-description"}, [state === "correct" ? "Antwort richtig." : "Antwort falsch."]));
-    });
     syncGradingTree(document);
     gradingObserver = new MutationObserver(records => {
       const changed = new Set();
@@ -330,20 +329,31 @@ function el(tag, attrs = {}, children = []) {
     if(!Array.isArray(cfg.tasks) || !cfg.tasks.length) throw new Error("Heftaufgabe: cfg.tasks braucht mindestens einen Eintrag.");
     const templates = new Map((mountEl ? qsa(":scope > template[data-wb-heft-content]", mountEl) : [])
       .map(template => [template.dataset.wbHeftContent, template]));
+    const intro = templates.get(cfg.introContent);
+    const hasNumber = task => task.number || /^(?:\d+(?:[a-z]|[-–]\d+)?[.):]|[a-z]\))\s/i.test(task.title || task.prompt || "");
+    const autoNumber = cfg.tasks.length > 1 && !cfg.tasks.some(hasNumber);
     const tasks = cfg.tasks.map((task, index) => {
       const content = templates.get(task.content);
+      const number = task.number || (autoNumber ? `${index + 1}.` : "");
+      const label = task.title || (number ? `Aufgabe ${number.replace(/[.)]$/, "")}` : `Aufgabe ${index + 1}`);
       const hint = task.hint ? el("details", {class:"wb-heft-tip"}, [
-        el("summary", {"aria-label":`Hilfestellung zu ${task.title || `Aufgabe ${index + 1}`}`}, ["Hilfestellung"]),
+        el("summary", {"aria-label":`Hilfestellung zu ${label}`}, ["Hilfestellung"]),
         el("p", {}, [task.hint])
       ]) : null;
-      return el("div", {class:"wb-heft-task"}, [
-        task.title ? el("h3", {}, [task.title]) : null,
-        task.prompt ? el("p", {}, [task.prompt]) : null,
-        content ? el("div", {class:"wb-heft-content"}, [content.content.cloneNode(true)]) : null,
-        hint
+      return el("div", {class:number ? "wb-heft-task wb-heft-task-numbered" : "wb-heft-task",role:"listitem"}, [
+        number ? el("span", {class:"wb-heft-number"}, [number]) : null,
+        el("div", {class:"wb-heft-item"}, [
+          task.title ? el("h3", {}, [task.title]) : null,
+          task.prompt ? el("p", {}, [task.prompt]) : null,
+          content ? el("div", {class:"wb-heft-content"}, [content.content.cloneNode(true)]) : null,
+          hint
+        ])
       ]);
     });
-    const body = el("div", {class:cfg.layout === "grid" ? "wb-heft wb-heft-grid" : "wb-heft"}, tasks);
+    const body = el("div", {}, [
+      intro ? el("div", {class:"wb-heft-content wb-heft-intro"}, [intro.content.cloneNode(true)]) : null,
+      el("div", {class:cfg.layout === "grid" ? "wb-heft wb-heft-grid" : "wb-heft",role:"list"}, tasks)
+    ]);
     const node = wrapBlock("heftaufgabe", {...cfg, hint:cfg.hint || "Bearbeite die Aufgaben im Heft."}, body);
     const heading = mountEl && qs(":scope > h2", mountEl);
     if(heading){
@@ -3332,6 +3342,7 @@ ${fi.input.value || ""}
         ".wb-block",".wb-callout",".wb-soft-callout"
       ].join(",");
       return qsa(selector, pageNode).filter(node => {
+        if(node.matches('[data-wb-type="heftaufgabe"] > h2')) return false;
         if(node.tagName && node.tagName.toLowerCase() === "img"){
           if(node.closest(".wb-task-icon")) return false;
         }

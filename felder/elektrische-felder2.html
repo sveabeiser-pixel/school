@@ -254,26 +254,22 @@
           },
           {
             "title": "Abituraufgabe Metallkugel",
-            "prompt": "Bearbeite die Metallkugel-Aufgabe: Skizze, α aus sin(α) = s / l, Fₑₗ über tan(α) = Fₑₗ / (m · g), E = U / d, q = Fₑₗ / E, Begründung bei größerem d.",
-            "hint": "Zeichne Gewichtskraft, elektrische Kraft und Fadenkraft in eine Skizze. Der Fadenwinkel verbindet Geometrie und Kräftegleichgewicht."
+            "prompt": "Eine geladene Metallkugel hängt an einem Faden im homogenen Feld eines Plattenkondensators und ist waagerecht um s ausgelenkt. Zeichne das Kräftegleichgewicht und stelle aus Fadenlänge l, Masse m, Plattenabstand d und Spannung U eine Formel für die Kugelladung auf. Begründe außerdem, wie sich der Auslenkwinkel bei größerem Plattenabstand und gleicher Spannung ändert.",
+            "hint": "Zeichne Gewichtskraft, elektrische Kraft und Fadenkraft in eine Skizze. Der Fadenwinkel verbindet Geometrie und Kräftegleichgewicht.",
+            "content": "metallkugel"
           }
         ]
       }
       </script>
-    </div>
-    <div class="wb-section-break"></div>
-
-<div class="ef-img-grid" data-course-media="compact">
-      <figure class="ef-figure">
+      <template data-wb-heft-content="metallkugel">
+        <figure class="ef-figure">
         <img src="bilder/aufgabe_metallkugel.png" alt="Geladene Metallkugel im Plattenkondensator">
         <figcaption>Abituraufgabe: ausgelenkte Metallkugel.</figcaption>
       </figure>
-      <div class="ef-side-note">
-        <h3>Wie du die Skizze nutzt</h3>
-        <p>Die Kugel steht im Gleichgewicht. Waagerecht wirkt die elektrische Kraft, senkrecht die Gewichtskraft, entlang des Fadens die Fadenspannung. Aus dem rechtwinkligen Kraftdreieck folgt der Zusammenhang mit dem Auslenkwinkel.</p>
-        <p>Erst bestimmst du den Winkel aus der Geometrie, dann die elektrische Kraft und danach mit der Feldstärke die Ladung der Kugel.</p>
-      </div>
+      </template>
     </div>
+    <div class="wb-section-break"></div>
+
   </section>
 
   <section data-wb-page="3" data-wb-page-title="Flächenladung">
@@ -712,37 +708,47 @@
     <p>Diese Beziehungen gelten für jeden einzelnen Kondensator und für die gesamte Ersatzkapazität. Du brauchst sie auch bei Elektrometer- und Messverstärkeraufgaben.</p>
     <div class="wb-section-break"></div>
 
-    <h2>Anwenden: Große Kapazität und Plattenkombinationen</h2>
-    <p>Jetzt kannst du eine kompliziertere Plattenanordnung in Teilkondensatoren zerlegen. Prüfe zuerst: Liegen Teilbereiche an derselben Spannung, oder durchläuft die Spannung nacheinander mehrere Zwischenräume? Zeichne dazu eine Ersatzschaltung und wähle erst dann die passende Formel.</p>
-    <div class="ef-img-grid" data-course-media="stack">
-      <figure class="ef-figure">
-        <img src="bilder/aufgabe-plattenkondensator.png" alt="Aufgabe zum Plattenkondensator mit zusätzlicher Plattenanordnung">
-        <figcaption>Aufgabe: Parameter für möglichst große Kapazität wählen.</figcaption>
-      </figure>
-      <div class="ef-side-note">
-        <h3>Zur Aufgabe „Große Kapazität“</h3>
-        <p>a) Gib an, wie man die Parameter eines Plattenkondensators wählen muss, damit er eine möglichst große Kapazität hat. Nutze \(C=\varepsilon_0\varepsilon_r\frac{A}{d}\).</p>
-        <p>b) Bild a: In einen Plattenkondensator ohne Dielektrikum werden zwei weitere Metallplatten vernachlässigbarer Dicke eingesetzt. Beide sind elektrisch leitend verbunden. Bestimme die Kapazität dieser Plattenkombination und den Sonderfall \(a=0\,\mathrm{cm}\).</p>
-        <p>c) Bild b: Bei drei Metallplatten ist ein Zwischenraum mit einem Dielektrikum \(\varepsilon_r=3{,}4\) gefüllt, der andere mit Luft \(\varepsilon_r=1{,}0\). Berechne die Kapazität der Kombination.</p>
-        <p>d) Bild c: In einen vertikalen Plattenkondensator mit \(d=5{,}0\,\mathrm{cm}\), Höhe \(a=60\,\mathrm{cm}\), Breite \(b=40\,\mathrm{cm}\) wird Öl mit \(\varepsilon_r=2{,}2\) eingefüllt. Gib \(C(h)\) an und berechne \(C\) für \(h=30\,\mathrm{cm}\).</p>
-      </div>
-    </div>
     <div class="wb-section-break"></div>
 
     <div data-wb-type="heftaufgabe">
+      <h2>Anwenden: Große Kapazität und Plattenkombinationen</h2>
       <script class="wb-config" type="application/json">
       {
         "id": "ef2_essay_grosse_kapazitaet",
-        "title": "Heftaufgabe: Große Kapazität und Plattenkombinationen",
+        "title": "Anwenden: Große Kapazität und Plattenkombinationen",
         "hint": "Arbeite im Heft. Nutze die Bilder a, b und c. Skizziere Ersatzschaltungen, bevor du rechnest.",
         "tasks": [
           {
-            "prompt": "a) Gib an, wie man A, d und Dielektrikum wählen muss, damit die Kapazität möglichst groß wird. b) Bestimme zu Bild a die Kapazität mit zwei zusätzlich eingesetzten, leitend verbundenen Metallplatten und den Fall a = 0 cm. c) Berechne zu Bild b die Kapazität bei einem Zwischenraum mit εᵣ = 3,4 und einem luftgefüllten Zwischenraum mit εᵣ = 1,0. d) Gib zu Bild c den Zusammenhang zwischen Kapazität und Füllhöhe h an und berechne C für h = 30 cm.",
-            "hint": "Markiere leitend verbundene Flächen als einen Knoten. Zeichne für jeden isolierenden Zwischenraum einen Teilkondensator. Prüfe in Bild c, welche Teilflächen dieselbe Spannung haben."
+            "number": "a)",
+            "prompt": "Gib an, wie man die Parameter eines Plattenkondensators wählen muss, damit er eine möglichst große Kapazität hat. Nutze \\(C=\\varepsilon_0\\varepsilon_r\\frac{A}{d}\\).",
+            "hint": "Halte für jede Änderung die beiden anderen Größen fest. Prüfe, welche Größen im Zähler und Nenner stehen."
+          },
+          {
+            "number": "b)",
+            "prompt": "Bild a: In einen Plattenkondensator ohne Dielektrikum werden zwei weitere Metallplatten vernachlässigbarer Dicke eingesetzt. Beide sind elektrisch leitend verbunden. Bestimme die Kapazität dieser Plattenkombination und den Sonderfall \\(a=0\\,\\mathrm{cm}\\).",
+            "hint": "Markiere die beiden leitend verbundenen Platten als einen Knoten. Zeichne den Ersatzschaltkreis."
+          },
+          {
+            "number": "c)",
+            "prompt": "Bild b: Bei drei Metallplatten ist ein Zwischenraum mit einem Dielektrikum \\(\\varepsilon_r=3{,}4\\) gefüllt, der andere mit Luft \\(\\varepsilon_r=1{,}0\\). Berechne die Kapazität der Kombination.",
+            "hint": "Zeichne für jeden Zwischenraum einen Kondensator. Prüfe, ob an beiden dieselbe Spannung anliegt."
+          },
+          {
+            "number": "d)",
+            "prompt": "Bild c: In einen vertikalen Plattenkondensator mit \\(d=5{,}0\\,\\mathrm{cm}\\), Höhe \\(a=60\\,\\mathrm{cm}\\), Breite \\(b=40\\,\\mathrm{cm}\\) wird Öl mit \\(\\varepsilon_r=2{,}2\\) eingefüllt. Gib \\(C(h)\\) an und berechne \\(C\\) für \\(h=30\\,\\mathrm{cm}\\).",
+            "hint": "Drücke die öl- und luftgefüllten Teilflächen durch h aus. Prüfe, was an beiden Teilkondensatoren gleich bleibt."
           }
-        ]
+        ],
+        "introContent": "angaben"
       }
       </script>
+      <template data-wb-heft-content="angaben">
+        <p>Jetzt kannst du eine kompliziertere Plattenanordnung in Teilkondensatoren zerlegen. Prüfe zuerst: Liegen Teilbereiche an derselben Spannung, oder durchläuft die Spannung nacheinander mehrere Zwischenräume? Zeichne dazu eine Ersatzschaltung und wähle erst dann die passende Formel.</p>
+<figure class="ef-figure">
+        <img src="bilder/aufgabe-plattenkondensator.png" alt="Aufgabe zum Plattenkondensator mit zusätzlicher Plattenanordnung">
+        <figcaption>Aufgabe: Parameter für möglichst große Kapazität wählen.</figcaption>
+      </figure>
+      </template>
     </div>
     <div class="wb-section-break"></div>
 
@@ -854,24 +860,22 @@
     <p>Viele Messungen zeigen: Es treten nur ganzzahlige Vielfache von \(e\) auf. Zwischenwerte wie \(0{,}7e\) oder \(3{,}3e\) werden bei freien Ladungsträgern nicht beobachtet. Quarks besitzen zwar Bruchteile von \(e\), wurden aber nicht als freie Teilchen nachgewiesen.</p>
     <div class="wb-section-break"></div>
 
-    <h2>Aufgaben zum Millikan-Versuch</h2>
-    <ol>
-      <li>In einem Kondensator mit Plattenabstand \(d=0{,}5\,\mathrm{cm}\) schwebt bei \(U=250\,\mathrm V\) ein Öltröpfchen der Masse \(m=2{,}4\cdot10^{-12}\,\mathrm g\). Die obere Platte ist negativ geladen. a) Gib das Vorzeichen der Tröpfchenladung an. b) Berechne Betrag der Ladung und Zahl der Elementarladungen. c) Bestimme mit dem zugehörigen Diagramm aus dem Bild die Sinkgeschwindigkeit bei \(0\,\mathrm V\). d) Vergleiche für \(1\,\mathrm{mm}\) Sinkstrecke die Änderung der Höhenenergie mit der Änderung der potenziellen elektrischen Energie.</li>
-      <li>Die Metallfolie des „Flying Sticks“ wird vorher am Stab geladen. Beschreibe ein Experiment analog zum Millikan-Versuch, mit dem du die Ladungsmenge auf der Folie bestimmen könntest.</li>
-    </ol>
     <div data-wb-type="heftaufgabe">
+      <h2>Aufgaben zum Millikan-Versuch</h2>
       <script class="wb-config" type="application/json">
       {
         "id": "ef2_essay_millikan",
-        "title": "Heftaufgaben: Millikan",
+        "title": "Aufgaben zum Millikan-Versuch",
         "hint": "Arbeite im Heft. Notiere Rechnung und Begründung.",
         "tasks": [
           {
-            "title": "1a-d: Ladung und Energie",
+            "number": "1.",
+            "prompt": "In einem Kondensator mit Plattenabstand \\(d=0{,}5\\,\\mathrm{cm}\\) schwebt bei \\(U=250\\,\\mathrm V\\) ein Öltröpfchen der Masse \\(m=2{,}4\\cdot10^{-12}\\,\\mathrm g\\). Die obere Platte ist negativ geladen. a) Gib das Vorzeichen der Tröpfchenladung an. b) Berechne Betrag der Ladung und Zahl der Elementarladungen. c) Bestimme mit dem zugehörigen Diagramm aus dem Bild die Sinkgeschwindigkeit bei \\(0\\,\\mathrm V\\). d) Vergleiche für \\(1\\,\\mathrm{mm}\\) Sinkstrecke die Änderung der Höhenenergie mit der Änderung der potenziellen elektrischen Energie.",
             "hint": "Zeichne beim Schweben beide Kraftpfeile und die Feldrichtung ein. Beginne den Energievergleich mit den beiden Kräften entlang des betrachteten Weges."
           },
           {
-            "title": "2: Experiment mit der Folie",
+            "number": "2.",
+            "prompt": "Die Metallfolie des „Flying Sticks“ wird vorher am Stab geladen. Beschreibe ein Experiment analog zum Millikan-Versuch, mit dem du die Ladungsmenge auf der Folie bestimmen könntest.",
             "hint": "Überlege, welche zwei Größen du für einen Vergleich der elektrischen Kraft mit der Gewichtskraft der Folie messen müsstest."
           }
         ]
@@ -1105,7 +1109,37 @@
     </div>
     <div class="wb-section-break"></div>
 
-    <div class="ef-img-grid">
+    <div class="wb-section-break"></div>
+
+    <div data-wb-type="heftaufgabe">
+      <h2>Aufgaben zu Elektronenkanone und Ablenkung</h2>
+      <script class="wb-config" type="application/json">
+      {
+        "id": "ef2_essay_teilchenbahnen",
+        "title": "Aufgaben zu Elektronenkanone und Ablenkung",
+        "hint": "Arbeite im Heft. Notiere deine Rechnungen und Begründungen.",
+        "tasks": [
+          {
+            "number": "1.",
+            "prompt": "Berechne, um welchen Faktor die Geschwindigkeit von Elektronen zunimmt, wenn die Beschleunigungsspannung verdoppelt, vervierfacht und verneunfacht wird.",
+            "hint": "Trenne die Spannung, die die Eintrittsgeschwindigkeit bestimmt, von der Spannung, die die Ablenkung bestimmt."
+          },
+          {
+            "number": "2.",
+            "prompt": "Eine Elektronenkanone arbeitet mit \\(U=240\\,\\mathrm V\\). Bei Ablenkspannung \\(U_y=45\\,\\mathrm V\\) beträgt die Ablenkung \\(y=1{,}5\\,\\mathrm{cm}\\). a) Berechne \\(U_y\\) für \\(y=5\\,\\mathrm{cm}\\). b) Wird \\(U\\) auf \\(200\\,\\mathrm V\\) reduziert, berechne \\(y\\) für \\(U_y=45\\,\\mathrm V\\) und die zu \\(y=5\\,\\mathrm{cm}\\) passende Ablenkspannung.",
+            "hint": "Beginne mit der Flugzeit durch die bekannte Kondensatorlänge. Vergleiche diese Zeiten für beide Beschleunigungsspannungen."
+          },
+          {
+            "number": "3.",
+            "content": "auftrag-1",
+            "hint": "Zeichne x- und y-Richtung getrennt. Markiere im a-t-Diagramm den Zeitpunkt, an dem das Teilchen das Feld verlässt."
+          }
+        ]
+      }
+      </script>
+      <template data-wb-heft-content="auftrag-1">
+        <p>Geladene Teilchen treten senkrecht in ein homogenes Feld ein. Alle haben gleiche Einschussgeschwindigkeit und erleben gleiche Feldstärke und Feldausdehnung; die negative Kondensatorplatte liegt oben. a) Ordne Elektron, Proton, Neutron und Positron den Diagrammen im Bild zu. b) Skizziere qualitativ \(v(t)\) parallel und senkrecht zu den Feldlinien. c) Beschreibe die passenden \(a(t)\)-Diagramme.</p>
+<div class="ef-img-grid">
       <figure class="ef-figure">
         <img src="bilder/aufgabe-eperiment-teilchen-in-el-Feld.png" alt="Diagramme zur Ablenkung verschiedener Teilchen im homogenen elektrischen Feld">
         <figcaption>Aufgabe: Ordne Elektron, Proton, Neutron und Positron den Bahnkurven zu.</figcaption>
@@ -1115,37 +1149,7 @@
         <p>Welches Vorzeichen hat die Ladung? Wie groß ist die Masse? Neutrale Teilchen werden nicht elektrisch abgelenkt. Bei gleicher Geschwindigkeit und gleicher Feldstärke wird ein leichtes Teilchen stärker beschleunigt als ein schweres.</p>
       </div>
     </div>
-    <div class="wb-section-break"></div>
-
-    <h2>Aufgaben zu Elektronenkanone und Ablenkung</h2>
-    <ol>
-      <li>Berechne, um welchen Faktor die Geschwindigkeit von Elektronen zunimmt, wenn die Beschleunigungsspannung verdoppelt, vervierfacht und verneunfacht wird.</li>
-      <li>Eine Elektronenkanone arbeitet mit \(U=240\,\mathrm V\). Bei Ablenkspannung \(U_y=45\,\mathrm V\) beträgt die Ablenkung \(y=1{,}5\,\mathrm{cm}\). a) Berechne \(U_y\) für \(y=5\,\mathrm{cm}\). b) Wird \(U\) auf \(200\,\mathrm V\) reduziert, berechne \(y\) für \(U_y=45\,\mathrm V\) und die zu \(y=5\,\mathrm{cm}\) passende Ablenkspannung.</li>
-      <li>Geladene Teilchen treten senkrecht in ein homogenes Feld ein. Alle haben gleiche Einschussgeschwindigkeit und erleben gleiche Feldstärke und Feldausdehnung; die negative Kondensatorplatte liegt oben. a) Ordne Elektron, Proton, Neutron und Positron den Diagrammen im Bild zu. b) Skizziere qualitativ \(v(t)\) parallel und senkrecht zu den Feldlinien. c) Beschreibe die passenden \(a(t)\)-Diagramme.</li>
-    </ol>
-    <div data-wb-type="heftaufgabe">
-      <script class="wb-config" type="application/json">
-      {
-        "id": "ef2_essay_teilchenbahnen",
-        "title": "Heftaufgaben: Teilchenbahnen",
-        "hint": "Arbeite im Heft. Notiere deine Rechnungen und Begründungen.",
-        "tasks": [
-          {
-            "title": "1: Spannungsfaktoren",
-            "hint": "Trenne die Spannung, die die Eintrittsgeschwindigkeit bestimmt, von der Spannung, die die Ablenkung bestimmt."
-          },
-          {
-            "title": "2: Ablenkung bei anderer Beschleunigungsspannung",
-            "hint": "Beginne mit der Flugzeit durch die bekannte Kondensatorlänge. Vergleiche diese Zeiten für beide Beschleunigungsspannungen."
-          },
-          {
-            "title": "3: Diagramme zur Teilchenbewegung",
-            "prompt": "Begründung und Skizzenbeschreibung",
-            "hint": "Zeichne x- und y-Richtung getrennt. Markiere im a-t-Diagramm den Zeitpunkt, an dem das Teilchen das Feld verlässt."
-          }
-        ]
-      }
-      </script>
+      </template>
     </div>
   </section>
 
@@ -1197,25 +1201,22 @@
     </div>
     <div class="wb-section-break"></div>
 
-    <h2>Aufgaben zum Feldvergleich</h2>
-    <ol>
-      <li>a) Die Erde hat \(M=5{,}97\cdot10^{24}\,\mathrm{kg}\) und \(r=6371\,\mathrm{km}\). Berechne den Ortsfaktor an der Erdoberfläche. b) Die ISS fliegt etwa \(408\,\mathrm{km}\) über dem Erdboden. Bestimme dort den Ortsfaktor. c) Beschreibe, wie man aus Erdmasse, Abstand Erde-Sonne und Umlaufdauer der Erde die Sonnenmasse berechnen kann.</li>
-      <li>Vergleiche Gravitationsfeld und elektrisches Feld in einer Tabelle. Sammle möglichst viele Gemeinsamkeiten und Unterschiede.</li>
-    </ol>
     <div data-wb-type="heftaufgabe">
+      <h2>Aufgaben zum Feldvergleich</h2>
       <script class="wb-config" type="application/json">
       {
         "id": "ef2_essay_feldvergleich",
-        "title": "Heftaufgaben: Feldvergleich",
+        "title": "Aufgaben zum Feldvergleich",
         "hint": "Arbeite im Heft. Nutze Fachbegriffe: Probemasse, Probeladung, Ortsfaktor, Feldstärke, Radialfeld.",
         "tasks": [
           {
-            "title": "Aufgabe 1: Ortsfaktor und Sonnenmasse-Idee",
-            "prompt": "Rechnung und Beschreibung",
+            "number": "1.",
+            "prompt": "a) Die Erde hat \\(M=5{,}97\\cdot10^{24}\\,\\mathrm{kg}\\) und \\(r=6371\\,\\mathrm{km}\\). Berechne den Ortsfaktor an der Erdoberfläche. b) Die ISS fliegt etwa \\(408\\,\\mathrm{km}\\) über dem Erdboden. Bestimme dort den Ortsfaktor. c) Beschreibe, wie man aus Erdmasse, Abstand Erde-Sonne und Umlaufdauer der Erde die Sonnenmasse berechnen kann.",
             "hint": "Verwende den Abstand zum Erdmittelpunkt. Für die Sonne kannst du die Gravitationskraft mit der Zentripetalkraft der Erde vergleichen."
           },
           {
-            "title": "Aufgabe 2: Vergleichstabelle",
+            "number": "2.",
+            "prompt": "Vergleiche Gravitationsfeld und elektrisches Feld in einer Tabelle. Sammle möglichst viele Gemeinsamkeiten und Unterschiede.",
             "hint": "Wähle Tabellenzeilen für Quelle, Probekörper, Richtung, Abstandsabhängigkeit und Möglichkeit der Abschirmung."
           }
         ]
@@ -1252,46 +1253,62 @@
     <div><strong>Teilchenbahnen und Coulomb-Gesetz</strong><p>Für die quantitative Vertiefung verwendest du \(v=\sqrt{2eU/m}\), \(a_y=qE_y/m\), \(y(x)=\frac12a_y(x/v_x)^2\) und \(F_\mathrm{el}=kqQ/r^2\).</p></div>
     <div class="wb-section-break"></div>
 
-    <h2>Aufgaben, die bis hier fachlich passen</h2>
-    <p>Diese Aufgaben verwenden nur Inhalte aus <em>Elektrische Felder 1</em> und den bisherigen Seiten von <em>Elektrische Felder 2</em>. Aufgaben zu Auf-/Entladen, Halbwertszeit und Feldenergie stehen erst in <em>Elektrische Felder 3</em>.</p>
-    <ol>
-      <li>Ein Wattestück hat die Masse \(0{,}01\,\mathrm g\) und die Ladung \(-0{,}1\,\mathrm{nC}\). Berechne die Stärke eines elektrischen Feldes, in dem das Wattestück schwebt. Gib die Richtung des Feldes an.</li>
-      <li>Nach dem Coulomb-Gesetz ist die Kraft zwischen zwei punkt- oder kugelfürmigen Ladungen \(F=kqQ/r^2\). a) Elektron und Proton haben im Wasserstoffatom einen Abstand von \(5\cdot10^{-11}\,\mathrm m\). Bestimme die Anziehungskraft. b) Zwei Protonen im Atomkern haben etwa \(3\cdot10^{-15}\,\mathrm m\) Abstand. Berechne die Abstoßungskraft und erläutere die Folgerung.</li>
-      <li>Der Elektronenstrahl einer braunschen Röhre wird mit \(U=1000\,\mathrm V\) beschleunigt und durchläuft einen Kondensator mit \(U_y=100\,\mathrm V\), \(d=1{,}0\,\mathrm{cm}\), \(l=4{,}0\,\mathrm{cm}\). Der Schirm steht \(s=20\,\mathrm{cm}\) hinter dem Kondensator. Berechne Kraft, Beschleunigung, Eintrittsgeschwindigkeit, Durchlaufzeit, Ablenkung im Kondensator und Gesamtablenkung.</li>
-      <li>Bestimme zur abgebildeten Kondensatorschaltung die Ersatzkapazität, a) wenn alle Kondensatoren gleich groß sind, b) wenn \(C_1=2C_2=3C_3=4C_4=5C_5=6C_6=7C_7\) gilt.</li>
-      <li>Ein Elektron hat die Anfangsgeschwindigkeit \(1{,}0\cdot10^7\,\mathrm{m/s}\) und durchläuft eine Spannung von \(100\,\mathrm V\). Berechne Endgeschwindigkeit und Energie des Elektrons.</li>
-      <li>Elektronen werden mit \(U_0=100\,\mathrm V\) beschleunigt und fliegen durch eine Öffnung in einen Plattenkondensator, dessen Feldlinien entlang der Flugrichtung zeigen. Der Plattenabstand ist \(d=0{,}1\,\mathrm m\). a) Bei \(U_1=70\,\mathrm V\): Berechne Bremsbeschleunigung und Durchflugzeit. b) Bei \(U_2=400\,\mathrm V\): Ermittle die Strecke bis zum Umkehren.</li>
-    </ol>
-    <div class="ef-img-grid">
+    <div class="wb-section-break"></div>
+
+    <div data-wb-type="heftaufgabe">
+      <h2>Aufgaben, die bis hier fachlich passen</h2>
+      <script class="wb-config" type="application/json">
+      {
+        "id": "ef2_essay_zwischencheck",
+        "title": "Aufgaben, die bis hier fachlich passen",
+        "hint": "Arbeite im Heft. Beginne mit den Modellen, die du bereits sicher beherrschst, und arbeite dich zu den mehrschrittigen Aufgaben vor.",
+        "tasks": [
+          {
+            "number": "1.",
+            "prompt": "Ein Wattestück hat die Masse \\(0{,}01\\,\\mathrm g\\) und die Ladung \\(-0{,}1\\,\\mathrm{nC}\\). Berechne die Stärke eines elektrischen Feldes, in dem das Wattestück schwebt. Gib die Richtung des Feldes an.",
+            "hint": "Zeichne Gewichtskraft und elektrische Kraft. Bestimme die Feldrichtung erst mit dem Ladungsvorzeichen."
+          },
+          {
+            "number": "2.",
+            "prompt": "Nach dem Coulomb-Gesetz ist die Kraft zwischen zwei punkt- oder kugelfürmigen Ladungen \\(F=kqQ/r^2\\). a) Elektron und Proton haben im Wasserstoffatom einen Abstand von \\(5\\cdot10^{-11}\\,\\mathrm m\\). Bestimme die Anziehungskraft. b) Zwei Protonen im Atomkern haben etwa \\(3\\cdot10^{-15}\\,\\mathrm m\\) Abstand. Berechne die Abstoßungskraft und erläutere die Folgerung.",
+            "hint": "Setze beide Abstände in Meter ein. Nutze für den Kraftbetrag die Beträge der beiden Ladungen."
+          },
+          {
+            "number": "3.",
+            "prompt": "Der Elektronenstrahl einer braunschen Röhre wird mit \\(U=1000\\,\\mathrm V\\) beschleunigt und durchläuft einen Kondensator mit \\(U_y=100\\,\\mathrm V\\), \\(d=1{,}0\\,\\mathrm{cm}\\), \\(l=4{,}0\\,\\mathrm{cm}\\). Der Schirm steht \\(s=20\\,\\mathrm{cm}\\) hinter dem Kondensator. Berechne Kraft, Beschleunigung, Eintrittsgeschwindigkeit, Durchlaufzeit, Ablenkung im Kondensator und Gesamtablenkung.",
+            "hint": "Trenne die Bewegung zwischen den Platten von der gleichförmigen Bewegung nach dem Austritt."
+          },
+          {
+            "number": "4.",
+            "content": "auftrag-2",
+            "hint": "Markiere zuerst die Anschlussknoten und ersetze die kleinsten Teilgruppen Schritt für Schritt."
+          },
+          {
+            "number": "5.",
+            "prompt": "Ein Elektron hat die Anfangsgeschwindigkeit \\(1{,}0\\cdot10^7\\,\\mathrm{m/s}\\) und durchläuft eine Spannung von \\(100\\,\\mathrm V\\). Berechne Endgeschwindigkeit und Energie des Elektrons.",
+            "hint": "Berechne zuerst die Anfangsenergie und dann die Änderung beim Durchlaufen der Spannung. Prüfe dabei die Polung."
+          },
+          {
+            "number": "6.",
+            "prompt": "Elektronen werden mit \\(U_0=100\\,\\mathrm V\\) beschleunigt und fliegen durch eine Öffnung in einen Plattenkondensator, dessen Feldlinien entlang der Flugrichtung zeigen. Der Plattenabstand ist \\(d=0{,}1\\,\\mathrm m\\). a) Bei \\(U_1=70\\,\\mathrm V\\): Berechne Bremsbeschleunigung und Durchflugzeit. b) Bei \\(U_2=400\\,\\mathrm V\\): Ermittle die Strecke bis zum Umkehren.",
+            "hint": "Die Kraft wirkt gegen die Flugrichtung. Für die Umkehrstrecke setzt du die Endgeschwindigkeit null."
+          }
+        ],
+        "introContent": "angaben"
+      }
+      </script>
+      <template data-wb-heft-content="angaben">
+        <p>Diese Aufgaben verwenden nur Inhalte aus <em>Elektrische Felder 1</em> und den bisherigen Seiten von <em>Elektrische Felder 2</em>. Aufgaben zu Auf-/Entladen, Halbwertszeit und Feldenergie stehen erst in <em>Elektrische Felder 3</em>.</p>
+      </template>
+      <template data-wb-heft-content="auftrag-2">
+        <p>Bestimme zur abgebildeten Kondensatorschaltung die Ersatzkapazität, a) wenn alle Kondensatoren gleich groß sind, b) wenn \(C_1=2C_2=3C_3=4C_4=5C_5=6C_6=7C_7\) gilt.</p>
+<div class="ef-img-grid">
       <figure class="ef-figure">
         <img src="bilder/aufgabe-kondensatoren.png" alt="Kondensatorschaltung für eine Ersatzkapazitätsaufgabe">
         <figcaption>Bild zu Aufgabe 4: Ersatzkapazität einer Kondensatorschaltung.</figcaption>
       </figure>
-      <div class="ef-side-note">
-        <h3>Strategie für Aufgabe 4</h3>
-        <p>Suche zuerst Teilgruppen. Parallel geschaltete Kondensatoren addierst du direkt. Bei Reihenschaltungen addierst du die Kehrwerte. Danach ersetzt du die Teilgruppe durch ihre Ersatzkapazität.</p>
-      </div>
     </div>
-    <div class="wb-section-break"></div>
-
-    <div data-wb-type="heftaufgabe">
-      <script class="wb-config" type="application/json">
-      {
-        "id": "ef2_essay_zwischencheck",
-        "title": "Heftaufgaben: Zwischencheck",
-        "hint": "Arbeite im Heft. Beginne mit den Modellen, die du bereits sicher beherrschst, und arbeite dich zu den mehrschrittigen Aufgaben vor.",
-        "tasks": [
-          {
-            "title": "Aufgaben 1 und 4: Schweben und Kondensatorschaltung",
-            "hint": "Zeichne beim Schweben entgegengesetzte Kraftpfeile. Markiere bei der Schaltung, welche Kondensatoren dieselben zwei Anschlussknoten haben."
-          },
-          {
-            "title": "Aufgaben 2, 3, 5 und 6: Vertiefungsrechnungen zu Coulomb-Gesetz und Teilchenbewegung",
-            "hint": "Wähle für jede Teilaufgabe zuerst das passende Modell: Punktladungen, paralleles Feld oder Bewegung mit zwei unabhängigen Komponenten."
-          }
-        ]
-      }
-      </script>
+      </template>
     </div>
   </section>
 

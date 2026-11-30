@@ -494,16 +494,6 @@
     <p>Bearbeite die Aufgaben sauber mit Formel, Einsetzen, Ergebnis und Einheit. Schreibe bei Beschreibungsaufgaben dazu, welche Größe konstant gehalten wird.</p>
     <div class="wb-section-break"></div>
 
-    <div class="ef-img-grid">
-      <figure class="ef-figure">
-        <img src="bilder/aufgabe_energie_kondensator.png" alt="Vier Diagramme zur Energie eines Kondensators beim Aufladen">
-        <figcaption class="ef-caption">Aufgabe 5: Entscheide, welches Diagramm die Energie beim Aufladen am besten beschreibt.</figcaption>
-      </figure>
-      <div class="ef-side-note">
-        <h3>Hinweis zu Aufgabe 5</h3>
-        <p>Die Energie ist proportional zu \(U^2\), wenn \(C\) konstant ist. Beim Aufladen beginnt sie bei null und wächst zunächst langsam, später stärker. Nutze diesen Gedanken für die Diagrammentscheidung.</p>
-      </div>
-    </div>
     <div class="wb-section-break"></div>
 
     <div data-wb-type="heftaufgabe">
@@ -564,14 +554,6 @@
     <p>Bei diesen Aufgaben geht es um Diagramme, Halbwertszeit, Leuchtdauer, Energie und Differenzialgleichungen. Nutze die Formeln aus den vorherigen Seiten und schreibe Begründungen vollständig aus.</p>
     <div class="wb-section-break"></div>
 
-    <table class="ef-table">
-      <caption>Messwerte zu Aufgabe 2: Entladung über \(R=0{,}20\,\mathrm{k\Omega}\)</caption>
-      <thead><tr><th>\(t\) in s</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr></thead>
-      <tbody>
-        <tr><th>\(U_C\) in V</th><td>12,0</td><td>7,3</td><td>4,4</td><td>2,7</td><td>1,6</td><td>1,0</td><td>0,6</td></tr>
-      </tbody>
-    </table>
-    <p class="wb-mini-note">Für das \(I\)-\(t\)-Diagramm gilt bei der Entladung über den Widerstand betragsmäßig \(|I|=U_C/R\). Den Flächeninhalt unter der Kurve kannst du näherungsweise mit Trapezen bestimmen.</p>
     <div class="wb-section-break"></div>
 
     <div data-wb-type="heftaufgabe">
@@ -593,8 +575,9 @@
             "hint": "Für Q ist C konstant. Für I brauchst du die Änderungsrate von Q und eine festgelegte positive Stromrichtung."
           },
           {
-            "prompt": "2. Nutze die Messwerte oben. Skizziere das zugehörige I-t-Diagramm und ermittle daraus näherungsweise die Ladungsmenge, die zu Beginn des Entladevorgangs auf dem Kondensator war.",
-            "hint": "Die Fläche unter dem I-t-Graphen entspricht einer Ladungsänderung. Schätze sie mit Trapezen ab."
+            "prompt": "2. Nutze die Messwerte in der Tabelle. Skizziere das zugehörige I-t-Diagramm und ermittle daraus näherungsweise die Ladungsmenge, die zu Beginn des Entladevorgangs auf dem Kondensator war.",
+            "hint": "Bestimme zuerst |I| = U_C/R. Die Fläche unter dem I-t-Graphen entspricht einer Ladungsänderung. Schätze sie mit Trapezen ab.",
+            "content": "material-2"
           },
           {
             "prompt": "3a. Formuliere Je-desto-Sätze, die die Halbwertszeit mit dem Widerstand und der Kapazität verbinden.",
@@ -617,8 +600,9 @@
             "hint": "Berücksichtige nur die Energie, die der Kondensator zwischen 4 V und 2 V abgibt."
           },
           {
-            "prompt": "5. Entscheide mit dem Bild auf der vorherigen Seite, welches der vier Diagramme die Energie eines Kondensators beim Aufladevorgang am besten beschreibt, und begründe deine Antwort.",
-            "hint": "Vergleiche Anfangs- und Endwerte. Prüfe auch die Anfangssteigung von U² bei U = 0."
+            "prompt": "5. Entscheide mit dem Bild, welches der vier Diagramme die Energie eines Kondensators beim Aufladevorgang am besten beschreibt, und begründe deine Antwort.",
+            "hint": "Vergleiche Anfangs- und Endwerte. Prüfe auch die Anfangssteigung von U² bei U = 0.",
+            "content": "material-5"
           },
           {
             "prompt": "6a. In einer Fusionsplasma-Anlage werden Kondensatorbatterien mit C = 0,10 F auf 50 kV geladen. Berechne die gespeicherte Energie.",
@@ -639,6 +623,21 @@
         ]
       }
       </script>
+      <template data-wb-heft-content="material-2">
+        <table class="ef-table">
+      <caption>Messwerte zu Aufgabe 2: Entladung über \(R=0{,}20\,\mathrm{k\Omega}\)</caption>
+      <thead><tr><th>\(t\) in s</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr></thead>
+      <tbody>
+        <tr><th>\(U_C\) in V</th><td>12,0</td><td>7,3</td><td>4,4</td><td>2,7</td><td>1,6</td><td>1,0</td><td>0,6</td></tr>
+      </tbody>
+    </table>
+      </template>
+      <template data-wb-heft-content="material-5">
+        <figure class="ef-figure">
+        <img src="bilder/aufgabe_energie_kondensator.png" alt="Vier Diagramme zur Energie eines Kondensators beim Aufladen">
+        <figcaption class="ef-caption">Vier mögliche Energieverläufe beim Aufladen.</figcaption>
+      </figure>
+      </template>
     </div>
   </section>
 
@@ -722,28 +721,90 @@
     </table>
     <div class="wb-section-break"></div>
 
-    <h2>Gemischte Aufgaben zum gesamten Kapitel</h2>
-    <ol class="ef-task-list ef-mixed-tasks">
-      <li id="ef3-mixed-1">
-        <h3>Ein Wattestück schwebt</h3>
-        <p>Ein geladenes Wattestück soll in einem elektrischen Feld schweben.</p>
+    <div class="wb-section-break"></div>
+
+    <div data-wb-type="heftaufgabe">
+      <h2>Gemischte Aufgaben zum gesamten Kapitel</h2>
+      <script class="wb-config" type="application/json">
+      {
+        "id": "ef3_essay_gesamtaufgaben",
+        "title": "Gemischte Aufgaben zum gesamten Kapitel",
+        "hint": "Arbeite im Heft. Bearbeite sie abschnittsweise und beginne mit den Aufgaben, deren Modelle du bereits sicher beherrschst.",
+        "tasks": [
+          {
+            "number": "1.",
+            "title": "Ein Wattestück schwebt",
+            "content": "auftrag-1",
+            "hint": "Zeichne die beiden Kräfte im Gleichgewicht. Prüfe, wie das negative Vorzeichen die Feldrichtung festlegt."
+          },
+          {
+            "number": "2.",
+            "title": "Kräfte in Atom und Atomkern",
+            "content": "auftrag-2",
+            "hint": "Rechne für jede Teilaufgabe den Abstand in Meter um und vergleiche die Größenordnungen der beiden Kräfte."
+          },
+          {
+            "number": "3.",
+            "title": "Ein Elektronenstrahl wird abgelenkt",
+            "content": "auftrag-3",
+            "hint": "Teile den Flug in den Bereich zwischen den Platten und die Strecke danach. Nutze die Austrittsgeschwindigkeit für den zweiten Abschnitt."
+          },
+          {
+            "number": "4.",
+            "title": "Kondensatoren geschickt zusammenfassen",
+            "content": "auftrag-4",
+            "hint": "Fasse zuerst die inneren Reihen- oder Parallelgruppen zusammen. Zeichne nach jedem Schritt die Ersatzschaltung neu."
+          },
+          {
+            "number": "5.",
+            "title": "Geschwindigkeit und Energie eines Elektrons",
+            "content": "auftrag-5",
+            "hint": "Die Anfangsgeschwindigkeit gehört zur Anfangsenergie. Für die Endenergie kommt die Arbeit des Feldes mit passendem Vorzeichen hinzu."
+          },
+          {
+            "number": "6.",
+            "title": "Elektronen abbremsen und umkehren",
+            "content": "auftrag-6",
+            "hint": "Im bremsenden Feld nimmt die kinetische Energie ab. Beim Umkehren wird sie im Modell null."
+          },
+          {
+            "number": "7.",
+            "title": "Ladungstransport mit einem Pendelschalter",
+            "content": "auftrag-7",
+            "hint": "Bestimme zuerst die Ladung, die pro Schaltvorgang übertragen wird. Verknüpfe sie mit der Spannung."
+          },
+          {
+            "number": "8.",
+            "title": "Kondensatorplatten auseinanderziehen",
+            "content": "auftrag-8",
+            "hint": "Vergleiche angeschlossene und abgetrennte Quelle getrennt. Entscheide zuerst, welche Größe konstant bleibt."
+          },
+          {
+            "number": "9.",
+            "title": "Ein Messgerät entlädt den Kondensator",
+            "content": "auftrag-9",
+            "hint": "Nutze den Innenwiderstand des Messgeräts als Entladewiderstand und bestimme daraus das Zeitmaß."
+          }
+        ]
+      }
+      </script>
+      <template data-wb-heft-content="auftrag-1">
+        <div id="ef3-mixed-1"><p>Ein geladenes Wattestück soll in einem elektrischen Feld schweben.</p>
         <dl class="ef-task-data">
           <div><dt>Masse</dt><dd>\(m=0{,}01\,\mathrm g\)</dd></div>
           <div><dt>Ladung</dt><dd>\(q=-0{,}1\,\mathrm{nC}\)</dd></div>
         </dl>
-        <p>Berechne die benötigte Feldstärke und gib die Richtung des elektrischen Feldes an.</p>
-      </li>
-      <li id="ef3-mixed-2">
-        <h3>Kräfte in Atom und Atomkern</h3>
-        <p>Verwende das Coulomb-Gesetz für punkt- oder kugelförmige Ladungen: \(F=kqQ/r^2\).</p>
+        <p>Berechne die benötigte Feldstärke und gib die Richtung des elektrischen Feldes an.</p></div>
+      </template>
+      <template data-wb-heft-content="auftrag-2">
+        <div id="ef3-mixed-2"><p>Verwende das Coulomb-Gesetz für punkt- oder kugelförmige Ladungen: \(F=kqQ/r^2\).</p>
         <ol type="a" class="ef-task-parts">
           <li>Elektron und Proton haben im Wasserstoffatom einen Abstand von \(5\cdot10^{-11}\,\mathrm m\). Bestimme die Anziehungskraft.</li>
           <li>In einem Atomkern haben Protonen etwa \(3\cdot10^{-15}\,\mathrm m\) Abstand. Berechne die Abstoßungskraft und erläutere Folgerungen aus dem Ergebnis.</li>
-        </ol>
-      </li>
-      <li id="ef3-mixed-3">
-        <h3>Ein Elektronenstrahl wird abgelenkt</h3>
-        <p>Der Elektronenstrahl einer braunschen Röhre durchläuft einen Kondensator mit horizontalen Platten. Vernachlässige Randeffekte.</p>
+        </ol></div>
+      </template>
+      <template data-wb-heft-content="auftrag-3">
+        <div id="ef3-mixed-3"><p>Der Elektronenstrahl einer braunschen Röhre durchläuft einen Kondensator mit horizontalen Platten. Vernachlässige Randeffekte.</p>
         <dl class="ef-task-data">
           <div><dt>Beschleunigungsspannung</dt><dd>\(U=1000\,\mathrm V\)</dd></div>
           <div><dt>Kondensatorspannung</dt><dd>\(U_y=100\,\mathrm V\)</dd></div>
@@ -755,11 +816,10 @@
           <li>Berechne Kraft, Beschleunigung und Eintrittsgeschwindigkeit.</li>
           <li>Bestimme die Durchlaufzeit.</li>
           <li>Berechne die Ablenkung im Kondensator und die Gesamtablenkung auf dem entfernten Leuchtschirm.</li>
-        </ol>
-      </li>
-      <li id="ef3-mixed-4">
-        <h3>Kondensatoren geschickt zusammenfassen</h3>
-        <p>Berechne die Ersatzkapazität der abgebildeten Kondensatorschaltung.</p>
+        </ol></div>
+      </template>
+      <template data-wb-heft-content="auftrag-4">
+        <div id="ef3-mixed-4"><p>Berechne die Ersatzkapazität der abgebildeten Kondensatorschaltung.</p>
         <figure class="ef-figure ef-task-image">
           <img src="bilder/aufgabe-kondensatoren.png" alt="Kondensatorschaltung für eine Ersatzkapazitätsaufgabe">
           <figcaption>Bild zu Aufgabe 4: Ersatzkapazität einer Kondensatorschaltung.</figcaption>
@@ -768,20 +828,18 @@
           <li>Alle Kondensatoren haben die gleiche Kapazität.</li>
           <li>Es gilt \(C_1=2C_2=3C_3=4C_4=5C_5=6C_6=7C_7\).</li>
         </ol>
-        <p class="wb-muted"><strong>Strategie:</strong> Reduziere die Schaltung Schritt für Schritt. Parallel: Kapazitäten direkt addieren. Reihe: Kehrwerte addieren.</p>
-      </li>
-      <li id="ef3-mixed-5">
-        <h3>Geschwindigkeit und Energie eines Elektrons</h3>
-        <p>Ein Elektron durchläuft eine Spannung von \(100\,\mathrm V\).</p>
+        </div>
+      </template>
+      <template data-wb-heft-content="auftrag-5">
+        <div id="ef3-mixed-5"><p>Ein Elektron durchläuft eine Spannung von \(100\,\mathrm V\).</p>
         <dl class="ef-task-data">
           <div><dt>Anfangsgeschwindigkeit</dt><dd>\(v_0=1{,}0\cdot10^7\,\mathrm{m/s}\)</dd></div>
           <div><dt>Elektronenmasse</dt><dd>\(m=9{,}1\cdot10^{-31}\,\mathrm{kg}\)</dd></div>
         </dl>
-        <p>Berechne die Endgeschwindigkeit und die Energie des Elektrons.</p>
-      </li>
-      <li id="ef3-mixed-6">
-        <h3>Elektronen abbremsen und umkehren</h3>
-        <p>Elektronen werden in einer Elektronenkanone beschleunigt. Anschließend fliegen sie im Vakuum durch eine Öffnung in einen Plattenkondensator, dessen Feldlinien entlang der Flugrichtung zeigen.</p>
+        <p>Berechne die Endgeschwindigkeit und die Energie des Elektrons.</p></div>
+      </template>
+      <template data-wb-heft-content="auftrag-6">
+        <div id="ef3-mixed-6"><p>Elektronen werden in einer Elektronenkanone beschleunigt. Anschließend fliegen sie im Vakuum durch eine Öffnung in einen Plattenkondensator, dessen Feldlinien entlang der Flugrichtung zeigen.</p>
         <dl class="ef-task-data">
           <div><dt>Beschleunigungsspannung</dt><dd>\(U_0=100\,\mathrm V\)</dd></div>
           <div><dt>Plattenabstand</dt><dd>\(d=0{,}1\,\mathrm m\)</dd></div>
@@ -789,21 +847,19 @@
         <ol type="a" class="ef-task-parts">
           <li>Bei \(U_1=70\,\mathrm V\): Berechne die Bremsbeschleunigung und die Durchflugzeit.</li>
           <li>Bei \(U_2=400\,\mathrm V\): Ermittle, welche Strecke die Elektronen zurücklegen, bevor sie umkehren.</li>
-        </ol>
-      </li>
-      <li id="ef3-mixed-7">
-        <h3>Ladungstransport mit einem Pendelschalter</h3>
-        <p>Ein Pendelschalter lädt einen Kondensator auf und entlädt ihn anschließend wieder vollständig.</p>
+        </ol></div>
+      </template>
+      <template data-wb-heft-content="auftrag-7">
+        <div id="ef3-mixed-7"><p>Ein Pendelschalter lädt einen Kondensator auf und entlädt ihn anschließend wieder vollständig.</p>
         <dl class="ef-task-data">
           <div><dt>Ladevorgänge</dt><dd>20 pro Sekunde</dd></div>
           <div><dt>Ladespannung</dt><dd>\(U=40\,\mathrm V\)</dd></div>
           <div><dt>Mittlere Stromstärke</dt><dd>\(I=2{,}0\,\mathrm{mA}\)</dd></div>
         </dl>
-        <p>Berechne die Kapazität des Kondensators.</p>
-      </li>
-      <li id="ef3-mixed-8">
-        <h3>Kondensatorplatten auseinanderziehen</h3>
-        <p>Zwei Kondensatorplatten werden auf einen größeren Abstand auseinandergezogen. Vergleiche den Fall mit angeschlossener Spannungsquelle mit dem Fall einer zuvor abgetrennten Spannungsquelle.</p>
+        <p>Berechne die Kapazität des Kondensators.</p></div>
+      </template>
+      <template data-wb-heft-content="auftrag-8">
+        <div id="ef3-mixed-8"><p>Zwei Kondensatorplatten werden auf einen größeren Abstand auseinandergezogen. Vergleiche den Fall mit angeschlossener Spannungsquelle mit dem Fall einer zuvor abgetrennten Spannungsquelle.</p>
         <dl class="ef-task-data">
           <div><dt>Anfangsabstand</dt><dd>\(d=5{,}0\,\mathrm{cm}\)</dd></div>
           <div><dt>Fläche jeder Platte</dt><dd>\(A=450\,\mathrm{cm^2}\)</dd></div>
@@ -814,50 +870,16 @@
           <li>Berechne zunächst Feldstärke, Flächenladungsdichte und Plattenladung.</li>
           <li>Erläutere für beide Fälle die Unterschiede bei Spannung, Feldstärke und Ladung.</li>
           <li>Vergleiche die Änderung der Feldenergie und erkläre, was jeweils mit der aufzubringenden mechanischen Energie geschieht.</li>
-        </ol>
-      </li>
-      <li id="ef3-mixed-9">
-        <h3>Ein Messgerät entlädt den Kondensator</h3>
-        <p>Ein Kondensator wird über ein Spannungsmessgerät entladen.</p>
+        </ol></div>
+      </template>
+      <template data-wb-heft-content="auftrag-9">
+        <div id="ef3-mixed-9"><p>Ein Kondensator wird über ein Spannungsmessgerät entladen.</p>
         <dl class="ef-task-data">
           <div><dt>Kapazität</dt><dd>\(C=100\,\mathrm{\mu F}\)</dd></div>
           <div><dt>Innenwiderstand des Messgeräts</dt><dd>\(R=300\,\mathrm{k\Omega}\)</dd></div>
         </dl>
-        <p>Bestimme die Halbwertszeit \(T_{1/2}\).</p>
-      </li>
-    </ol>
-    <div class="wb-section-break"></div>
-
-    <div data-wb-type="heftaufgabe">
-      <script class="wb-config" type="application/json">
-      {
-        "id": "ef3_essay_gesamtaufgaben",
-        "title": "Heftaufgaben: Gesamtaufgaben",
-        "hint": "Arbeite im Heft. Bearbeite sie abschnittsweise und beginne mit den Aufgaben, deren Modelle du bereits sicher beherrschst.",
-        "tasks": [
-          {
-            "title": "Aufgaben 1-2: Feldstärke und Coulomb-Gesetz",
-            "hint": "Beginne beim Schweben mit einem Kräftebild; beim Coulomb-Gesetz ist r der Abstand der Ladungen."
-          },
-          {
-            "title": "Aufgabe 3: Braunsche Röhre und Ablenkung",
-            "hint": "Teile den Flug in den Bereich zwischen den Platten und die Strecke danach. Nutze die Austrittsgeschwindigkeit für den zweiten Abschnitt."
-          },
-          {
-            "title": "Aufgabe 4: Ersatzkapazität",
-            "hint": "Fasse zuerst die inneren Reihen- oder Parallelgruppen zusammen. Zeichne nach jedem Schritt die Ersatzschaltung neu."
-          },
-          {
-            "title": "Aufgaben 5-6: Elektronen im elektrischen Feld",
-            "hint": "Nutze die Energieänderung für die Endgeschwindigkeit. Beim bremsenden Feld kannst du am Umkehrpunkt die Endenergie null setzen."
-          },
-          {
-            "title": "Aufgaben 7-9: Stromstärke, Energie und Halbwertszeit",
-            "hint": "Trenne Ladung pro Schaltvorgang, Feldenergie und Zeitmaß. Prüfe bei den Platten, ob U oder Q konstant ist."
-          }
-        ]
-      }
-      </script>
+        <p>Bestimme die Halbwertszeit \(T_{1/2}\).</p></div>
+      </template>
     </div>
     <div class="wb-section-break"></div>
 

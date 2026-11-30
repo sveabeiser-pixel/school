@@ -1210,7 +1210,7 @@ body.wb-global-fs{
 
 /* Heftaufgaben */
 .wb-block[data-wb-type="heftaufgabe"]{border-radius:8px}
-.wb-block[data-wb-type="heftaufgabe"] .wb-title{margin:0}
+.wb-block[data-wb-type="heftaufgabe"] .wb-title{margin:0;line-height:1.3}
 .wb-block[data-wb-type="heftaufgabe"] .wb-head .wb-task-icon{
   flex:0 0 44px;
   width:44px;
@@ -1221,9 +1221,13 @@ body.wb-global-fs{
 .wb-heft-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,max(260px,42%)),1fr));column-gap:1.25rem}
 .wb-heft-task{min-width:0;padding:0 0 .75rem;border-bottom:1px solid var(--wb-line, #e5e7eb)}
 .wb-heft-task:last-child{padding-bottom:0;border-bottom:0}
+.wb-heft-task-numbered{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.45rem;align-items:start}
+.wb-heft-number{font-weight:700;font-variant-numeric:tabular-nums}
 .wb-heft-task h3{font-size:1rem;margin:0 0 .45rem}
 .wb-heft-task p{margin:0 0 .55rem}
 .wb-heft-content{min-width:0;max-width:100%;overflow-x:auto;margin-bottom:.5rem}
+.wb-heft-content > :first-child{margin-top:0}
+.wb-heft-intro{margin-bottom:1rem}
 .wb-heft-content img{max-width:100%;height:auto}
 .wb-heft-tip summary{cursor:pointer;font-weight:700;min-height:44px;box-sizing:border-box;padding:.55rem 0}
 .wb-heft-tip summary:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
@@ -2368,7 +2372,7 @@ label.wb-choice:hover{background: var(--wb-choice-hover, #f3f6ff)}
 /* Grading remains identifiable without colour, including in monochrome. */
 [data-wb-grade]{border-width:2px!important;border-style:solid!important}
 [data-wb-grade="wrong"]{border-style:dashed!important}
-.wb-grade-description{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.wb-grade-description{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0;user-select:none}
 .wb-grade-field-result,
 [data-wb-grade]:not(input):not(textarea):not(select)::after,
 .wb-q[data-wb-grade]::before{

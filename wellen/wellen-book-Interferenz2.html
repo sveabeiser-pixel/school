@@ -414,31 +414,31 @@
 
       <div class="wb-section-break"></div>
 
-      <div class="wb-soft-callout">
-        <strong>Arbeitsauftrag: Genau beobachten und vergleichen</strong>
-        <p>
+
+      <div data-wb-type="heftaufgabe">
+        <h2>Mini-Aufgabe: Mit und ohne Welcher-Weg-Information</h2>
+        <script class="wb-config" type="application/json">
+        {
+          "id": "essay-ds-whichway-compare",
+          "title": "Mini-Aufgabe: Mit und ohne Welcher-Weg-Information",
+          "hint": "Arbeite im Heft. Schreibe 6-10 Sätze. Nenne konkret: Form von a, b und c, Anzahl sichtbarer Maxima/Minima und was sich beim Umschalten sofort ändert.",
+          "tasks": [
+            {
+              "content": "auftrag-1",
+              "hint": "Halte Spaltbreite und Abstand fest und ändere nur die Welcher-Weg-Einstellung. Vergleiche a und b einzeln mit der Summe beziehungsweise dem gemeinsamen Bild c."
+            }
+          ]
+        }
+        </script>
+        <template data-wb-heft-content="auftrag-1">
+          <p>
           Wechsle in der Simulation mehrfach zwischen
           <b>„Beide Spalte mit Welcher-Weg-Information“</b> und
           <b>„Beide Spalte ohne Welcher-Weg-Information“</b>.
           Beschreibe danach ganz genau, wie sich
           Einzelverteilungen, Gesamtverteilung und das Muster auf dem Schirm unterscheiden.
         </p>
-      </div>
-
-      <div data-wb-type="heftaufgabe">
-        <script type="application/json" class="wb-config">
-        {
-          "id": "essay-ds-whichway-compare",
-          "title": "Heftaufgabe: Vergleichsaufgabe: Mit vs. ohne Welcher-Weg-Information",
-          "hint": "Arbeite im Heft. Schreibe 6-10 Sätze. Nenne konkret: Form von a, b und c, Anzahl sichtbarer Maxima/Minima und was sich beim Umschalten sofort ändert.",
-          "tasks": [
-            {
-              "prompt": "Beschreibe sehr genau den Unterschied zwischen den beiden Modi",
-              "hint": "Halte Spaltbreite und Abstand fest und ändere nur die Welcher-Weg-Einstellung. Vergleiche a und b einzeln mit der Summe beziehungsweise dem gemeinsamen Bild c."
-            }
-          ]
-        }
-        </script>
+        </template>
       </div>
     </section>
 
@@ -590,9 +590,8 @@
 
       <div class="wb-section-break"></div>
 
-      <h2>Essay</h2>
       <div data-wb-type="heftaufgabe">
-        <script type="application/json" class="wb-config">
+        <script class="wb-config" type="application/json">
         {
           "id": "essay-ds-1",
           "title": "Heftaufgabe: Transfer: Welcher-Weg und Quantenradierer",
@@ -1366,9 +1365,8 @@ und versuche, die Veränderungen mit den gelernten Zusammenhängen zu erklären 
 
       <div class="wb-section-break"></div>
 
-      <h2>Essay</h2>
       <div data-wb-type="heftaufgabe">
-        <script type="application/json" class="wb-config">
+        <script class="wb-config" type="application/json">
         {
           "id": "essay-int2-1",
           "title": "Heftaufgabe: Transfer: Doppelspalt im Alltag",
@@ -2359,9 +2357,8 @@ Da ein Doppelspalt aus zwei Einzelspalten besteht, ist das Interferenzmuster der
 
       <div class="wb-section-break"></div>
 
-      <h2>Transfer</h2>
       <div data-wb-type="heftaufgabe">
-        <script type="application/json" class="wb-config">
+        <script class="wb-config" type="application/json">
         {
           "id": "essay-gitter-1",
           "title": "Heftaufgabe: Was würde passieren, wenn ...?",
@@ -2520,33 +2517,19 @@ Da ein Doppelspalt aus zwei Einzelspalten besteht, ist das Interferenzmuster der
 
       <div class="wb-section-break"></div>
 
-      <h2>Anwendung mit der Simulation (Seite 8)</h2>
-      <p>
-        Nutze die Simulationen auf <b>Seite 8</b> (Gitter + Zeigermodell) und finde jeweils ein Beispiel,
-        bei dem ein bestimmtes Hauptmaximum verschwindet.
-      </p>
-      <div class="wb-soft-callout">
-        <strong>Auftrag:</strong>
-        <ul class="mini-list">
-          <li>Finde ein Beispiel, bei dem das <b>1. Maximum</b> (\(m=1\)) fehlt.</li>
-          <li>Finde ein Beispiel, bei dem das <b>2. Maximum</b> (\(m=2\)) fehlt.</li>
-          <li>Finde ein Beispiel, bei dem das <b>3. Maximum</b> (\(m=3\)) fehlt.</li>
-          <li>Notiere jeweils \(g\), \(b\), \(\lambda\) und das Verhältnis \(g/b\).</li>
-          <li>Prüfe rechnerisch mit \(m=p\cdot\frac{g}{b}\), warum die Ordnung fehlt.</li>
-        </ul>
-      </div>
 
       <div data-wb-type="heftaufgabe">
-        <script type="application/json" class="wb-config">
+        <h2>Aufgaben zur Gittersimulation: Fehlende Ordnungen</h2>
+        <script class="wb-config" type="application/json">
         {
           "id": "essay-missing-sim-1",
-          "title": "Heftaufgaben: Dokumentation: Fehlende Ordnungen selbst finden",
+          "title": "Aufgaben zur Gittersimulation: Fehlende Ordnungen",
           "hint": "Arbeite im Heft. Trage für jede fehlende Ordnung konkrete Simulationswerte ein und begründe kurz mit der Formel.",
           "tasks": [
             {
               "title": "Beispiel für fehlendes 1. Maximum (m=1)",
-              "prompt": "Finde im Labor Werte für g, b und λ, bei denen das erste Hauptmaximum fehlt. Notiere auch g/b und die passende Ordnung p der Einzelspaltminima.",
-              "hint": "Suche eine Einstellung, bei der das erste Hauptmaximum genau auf einem Minimum der Einzelspalt-Hüllkurve liegt."
+              "prompt": "Prüfe, ob das erste Hauptmaximum bei getrennten Spalten fehlen kann. Begründe deine Antwort mit m = p · g/b.",
+              "hint": "Die Spalte sind getrennt, wenn b kleiner als g ist. Prüfe, ob es dann bei m = 1 eine zulässige ganzzahlige Ordnung p gibt."
             },
             {
               "title": "Beispiel für fehlendes 2. Maximum (m=2)",
@@ -2560,12 +2543,19 @@ Da ein Doppelspalt aus zwei Einzelspalten besteht, ist das Interferenzmuster der
             },
             {
               "title": "Muster erkannt?",
-              "prompt": "Welche allgemeine Regel zwischen m, p und g/b erkennst du?",
+              "prompt": "Welche allgemeine Regel zwischen m, p und g/b erkennst du? Prüfe die gefundenen Beispiele rechnerisch mit dieser Beziehung.",
               "hint": "Schreibe beide Bedingungen für denselben Winkel untereinander und eliminiere den gemeinsamen Faktor sin α."
             }
-          ]
+          ],
+          "introContent": "angaben"
         }
         </script>
+        <template data-wb-heft-content="angaben">
+          <p>
+        Nutze die Simulationen auf <b>Seite 8</b> (Gitter + Zeigermodell) und finde jeweils ein Beispiel,
+        bei dem ein bestimmtes Hauptmaximum verschwindet.
+      </p>
+        </template>
       </div>
 
       <div class="wb-section-break"></div>
@@ -2615,9 +2605,8 @@ Da ein Doppelspalt aus zwei Einzelspalten besteht, ist das Interferenzmuster der
 
       <div class="wb-section-break"></div>
 
-      <h2>Transfer</h2>
       <div data-wb-type="heftaufgabe">
-        <script type="application/json" class="wb-config">
+        <script class="wb-config" type="application/json">
         {
           "id": "essay-missing-1",
           "title": "Heftaufgabe: Parameter-Variation",
@@ -2884,20 +2873,16 @@ Da ein Doppelspalt aus zwei Einzelspalten besteht, ist das Interferenzmuster der
 
       <div class="wb-section-break"></div>
 
-      <h2>Transfer</h2>
-      <p>
-        Du planst eine Entspiegelung für ein Display. Begründe, welche Größen du kontrollieren musst
-        und warum eine einzelne Schicht nicht alle Reflexe für alle Winkel und Farben vollständig entfernen kann.
-      </p>
       <div data-wb-type="heftaufgabe">
-        <script type="application/json" class="wb-config">
+        <h2>Transfer: Entspiegelung eines Displays</h2>
+        <script class="wb-config" type="application/json">
         {
           "id": "essay-thinfilm-1",
-          "title": "Heftaufgabe: Transferfrage",
+          "title": "Transfer: Entspiegelung eines Displays",
           "hint": "Arbeite im Heft. Antworte in 5-8 Sätzen. Nutze die Begriffe Gangunterschied, Phasensprung und Kohärenzlänge korrekt.",
           "tasks": [
             {
-              "prompt": "Erkläre die physikalischen Grenzen einer Entspiegelung mit nur einer Schicht.",
+              "prompt": "Du planst eine Entspiegelung für ein Display. Begründe, welche Größen du kontrollieren musst und warum eine einzelne Schicht nicht alle Reflexe für alle Winkel und Farben vollständig entfernen kann.",
               "hint": "Vergleiche zuerst zwei Wellenlängen, dann zwei Einfallswinkel. Welche Bedingungen müssten bei beiden gleichzeitig erfüllt sein?"
             }
           ]

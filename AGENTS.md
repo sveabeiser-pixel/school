@@ -282,8 +282,8 @@ Nutze diesen Baustein statt `essay`, wenn die Schüler:innen Skizzen, Rechnungen
 ```
 
 - Optional: `hint` auf Blockebene ergänzt oder ersetzt den Standard-Arbeitsauftrag „Bearbeite die Aufgaben im Heft.“. `layout: "grid"` stellt Teilaufgaben nebeneinander, wenn genug Platz vorhanden ist.
-- Steht die vollständige Aufgabe schon direkt darüber, verweise mit dem `title` eindeutig darauf (z. B. „Aufgabe 3: Feldstärke“), statt den Text zu wiederholen. In diesem Fall kann `prompt` entfallen.
-- Für Tabellen, Bilder oder formatierten HTML-Inhalt setze `content: "material"` in der betreffenden Teilaufgabe und ergänze im selben Block ein `<template data-wb-heft-content="material">…</template>`. Verfasse `prompt` und `hint` als Text, nicht als HTML. Die Vorlage enthält nur Anzeigeinhalte, keine Eingabefelder.
+- Stelle die vollständige Aufgabenstellung in den Heftblock, nicht in eine separate Liste darüber. Nutze eine gemeinsame Überschrift im Blockkopf. Gib je Teilaufgabe zuerst den Auftrag (`prompt` oder `content`) und unmittelbar darunter den Tipp an. Gruppen werden automatisch nummeriert, solange keine eigenen Nummern im Text oder als `number` gesetzt sind.
+- Für Tabellen, Bilder, Formeln mit HTML oder gegliederte Aufgaben setze `content: "material"` in der betreffenden Teilaufgabe und ergänze im selben Block ein `<template data-wb-heft-content="material">…</template>`. Mit `introContent` kannst du gemeinsame Angaben innerhalb des Blocks vor den Teilaufgaben einfügen. Verfasse `prompt` und `hint` als Text, nicht als HTML. Die Vorlage enthält nur Anzeigeinhalte, keine Eingabefelder.
 - Eine optionale direkte `<h2>` mit demselben Titel vor dem JSON erhält einen vorhandenen Überschrifteneintrag in der Book-Navigation. Verwende sie bei der Umstellung bestehender Überschriften; sie wird nicht doppelt angezeigt.
 
 #### Essay

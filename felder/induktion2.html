@@ -55,32 +55,43 @@
 
   <section data-wb-page="1" data-wb-page-title="Abiturtraining">
     <h1>Abiturtraining: Flussänderungen aus Diagrammen</h1>
-<div class="ind-grid" data-course-media="stack">
-      <figure class="ind-figure">
-        <img src="bilder/aufgabe-abitur-zwei-magnetfelder1.png" alt="Quadratische Spule bewegt sich nacheinander durch zwei begrenzte Magnetfelder">
-        <figcaption>Eine Spule bewegt sich von (C) nach (D) durch zwei Felder mit unterschiedlicher Flussdichte.</figcaption>
-      </figure>
-      <div class="ind-task">
-        <h3>Aufgabe 6: Bewegte Spule in zwei Magnetfeldern</h3>
-        <p>Es gilt \(B_1=0{,}60\,\mathrm T\), \(B_2=0{,}30\,\mathrm T\), \(n=100\), Seitenlänge \(a=0{,}30\,\mathrm m\) und \(v=0{,}20\,\mathrm{m/s}\). Der rechte Spulenrand startet bei \(C\).</p>
-        <ol type="a"><li>Erkläre, in welchen Bewegungsabschnitten eine Spannung induziert wird.</li><li>Bestimme alle Zeitpunkte, an denen sich die Induktionsspannung ändert.</li><li>Berechne Betrag und Vorzeichen in jedem Zeitintervall und zeichne das \(U_\mathrm{ind}\)-\(t\)-Diagramm.</li></ol>
-      </div>
-    </div>
-    <div class="wb-callout"><strong>Werkzeug für die Auswertung</strong><div class="physics-formula">\[t=\frac{x}{v},\qquad U_\mathrm{ind}=-n\frac{\Delta\Phi}{\Delta t},\qquad \Phi=BA_\perp\]</div></div>
     <div class="wb-section-break"></div>
-    <div data-wb-type="heftaufgabe"><script class="wb-config" type="application/json">
+    <div data-wb-type="heftaufgabe">
+      <h2>Aufgabe 6: Bewegte Spule in zwei Magnetfeldern</h2>
+      <script class="wb-config" type="application/json">
       {
         "id": "ind_essay_zweifelder",
-        "title": "Heftaufgabe: Vollständige Diagrammauswertung",
+        "title": "Aufgabe 6: Bewegte Spule in zwei Magnetfeldern",
         "hint": "Arbeite im Heft. Erstelle zuerst eine Zeitleiste für beide Spulenränder.",
         "tasks": [
           {
-            "title": "Rechnung, Vorzeichen und Diagrammbeschreibung",
+            "number": "a)",
+            "prompt": "Erkläre, in welchen Bewegungsabschnitten eine Spannung induziert wird.",
+            "hint": "Skizziere nacheinander die Überdeckung der beiden Felder. In welchen Abschnitten verändert sich der Gesamtfluss?"
+          },
+          {
+            "number": "b)",
+            "prompt": "Bestimme alle Zeitpunkte, an denen sich die Induktionsspannung ändert.",
             "hint": "Markiere die Zeitpunkte, zu denen je ein Spulenrand eine Feldgrenze erreicht. Berechne für den Übergang die Flüsse beider Teilflächen."
+          },
+          {
+            "number": "c)",
+            "prompt": "Berechne Betrag und Vorzeichen in jedem Zeitintervall und zeichne das \\(U_\\mathrm{ind}\\)-\\(t\\)-Diagramm.",
+            "hint": "Berechne die jeweilige Flussänderung pro Zeit mit festgelegter positiver Flächenorientierung."
           }
-        ]
+        ],
+        "introContent": "angaben"
       }
-      </script></div>
+      </script>
+      <template data-wb-heft-content="angaben">
+        <p>Es gilt \(B_1=0{,}60\,\mathrm T\), \(B_2=0{,}30\,\mathrm T\), \(n=100\), Seitenlänge \(a=0{,}30\,\mathrm m\) und \(v=0{,}20\,\mathrm{m/s}\). Der rechte Spulenrand startet bei \(C\).</p>
+<figure class="ind-figure">
+        <img src="bilder/aufgabe-abitur-zwei-magnetfelder1.png" alt="Quadratische Spule bewegt sich nacheinander durch zwei begrenzte Magnetfelder">
+        <figcaption>Eine Spule bewegt sich von (C) nach (D) durch zwei Felder mit unterschiedlicher Flussdichte.</figcaption>
+      </figure>
+<div class="wb-callout"><strong>Werkzeug für die Auswertung</strong><div class="physics-formula">\[t=\frac{x}{v},\qquad U_\mathrm{ind}=-n\frac{\Delta\Phi}{\Delta t},\qquad \Phi=BA_\perp\]</div></div>
+      </template>
+    </div>
     <div class="wb-section-break"></div>
     <details class="ind-task"><summary><strong>Kontrolllösung zu Aufgabe 6 öffnen</strong></summary>
       <figure class="ind-figure"><img src="bilder/aufgabe-abitur-zwei-magnetfelder2.png" alt="Lösungsdiagramm der stückweise konstanten Induktionsspannung"><figcaption>Kontrollbild: Die Spannung ist nur während einer Flussänderung von null verschieden.</figcaption></figure>
@@ -88,28 +99,44 @@
       <p>Es gilt stückweise: (0\,\mathrm V), (-3{,}6\,\mathrm V), (0\,\mathrm V), (+1{,}8\,\mathrm V), (0\,\mathrm V), (+1{,}8\,\mathrm V), (0\,\mathrm V). Beim Übergang von (B_1) nach (B_2) nimmt der Fluss ab, obwohl die Spule vollständig von einem Feld durchsetzt bleibt.</p>
     </details>
     <div class="wb-section-break"></div>
-    <div class="ind-grid">
-      <figure class="ind-figure"><img src="bilder/aufgabe-abitur-saegezahn1.png" alt="Sägezahnförmiger Verlauf der magnetischen Flussdichte"><figcaption>Sägezahnförmige Flussdichte: steiler Anstieg in (2\,\mathrm{ms}), flacher Abfall in (4\,\mathrm{ms}).</figcaption></figure>
-      <div class="ind-task">
-        <h3>Aufgabe 7: Sägezahnförmige Flussdichte</h3>
-        <p>Eine runde Induktionsspule besitzt \(n=200\) Windungen und den Durchmesser \(d=3{,}2\,\mathrm{cm}\). Ihre Achse liegt parallel zur Achse der Feldspule.</p>
-        <ol type="a"><li>Skizziere den zeitlichen Verlauf von \(U_\mathrm{ind}\) und begründe ihn.</li><li>Berechne die Spannungswerte.</li><li>Untersuche die Änderung bei doppelter Windungszahl und halbem Durchmesser.</li><li>Beschreibe, wie \(B(t)\) verlaufen müsste, damit \(U_\mathrm{ind}(t)\) in einem Zeitintervall linear ansteigt.</li></ol>
-      </div>
-    </div>
     <div class="wb-section-break"></div>
-    <div data-wb-type="heftaufgabe"><script class="wb-config" type="application/json">
+    <div data-wb-type="heftaufgabe">
+      <h2>Aufgabe 7: Sägezahnförmige Flussdichte</h2>
+      <script class="wb-config" type="application/json">
       {
         "id": "ind_essay_saegezahn",
-        "title": "Heftaufgabe: Sägezahn-Auswertung",
+        "title": "Aufgabe 7: Sägezahnförmige Flussdichte",
         "hint": "Arbeite im Heft. Berechne die Kreisfläche in Quadratmetern und lies die Steigungen mit Vorzeichen aus dem Diagramm ab.",
         "tasks": [
           {
-            "title": "Deine Lösung zu a bis d",
+            "number": "a)",
+            "prompt": "Skizziere den zeitlichen Verlauf von \\(U_\\mathrm{ind}\\) und begründe ihn.",
+            "hint": "Suche die Knickpunkte von B(t). Innerhalb jedes linearen Abschnitts ist die Änderungsrate konstant."
+          },
+          {
+            "number": "b)",
+            "prompt": "Berechne die Spannungswerte.",
             "hint": "Berechne die Steigung von B(t) getrennt für Anstieg und Abfall. Vergleiche beim Durchmesser den Flächenfaktor."
+          },
+          {
+            "number": "c)",
+            "prompt": "Untersuche die Änderung bei doppelter Windungszahl und halbem Durchmesser.",
+            "hint": "Vergleiche erst die Kreisfläche und dann die Windungszahl mit dem Ausgangsfall."
+          },
+          {
+            "number": "d)",
+            "prompt": "Beschreibe, wie \\(B(t)\\) verlaufen müsste, damit \\(U_\\mathrm{ind}(t)\\) in einem Zeitintervall linear ansteigt.",
+            "hint": "Gesucht ist eine Funktion, deren zeitliche Ableitung in dem Intervall linear ist."
           }
-        ]
+        ],
+        "introContent": "angaben"
       }
-      </script></div>
+      </script>
+      <template data-wb-heft-content="angaben">
+        <p>Eine runde Induktionsspule besitzt \(n=200\) Windungen und den Durchmesser \(d=3{,}2\,\mathrm{cm}\). Ihre Achse liegt parallel zur Achse der Feldspule.</p>
+<figure class="ind-figure"><img src="bilder/aufgabe-abitur-saegezahn1.png" alt="Sägezahnförmiger Verlauf der magnetischen Flussdichte"><figcaption>Sägezahnförmige Flussdichte: steiler Anstieg in (2\,\mathrm{ms}), flacher Abfall in (4\,\mathrm{ms}).</figcaption></figure>
+      </template>
+    </div>
     <div class="wb-section-break"></div>
     <details class="ind-task"><summary><strong>Kontrolllösung zu Aufgabe 7 öffnen</strong></summary>
       <figure class="ind-figure"><img src="bilder/aufgabe-abitur-saegezahn2.png" alt="Stückweise konstante Induktionsspannung zur sägezahnförmigen Flussdichte"><figcaption>Die Induktionsspannung ist abschnittsweise konstant und hat das entgegengesetzte Vorzeichen zur Steigung von (B(t)).</figcaption></figure>
@@ -184,34 +211,39 @@
     <div class="wb-section-break"></div>
     <div data-wb-type="order"><script class="wb-config" type="application/json">{"id":"ind_order_generator","title":"Ablauf im Generator","hint":"Ordne Energieumwandlung und Feldänderung.","items":["Eine Leiterschleife oder ein Magnet wird mechanisch gedreht.","Der magnetische Fluss durch die Spule ändert sich periodisch.","Es entsteht eine Induktionsspannung mit wechselnder Polung.","Bei geschlossenem Stromkreis fließt Wechselstrom.","Mechanische Energie wird in elektrische Energie umgewandelt."],"shuffle":true}</script></div>
     <div class="wb-section-break"></div>
-    <div class="ind-task">
-      <h3>Aufgabe 8: Rotierende Spule</h3>
-      <p>Eine quadratische Spule mit \(A=15\,\mathrm{cm^2}\) und \(n=100\) rotiert in einem homogenen Feld mit \(B=40\,\mathrm{mT}\) und \(f=25\,\mathrm{Hz}\). Zu Beginn steht die Spulenfläche senkrecht zu den Feldlinien.</p>
-      <ol type="a"><li>Berechne die Scheitelspannung.</li><li>Gib die Zeitfunktion an und skizziere eine Periode.</li><li>Die Drehfrequenz wird verdoppelt. Beschreibe und berechne die Änderungen.</li></ol>
-    </div>
-    <div class="ind-task">
-      <h3>Aufgabe 9: Sinusförmige Wechselspannung</h3>
-      <p>Es gilt \(f=50\,\mathrm{Hz}\) und \(\hat U=10\,\mathrm V\), wobei \(U(0)=0\) ist und die Spannung zunächst steigt.</p>
-      <ol type="a"><li>Berechne \(T\) sowie \(U\) bei \(t=5\,\mathrm{ms}\), \(10\,\mathrm{ms}\) und \(15\,\mathrm{ms}\).</li><li>Gib allgemein die Zeiten der Nulldurchgänge und Extremwerte an.</li><li>Berechne \(U(7\,\mathrm{ms})\).</li><li>Gib für einen Widerstand \(R\) die Zeitfunktion der Stromstärke an.</li></ol>
-    </div>
     <div class="wb-section-break"></div>
-    <div data-wb-type="heftaufgabe"><script class="wb-config" type="application/json">
+    <div data-wb-type="heftaufgabe">
+      <h2>Aufgaben zur Wechselspannung</h2>
+      <script class="wb-config" type="application/json">
       {
         "id": "ind_essay_wechselspannung",
-        "title": "Heftaufgaben: Wechselspannungsrechnungen",
+        "title": "Aufgaben zur Wechselspannung",
         "hint": "Bearbeite beide Aufgaben im Heft. Nutze SI-Einheiten und gib an, in welcher Einheit du die Zeit einsetzt.",
         "tasks": [
           {
-            "title": "8: Rotierende Spule",
+            "number": "8.",
+            "title": "Rotierende Spule",
+            "content": "auftrag-1",
             "hint": "Bestimme zuerst ω aus der Drehfrequenz. Prüfe den Startwert der Spannung aus der Orientierung der Spulenfläche."
           },
           {
-            "title": "9: Sinusspannung am Widerstand",
+            "number": "9.",
+            "title": "Sinusförmige Wechselspannung",
+            "content": "auftrag-2",
             "hint": "Markiere Viertelschritte einer Periode. Für einen ohmschen Widerstand kannst du U(t) durch R teilen."
           }
         ]
       }
-      </script></div>
+      </script>
+      <template data-wb-heft-content="auftrag-1">
+        <p>Eine quadratische Spule mit \(A=15\,\mathrm{cm^2}\) und \(n=100\) rotiert in einem homogenen Feld mit \(B=40\,\mathrm{mT}\) und \(f=25\,\mathrm{Hz}\). Zu Beginn steht die Spulenfläche senkrecht zu den Feldlinien.</p>
+<ol type="a"><li>Berechne die Scheitelspannung.</li><li>Gib die Zeitfunktion an und skizziere eine Periode.</li><li>Die Drehfrequenz wird verdoppelt. Beschreibe und berechne die Änderungen.</li></ol>
+      </template>
+      <template data-wb-heft-content="auftrag-2">
+        <p>Es gilt \(f=50\,\mathrm{Hz}\) und \(\hat U=10\,\mathrm V\), wobei \(U(0)=0\) ist und die Spannung zunächst steigt.</p>
+<ol type="a"><li>Berechne \(T\) sowie \(U\) bei \(t=5\,\mathrm{ms}\), \(10\,\mathrm{ms}\) und \(15\,\mathrm{ms}\).</li><li>Gib allgemein die Zeiten der Nulldurchgänge und Extremwerte an.</li><li>Berechne \(U(7\,\mathrm{ms})\).</li><li>Gib für einen Widerstand \(R\) die Zeitfunktion der Stromstärke an.</li></ol>
+      </template>
+    </div>
     <div class="wb-section-break"></div>
     <div data-wb-type="reveal"><script class="wb-config" type="application/json">{"id":"ind_reveal_wechsel","title":"Ergebnisse kontrollieren","question":"Welche Zahlenwerte und Funktionen ergeben sich?","answer":"Aufgabe 8: A = 1,5·10⁻³ m² und ω = 50π s⁻¹. Damit ist Û = nBAω ≈ 0,94 V und U(t) = 0,94 V·sin(50π t). Bei doppelter Frequenz verdoppeln sich ω und Û; die Periodendauer halbiert sich. Aufgabe 9: T = 20 ms und U(t) = 10 V·sin(100π t). Es gilt U(5 ms)=10 V, U(10 ms)=0 V, U(15 ms)=−10 V und U(7 ms)≈8,09 V. Nulldurchgänge liegen bei t=kT/2, Extremwerte bei t=T/4+kT/2. Am Widerstand ist I(t)=(10 V/R)·sin(100π t)."}</script></div>
     <div class="wb-section-break"></div>
@@ -268,43 +300,43 @@
     <div class="wb-callout"><strong>Induktivität aus Messwerten</strong><div class="physics-formula">\[L=\frac{|U_\mathrm{ind}|}{|\dot I|}\]</div><p>Beispiel: Aus \(|U_\mathrm{ind}|=0{,}36\,\mathrm{mV}\) und \(|\dot I|=1{,}1\,\mathrm{A/s}\) folgt \(L\approx0{,}33\,\mathrm{mH}\).</p></div>
     <figure class="ind-figure"><img src="bilder/messung-induktivitaet.png" alt="Dreiecksförmiger Stromverlauf und nahezu rechteckiger Verlauf der induzierten Spannung"><figcaption>Konstante positive oder negative Steigung von \(I(t)\) erzeugt eine konstante Induktionsspannung mit entgegengesetztem Vorzeichen.</figcaption></figure>
     <div class="wb-section-break"></div>
-    <div class="ind-task">
-      <h3>Aufgabe 10: Induktivität und Schaltvorgänge</h3>
-      <ol type="a"><li>Untersuche, wie sich \(L\) einer langen Spule ändert, wenn Windungszahl und Querschnittsfläche jeweils verdoppelt werden. Erörtere, ob \(L\) vom ohmschen Widerstand abhängt.</li><li>In der Ausschaltanordnung gilt \(R_1=10\,\Omega\) und \(U_0=2\,\mathrm V\). Berechne \(I_\mathrm{max}\), begründe \(U_\mathrm{ind,max}=(R_1+R_2)I_\mathrm{max}\) und bestimme \(R_2\), damit \(80\,\mathrm V\) erreicht werden.</li><li>Eine luftgefüllte Zylinderspule besitzt \(n=3000\), \(R=20\,\Omega\), \(l=32\,\mathrm{cm}\), Durchmesser \(6{,}0\,\mathrm{cm}\) und \(U_0=5{,}0\,\mathrm V\). Bestimme \(L\), \(I_\mathrm{max}\), \(\dot I(0)\) und skizziere \(I(t)\).</li></ol>
-    </div>
-    <div class="ind-grid">
-      <figure class="ind-figure"><img src="bilder/aufgabe-4-spule.png" alt="Strom-Zeit-Diagramm einer Spule beim Einschalten"><figcaption>Diagramm für Teil d: Die angelegte Spannung beträgt \(6{,}0\,\mathrm V\).</figcaption></figure>
-      <div class="ind-task">
-        <h3>Aufgabe 10d: Diagramm auswerten</h3>
-        <p>Erkläre den Verlauf von \(I(t)\). Bestimme die induzierte Spannung bei \(t=0\), den ohmschen Widerstand der Spule und ihre Induktivität. Nutze für \(L\) die Anfangstangente.</p>
-      </div>
-    </div>
     <div class="wb-section-break"></div>
-    <div data-wb-type="heftaufgabe"><script class="wb-config" type="application/json">
+    <div data-wb-type="heftaufgabe">
+      <h2>Aufgabe 10: Induktivität und Schaltvorgänge</h2>
+      <script class="wb-config" type="application/json">
       {
         "id": "ind_essay_selbst_rechnen",
-        "title": "Heftaufgaben: Rechnungen zur Selbstinduktion",
+        "title": "Aufgabe 10: Induktivität und Schaltvorgänge",
         "hint": "Dokumentiere im Heft für a bis d jeweils Ansatz, Einheiten und Ergebnis.",
         "tasks": [
           {
-            "title": "Teil a: Parameterabhängigkeit",
+            "number": "a)",
+            "prompt": "Untersuche, wie sich \\(L\\) einer langen Spule ändert, wenn Windungszahl und Querschnittsfläche jeweils verdoppelt werden. Erörtere, ob \\(L\\) vom ohmschen Widerstand abhängt.",
             "hint": "Behandle Windungszahl und Fläche als getrennte Faktoren in der Formel für L."
           },
           {
-            "title": "Teil b: Ausschaltspannung",
+            "number": "b)",
+            "prompt": "In der Ausschaltanordnung gilt \\(R_1=10\\,\\Omega\\) und \\(U_0=2\\,\\mathrm V\\). Berechne \\(I_\\mathrm{max}\\), begründe \\(U_\\mathrm{ind,max}=(R_1+R_2)I_\\mathrm{max}\\) und bestimme \\(R_2\\), damit \\(80\\,\\mathrm V\\) erreicht werden.",
             "hint": "Bestimme für den Augenblick nach dem Öffnen erst I und dann die Spannung am verbleibenden Kreis."
           },
           {
-            "title": "Teil c: Zylinderspule",
+            "number": "c)",
+            "prompt": "Eine luftgefüllte Zylinderspule besitzt \\(n=3000\\), \\(R=20\\,\\Omega\\), \\(l=32\\,\\mathrm{cm}\\), Durchmesser \\(6{,}0\\,\\mathrm{cm}\\) und \\(U_0=5{,}0\\,\\mathrm V\\). Bestimme \\(L\\), \\(I_\\mathrm{max}\\), \\(\\dot I(0)\\) und skizziere \\(I(t)\\).",
             "hint": "Berechne den Spulenquerschnitt mit dem Radius. Nutze danach für den Beginn die Steigung und für das Ende den Gleichstromwert."
           },
           {
-            "title": "Teil d: Diagramm",
+            "number": "d)",
+            "content": "auftrag-1",
             "hint": "Lies den Endwert und die Anfangstangente getrennt ab. Welche Schaltungsgröße ergibt sich jeweils daraus?"
           }
         ]
       }
-      </script></div>
+      </script>
+      <template data-wb-heft-content="auftrag-1">
+        <p>Erkläre den Verlauf von \(I(t)\). Bestimme die induzierte Spannung bei \(t=0\), den ohmschen Widerstand der Spule und ihre Induktivität. Nutze für \(L\) die Anfangstangente.</p>
+<figure class="ind-figure"><img src="bilder/aufgabe-4-spule.png" alt="Strom-Zeit-Diagramm einer Spule beim Einschalten"><figcaption>Diagramm für Teil d: Die angelegte Spannung beträgt \(6{,}0\,\mathrm V\).</figcaption></figure>
+      </template>
+    </div>
     <div class="wb-section-break"></div>
     <div data-wb-type="reveal"><script class="wb-config" type="application/json">{"id":"ind_reveal_selbst_rechnen","title":"Ergebnisse kontrollieren","question":"Welche zentralen Ergebnisse erhältst du?","answer":"a) Wegen L ∼ n²A wächst L insgesamt auf das Achtfache; der ohmsche Widerstand kommt in der geometrischen L-Formel nicht vor. b) I_max = 0,20 A und aus 80 V = (10 Ω + R₂)·0,20 A folgt R₂ = 390 Ω. c) Mit A = π(0,030 m)² folgt L ≈ 0,100 H, I_max = 0,250 A und İ(0) = U₀/L ≈ 50 A/s. d) Zu Beginn ist U_ind = −6,0 V. Aus I_max ≈ 0,12 A folgt R ≈ 50 Ω. Die Anfangstangente liefert ungefähr İ(0) ≈ 0,060 A/s und damit L ≈ 100 H."}</script></div>
     <div class="wb-section-break"></div>
@@ -413,49 +445,72 @@
     </div>
     <div class="wb-callout"><strong>Formelsammlung Induktion</strong><div class="physics-formula">\[\Phi=BA_\perp,\qquad U_\mathrm{ind}=-n\dot\Phi\]</div><div class="physics-formula">\[U_\mathrm{ind}=-L\dot I,\qquad L=\mu_0\mu_r\frac{n^2A}{l}\]</div><div class="physics-formula">\[E_\mathrm{mag}=\frac12LI^2,\qquad \rho_\mathrm{mag}=\frac{B^2}{2\mu_0\mu_r}\]</div><div class="physics-formula">\[U(t)=\hat U\sin(\omega t),\qquad \hat U=nBA\omega\]</div></div>
     <div class="wb-section-break"></div>
-    <div class="ind-grid">
-      <figure class="ind-figure"><img src="bilder/aufgabe-1a-rahmen.png" alt="Teilweise im Magnetfeld befindlicher quadratischer Rahmen wird nach oben gezogen"><figcaption>Abschlussaufgabe 1: Rahmen mit \(500\) Windungen im räumlich begrenzten Magnetfeld.</figcaption></figure>
-      <div class="ind-task"><h3>Aufgabe 12: Bewegter Rahmen</h3><p>Ein quadratischer Rahmen mit Kantenlänge \(6{,}0\,\mathrm{cm}\) und \(500\) Windungen befindet sich teilweise in einem Feld mit \(B=2{,}1\,\mathrm{mT}\). Die Feldlinien zeigen in die Zeichenebene, der Rahmen wird mit \(1{,}0\,\mathrm{mm/s}\) nach oben gezogen.</p><ol type="a"><li>Erläutere die Polung zwischen \(P\) und \(Q\).</li><li>Berechne \(U_{PQ}\), solange der Rahmen das Feld verlässt.</li><li>Der Rahmen fällt nun von oben frei in das Feld; bei \(t=0\) liegt seine untere Kante am Feldrand. Entscheide, welches der vier Diagramme den Spannungsverlauf während des Eintauchens beschreibt.</li></ol></div>
-    </div>
-    <figure class="ind-figure"><img src="bilder/aufgabe-1c-rahmen.png" alt="Vier mögliche Spannungsverläufe für einen frei fallenden Rahmen"><figcaption>Vier Hypothesen für Teil c. Begründe deine Auswahl aus dem Fallgesetz und dem Induktionsgesetz.</figcaption></figure>
-    <div><strong>Aufgaben 13 bis 15</strong><p>Diese Aufgaben verbinden Energie, Produktregel und die Umkehrung des Induktionsgesetzes und gehören zur vertieften quantitativen Auswertung.</p></div>
-    <div class="ind-task"><h3>Aufgabe 13: Energie beim Einschieben</h3><p>Ein quadratischer Rahmen mit Seitenlänge \(50\,\mathrm{cm}\) wird in \(0{,}50\,\mathrm s\) vollständig in ein homogenes Feld mit \(B=2{,}0\,\mathrm T\) geschoben. Er ist über \(R=0{,}20\,\Omega\) geschlossen.</p><ol type="a"><li>Berechne \(U_\mathrm{ind}\) und \(I\).</li><li>Berechne die notwendige äußere Kraft.</li><li>Bestimme mechanische Energie und Leistung sowie auf zwei Wegen die umgewandelte elektrische Energie.</li><li>Untersuche alle Änderungen, wenn der Einschub in der halben Zeit erfolgt.</li></ol></div>
-    <div class="ind-task"><h3>Aufgabe 14: Rotation und Feldänderung gleichzeitig</h3><p>In einer \(50\,\mathrm{cm}\) langen Feldspule mit \(n_F=10^4\) und \(I_F=2{,}0\,\mathrm A\) befindet sich ein quadratischer Rahmen mit \(1000\) Windungen und \(10\,\mathrm{cm}\) Seitenlänge.</p><ol type="a"><li>Der Rahmen rotiert \(20\)-mal pro Sekunde um eine Flächenachse. Stelle \(U(t)\) auf.</li><li>Der Rahmen ruht senkrecht zu den Feldlinien; stattdessen steigt der Feldstrom gemäß \(I_F(t)=(0{,}10\,\mathrm{A/s})t\). Stelle \(U(t)\) auf.</li><li>Leite \(U(t)\) her, wenn Rotation und Feldzunahme gleichzeitig stattfinden.</li></ol></div>
-<div class="ind-grid" data-course-media="stack">
-      <figure class="ind-figure"><img src="bilder/aufgabe-4-drahtrahmen.png" alt="Stückweise konstante Induktionsspannung eines Drahtrahmens"><figcaption>Spannungsverlauf für Aufgabe 15.</figcaption></figure>
-      <div class="ind-task"><h3>Aufgabe 15: Aus Spannung auf Ursache schließen</h3><p>Ein quadratischer Drahtrahmen hat \(100\) Windungen und \(5{,}0\,\mathrm{cm}\) Seitenlänge. Er steht stets senkrecht zu den Feldlinien.</p><ol type="a"><li>Beschreibe mögliche Versuchsbedingungen für den dargestellten Verlauf.</li><li>Der Rahmen ruht, \(B(0)=0\). Zeichne das zugehörige \(B\)-\(t\)-Diagramm.</li><li>Alternativ gilt konstant \(B=0{,}20\,\mathrm T\). Beschreibe eine passende Bewegung des Rahmens.</li></ol></div>
-    </div>
-    <div class="ind-task"><h3>Aufgabe 16: Spule an Gleichspannung</h3><p>Eine Spule besitzt \(L=8{,}0\,\mathrm H\), \(R=15\,\Omega\) und wird an \(U_0=6{,}0\,\mathrm V\) angeschlossen.</p><ol type="a"><li>Erläutere den zeitlichen Stromverlauf und bestimme \(I_\mathrm{max}\).</li><li>Berechne \(\dot I(0)\).</li><li>Skizziere \(I(t)\) mithilfe von Anfangssteigung und Endwert.</li><li>Beschreibe die Änderung, wenn die Windungszahl bei sonst gleicher Bauart halbiert wird.</li></ol></div>
     <div class="wb-section-break"></div>
-    <div data-wb-type="heftaufgabe"><script class="wb-config" type="application/json">
+    <div data-wb-type="heftaufgabe">
+      <h2>Gemischte Aufgaben zur Induktion</h2>
+      <script class="wb-config" type="application/json">
       {
         "id": "ind_essay_abschlussaufgaben",
-        "title": "Heftaufgaben: Lösungen zu den Abschlussaufgaben",
-        "hint": "Arbeite im Heft. Notiere jeweils Ansatz, Rechnung und physikalische Begründung.",
+        "title": "Gemischte Aufgaben zur Induktion",
+        "hint": "Arbeite im Heft. Notiere jeweils Ansatz, Rechnung und physikalische Begründung. Aufgaben 13 bis 15 gehören zur vertieften quantitativen Auswertung.",
         "tasks": [
           {
-            "title": "12: Rahmen an der Feldgrenze",
+            "number": "12.",
+            "title": "Bewegter Rahmen",
+            "content": "auftrag-1",
             "hint": "Vergleiche die Änderung der vom Feld durchsetzten Fläche beim Herausziehen und beim Hineinfallen."
           },
           {
-            "title": "13: Einschieben und Energie (LF)",
+            "number": "13.",
+            "title": "Energie beim Einschieben",
+            "content": "auftrag-2",
             "hint": "Stelle zuerst die induzierte Spannung und den Strom auf. Vergleiche mechanische Leistung und elektrische Leistung."
           },
           {
-            "title": "14: Rotation und Feldänderung (LF)",
+            "number": "14.",
+            "title": "Rotation und Feldänderung gleichzeitig",
+            "content": "auftrag-3",
             "hint": "Schreibe den Fluss als Produkt aus B(t) und der wirksamen Fläche auf. Wende bei zwei zeitabhängigen Faktoren die Produktregel an."
           },
           {
-            "title": "15: Spannung auswerten (LF)",
+            "number": "15.",
+            "title": "Aus Spannung auf Ursache schließen",
+            "content": "auftrag-4",
             "hint": "Um aus U(t) den Flussverlauf zu rekonstruieren, betrachte die Fläche unter den einzelnen Spannungsabschnitten."
           },
           {
-            "title": "16: Einschalten einer Spule",
+            "number": "16.",
+            "title": "Spule an Gleichspannung",
+            "content": "auftrag-5",
             "hint": "Bestimme den Grenzwert mit dem ohmschen Widerstand und die Anfangssteigung aus der Selbstinduktionsspannung."
           }
         ]
       }
-      </script></div>
+      </script>
+      <template data-wb-heft-content="auftrag-1">
+        <p>Ein quadratischer Rahmen mit Kantenlänge \(6{,}0\,\mathrm{cm}\) und \(500\) Windungen befindet sich teilweise in einem Feld mit \(B=2{,}1\,\mathrm{mT}\). Die Feldlinien zeigen in die Zeichenebene, der Rahmen wird mit \(1{,}0\,\mathrm{mm/s}\) nach oben gezogen.</p>
+<ol type="a"><li>Erläutere die Polung zwischen \(P\) und \(Q\).</li><li>Berechne \(U_{PQ}\), solange der Rahmen das Feld verlässt.</li><li>Der Rahmen fällt nun von oben frei in das Feld; bei \(t=0\) liegt seine untere Kante am Feldrand. Entscheide, welches der vier Diagramme den Spannungsverlauf während des Eintauchens beschreibt.</li></ol>
+<figure class="ind-figure"><img src="bilder/aufgabe-1a-rahmen.png" alt="Teilweise im Magnetfeld befindlicher quadratischer Rahmen wird nach oben gezogen"><figcaption>Abschlussaufgabe 1: Rahmen mit \(500\) Windungen im räumlich begrenzten Magnetfeld.</figcaption></figure>
+<figure class="ind-figure"><img src="bilder/aufgabe-1c-rahmen.png" alt="Vier mögliche Spannungsverläufe für einen frei fallenden Rahmen"><figcaption>Vier Hypothesen für Teil c. Begründe deine Auswahl aus dem Fallgesetz und dem Induktionsgesetz.</figcaption></figure>
+      </template>
+      <template data-wb-heft-content="auftrag-2">
+        <p>Ein quadratischer Rahmen mit Seitenlänge \(50\,\mathrm{cm}\) wird in \(0{,}50\,\mathrm s\) vollständig in ein homogenes Feld mit \(B=2{,}0\,\mathrm T\) geschoben. Er ist über \(R=0{,}20\,\Omega\) geschlossen.</p>
+<ol type="a"><li>Berechne \(U_\mathrm{ind}\) und \(I\).</li><li>Berechne die notwendige äußere Kraft.</li><li>Bestimme mechanische Energie und Leistung sowie auf zwei Wegen die umgewandelte elektrische Energie.</li><li>Untersuche alle Änderungen, wenn der Einschub in der halben Zeit erfolgt.</li></ol>
+      </template>
+      <template data-wb-heft-content="auftrag-3">
+        <p>In einer \(50\,\mathrm{cm}\) langen Feldspule mit \(n_F=10^4\) und \(I_F=2{,}0\,\mathrm A\) befindet sich ein quadratischer Rahmen mit \(1000\) Windungen und \(10\,\mathrm{cm}\) Seitenlänge.</p>
+<ol type="a"><li>Der Rahmen rotiert \(20\)-mal pro Sekunde um eine Flächenachse. Stelle \(U(t)\) auf.</li><li>Der Rahmen ruht senkrecht zu den Feldlinien; stattdessen steigt der Feldstrom gemäß \(I_F(t)=(0{,}10\,\mathrm{A/s})t\). Stelle \(U(t)\) auf.</li><li>Leite \(U(t)\) her, wenn Rotation und Feldzunahme gleichzeitig stattfinden.</li></ol>
+      </template>
+      <template data-wb-heft-content="auftrag-4">
+        <p>Ein quadratischer Drahtrahmen hat \(100\) Windungen und \(5{,}0\,\mathrm{cm}\) Seitenlänge. Er steht stets senkrecht zu den Feldlinien.</p>
+<ol type="a"><li>Beschreibe mögliche Versuchsbedingungen für den dargestellten Verlauf.</li><li>Der Rahmen ruht, \(B(0)=0\). Zeichne das zugehörige \(B\)-\(t\)-Diagramm.</li><li>Alternativ gilt konstant \(B=0{,}20\,\mathrm T\). Beschreibe eine passende Bewegung des Rahmens.</li></ol>
+<figure class="ind-figure"><img src="bilder/aufgabe-4-drahtrahmen.png" alt="Stückweise konstante Induktionsspannung eines Drahtrahmens"><figcaption>Spannungsverlauf für Aufgabe 15.</figcaption></figure>
+      </template>
+      <template data-wb-heft-content="auftrag-5">
+        <p>Eine Spule besitzt \(L=8{,}0\,\mathrm H\), \(R=15\,\Omega\) und wird an \(U_0=6{,}0\,\mathrm V\) angeschlossen.</p>
+<ol type="a"><li>Erläutere den zeitlichen Stromverlauf und bestimme \(I_\mathrm{max}\).</li><li>Berechne \(\dot I(0)\).</li><li>Skizziere \(I(t)\) mithilfe von Anfangssteigung und Endwert.</li><li>Beschreibe die Änderung, wenn die Windungszahl bei sonst gleicher Bauart halbiert wird.</li></ol>
+      </template>
+    </div>
     <div class="wb-section-break"></div>
     <div data-wb-type="reveal"><script class="wb-config" type="application/json">{"id":"ind_reveal_abschlussaufgaben","title":"Ergebnischeck öffnen","question":"Welche Ergebnisse und Verläufe sind zentral?","answer":"Aufgabe 12: P ist positiv gegenüber Q, der Spannungsbetrag beträgt 0,063 mV; beim freien Fall wächst v proportional zu t, daher passt während des Eintauchens Diagramm 2. Aufgabe 13: U_ind = 1,0 V, I = 5,0 A, F = 5,0 N, W = E_el = 2,5 J und P = 5,0 W. In halber Zeit verdoppeln sich U, I, F und Energie; die Leistung vervierfacht sich. Aufgabe 14: Für a gilt B ≈ 0,0503 T, ω = 40π s⁻¹ und Û ≈ 63,2 V. In b ist U konstant etwa −25,1 mV. Teil c folgt aus der Produktregel für B(t)cos(ωt). Aufgabe 15: Aus U = −nA·Ḃ folgen B-Steigungen −0,040 T/s, 0 und +0,020 T/s. Bei konstantem B entsprechen diese Abschnitte konstantem Verkleinern, Stillstand und langsamerem Vergrößern der wirksamen Fläche. Aufgabe 16: I_max = 0,40 A, İ(0) = 0,75 A/s und τ = L/R ≈ 0,53 s. Halbiert man n, sinkt L näherungsweise auf ein Viertel und der Strom steigt schneller an."}</script></div>
     <div class="wb-section-break"></div>

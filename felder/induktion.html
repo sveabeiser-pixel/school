@@ -93,24 +93,37 @@
     <div class="wb-section-break"></div>
     <div data-wb-type="mcq"><script class="wb-config" type="application/json">{"id":"ind_mcq_grund","title":"Check: Wann entsteht Induktionsspannung?","hint":"Mehrere Antworten können richtig sein.","shuffleChoices":true,"questions":[{"text":"Welche Situationen können eine Induktionsspannung erzeugen?","multiple":true,"choices":[{"id":"a","label":"Ein Magnet ruht dauerhaft unverändert neben einer Spule."},{"id":"b","label":"Ein Magnet wird in eine Spule hineingeschoben."},{"id":"c","label":"Die Stromstärke in einer benachbarten Spule ändert sich."},{"id":"d","label":"Eine Leiterschleife dreht sich in einem Magnetfeld."}],"correct":["b","c","d"],"explain":"In b, c und d ändert sich die magnetische Situation der Leiterschleife. Ein unveränderter Ruhezustand erzeugt dagegen keine dauerhafte Induktionsspannung."}]}</script></div>
     <div class="wb-section-break"></div>
-    <div class="ind-task">
-      <h3>Aufgabe 1: Fallender Stabmagnet</h3>
-      <p>Ein Stabmagnet fällt im Schwerefeld durch eine Spule. An den Spulenenden wird eine Induktionsspannung gemessen.</p>
-      <ol type="a"><li>Skizziere qualitativ in einem gemeinsamen Zeitdiagramm die Geschwindigkeit des Magneten und die Induktionsspannung.</li><li>Erläutere, wie Fallhöhe, Magnetstärke und Windungszahl die Diagramme beeinflussen.</li><li>Der Magnet fällt mit vertauschten Polen durch die Spule. Beschreibe die Veränderung am Spannungsdiagramm.</li></ol>
-    </div>
     <div class="wb-section-break"></div>
-    <div data-wb-type="heftaufgabe"><script class="wb-config" type="application/json">
+    <div data-wb-type="heftaufgabe">
+      <h2>Aufgabe 1: Fallender Stabmagnet</h2>
+      <script class="wb-config" type="application/json">
       {
         "id": "ind_essay_fallmagnet",
-        "title": "Heftaufgabe: Auswertung zum fallenden Magneten",
+        "title": "Aufgabe 1: Fallender Stabmagnet",
         "tasks": [
           {
-            "prompt": "Skizziere zu Aufgabe 1 die Zeitverläufe im Heft. Begründe Zeitpunkt, Richtung und Betrag der Spannungsausschläge.",
+            "number": "a)",
+            "prompt": "Skizziere qualitativ in einem gemeinsamen Zeitdiagramm die Geschwindigkeit des Magneten und die Induktionsspannung.",
             "hint": "Markiere im Zeitdiagramm Annäherung, Durchgang und Entfernung. Betrachte für das Vorzeichen nicht den Fluss selbst, sondern seine Änderung."
+          },
+          {
+            "number": "b)",
+            "prompt": "Erläutere, wie Fallhöhe, Magnetstärke und Windungszahl die Diagramme beeinflussen.",
+            "hint": "Vergleiche zunächst nur die Geschwindigkeit beim Eintritt. Ändere anschließend Magnetstärke oder Windungszahl getrennt."
+          },
+          {
+            "number": "c)",
+            "prompt": "Der Magnet fällt mit vertauschten Polen durch die Spule. Beschreibe die Veränderung am Spannungsdiagramm.",
+            "hint": "Achte darauf, welche Orientierung des Flusses sich ändert und welche Zeitpunkte unverändert bleiben."
           }
-        ]
+        ],
+        "introContent": "angaben"
       }
-      </script></div>
+      </script>
+      <template data-wb-heft-content="angaben">
+        <p>Ein Stabmagnet fällt im Schwerefeld durch eine Spule. An den Spulenenden wird eine Induktionsspannung gemessen.</p>
+      </template>
+    </div>
     <div class="wb-section-break"></div>
   </section>
 
@@ -132,24 +145,43 @@
     <div class="wb-section-break"></div>
     <div data-wb-type="verify"><script class="wb-config" type="application/json">{"id":"ind_verify_parallel","title":"Stopp und check","hint":"Prüfe die Aussage mithilfe der Lorentzkraft.","statement":"Ein Leiter, der sich parallel zu den Magnetfeldlinien bewegt, zeigt eine Induktionsspannung, weil seine Geschwindigkeit nicht null ist.","answer":false,"explain":"Parallel zum Magnetfeld ist die senkrechte Geschwindigkeitskomponente null. Deshalb wirkt keine Lorentzkraft längs des Leiters und U_ind ist null."}</script></div>
     <div class="wb-section-break"></div>
-    <div class="ind-task">
-      <h3>Aufgabe 2: Bewegter Leiter im homogenen Magnetfeld</h3>
-      <p>Ein Leiter der Länge \(d=5{,}0\,\mathrm{cm}\) wird mit \(v=20\,\mathrm{cm/s}\) orthogonal zu den Feldlinien durch ein homogenes Magnetfeld mit \(B=0{,}10\,\mathrm T\) bewegt.</p>
-      <ol type="a"><li>Erkläre, wie die konstante Induktionsspannung zwischen den Leiterenden entsteht.</li><li>Berechne die induzierte Spannung.</li><li>Die Leiterenden werden über Kabel und einen Widerstand \(R=20\,\Omega\) geschlossen. Berechne die Stromstärke.</li><li>Berechne den Betrag der Lorentzkraft auf den Leiter und gib ihre Richtung an.</li></ol>
-    </div>
     <div class="wb-section-break"></div>
-    <div data-wb-type="heftaufgabe"><script class="wb-config" type="application/json">
+    <div data-wb-type="heftaufgabe">
+      <h2>Aufgabe 2: Bewegter Leiter im homogenen Magnetfeld</h2>
+      <script class="wb-config" type="application/json">
       {
         "id": "ind_essay_bewegter_leiter",
-        "title": "Heftaufgabe: Rechnung zum bewegten Leiter",
+        "title": "Aufgabe 2: Bewegter Leiter im homogenen Magnetfeld",
         "tasks": [
           {
-            "prompt": "Beantworte Aufgabe 2 im Heft. Rechne alle Größen zuerst in SI-Einheiten um.",
-            "hint": "Unterscheide den offenen Stab vom geschlossenen Stromkreis. Bestimme erst U, dann I und danach die Kraft auf den Leiter."
+            "number": "a)",
+            "prompt": "Erkläre, wie die konstante Induktionsspannung zwischen den Leiterenden entsteht.",
+            "hint": "Verfolge die Bewegung der Elektronen, bis zwei entgegengesetzte Kräfte gleich groß sind."
+          },
+          {
+            "number": "b)",
+            "prompt": "Berechne die induzierte Spannung.",
+            "hint": "Welche Geschwindigkeitskomponente trägt hier zur Induktion bei?"
+          },
+          {
+            "number": "c)",
+            "prompt": "Die Leiterenden werden über Kabel und einen Widerstand \\(R=20\\,\\Omega\\) geschlossen. Berechne die Stromstärke.",
+            "hint": "Überlege, welche Spannung nach dem Schließen den Strom durch den Widerstand treibt."
+          },
+          {
+            "number": "d)",
+            "prompt": "Berechne den Betrag der Lorentzkraft auf den Leiter und gib ihre Richtung an.",
+            "hint": "Setze den berechneten Strom in die Leiterkraftformel ein. Prüfe die Richtung mit der Lenz’schen Regel."
           }
-        ]
+        ],
+        "hint": "Rechne alle gegebenen Größen zuerst in SI-Einheiten um. Bearbeite die Aufgabe im Heft.",
+        "introContent": "angaben"
       }
-      </script></div>
+      </script>
+      <template data-wb-heft-content="angaben">
+        <p>Ein Leiter der Länge \(d=5{,}0\,\mathrm{cm}\) wird mit \(v=20\,\mathrm{cm/s}\) orthogonal zu den Feldlinien durch ein homogenes Magnetfeld mit \(B=0{,}10\,\mathrm T\) bewegt.</p>
+      </template>
+    </div>
     <div class="wb-section-break"></div>
     <div data-wb-type="reveal"><script class="wb-config" type="application/json">{"id":"ind_reveal_bewegter_leiter","title":"Lösung kontrollieren","question":"Welche Ergebnisse erhältst du in b bis d?","answer":"Mit d = 0,050 m und v = 0,20 m/s folgt U_ind = Bvd = 1,0 mV. Daraus ergibt sich I = U/R = 50 µA. Der stromdurchflossene Leiter erfährt F = BId = 2,5 · 10⁻⁷ N. Nach der Lenz'schen Regel ist diese Kraft der verursachenden Bewegung entgegengerichtet."}</script></div>
     <div class="wb-section-break"></div>
@@ -186,26 +218,39 @@
     <div class="wb-section-break"></div>
     <div data-wb-type="reveal"><script class="wb-config" type="application/json">{"id":"ind_reveal_flaechenbeispiel","title":"Beispielrechnung öffnen","question":"Wie groß ist die mittlere Spannung, und wie verläuft U_ind(t) bei gleichmäßig beschleunigter Bewegung aus der Ruhe?","answer":"Die Fläche ändert sich um 48 cm² = 0,0048 m². Deshalb ist der Mittelwert U_ind = B · ΔA/Δt = 1,2 mV. Für die beschleunigte Bewegung folgt aus h = 1/2 at² die Beschleunigung a = 3,0 m/s². Mit v(t) = at und dA/dt = d · v(t) ergibt sich U_ind(t) = 0,012 V/s · t für 0 ≤ t ≤ 0,20 s. Die Spannung steigt linear von 0 auf 2,4 mV; ihr Zeitmittel beträgt wieder 1,2 mV."}</script></div>
     <div class="wb-section-break"></div>
-    <div class="ind-task">
-      <h3>Aufgabe 3: Fläche verkleinern oder Schleife drehen</h3>
-      <p>Eine Leiterschleife mit \(A_1=50\,\mathrm{cm^2}\) steht senkrecht zu den Feldlinien eines Magnetfelds mit \(B=0{,}20\,\mathrm T\). In \(0{,}10\,\mathrm s\) wird sie auf \(A_2=5{,}0\,\mathrm{cm^2}\) zusammengedrückt.</p>
-      <ol type="a"><li>Erläutere, warum eine Spannung induziert wird.</li><li>Berechne den Betrag der mittleren Induktionsspannung.</li><li>Bestimme den Drehwinkel, der in derselben Zeit dieselbe Änderung der wirksamen Fläche erzeugen würde.</li></ol>
-    </div>
-    <div><strong>Rechenteile b und c</strong><p>Teil a sichert zuerst die physikalische Begründung. Danach folgen die quantitative Flächen- und Winkelrechnung.</p></div>
     <div class="wb-section-break"></div>
-    <div data-wb-type="heftaufgabe"><script class="wb-config" type="application/json">
+    <div data-wb-type="heftaufgabe">
+      <h2>Aufgabe 3: Fläche verkleinern oder Schleife drehen</h2>
+      <script class="wb-config" type="application/json">
       {
         "id": "ind_essay_flaechenaenderung",
-        "title": "Heftaufgabe: Induktion durch Flächenänderung",
+        "title": "Aufgabe 3: Fläche verkleinern oder Schleife drehen",
         "hint": "Arbeite im Heft. Nutze für c die wirksame Fläche A · cos φ.",
         "tasks": [
           {
-            "title": "Deine Begründung und Rechnung",
+            "number": "a)",
+            "prompt": "Erläutere, warum eine Spannung induziert wird.",
+            "hint": "Welche der Größen B, A und Orientierung verändert sich beim Zusammendrücken?"
+          },
+          {
+            "number": "b)",
+            "prompt": "Berechne den Betrag der mittleren Induktionsspannung.",
+            "hint": "Verwende die Differenz aus Anfangs- und Endfläche. Rechne beide Flächen vor dem Einsetzen um."
+          },
+          {
+            "number": "c)",
+            "prompt": "Bestimme den Drehwinkel, der in derselben Zeit dieselbe Änderung der wirksamen Fläche erzeugen würde.",
             "hint": "Berechne die Differenz der alten und neuen wirksamen Fläche. Für die Drehung muss der Fluss um denselben Betrag abnehmen."
           }
-        ]
+        ],
+        "introContent": "angaben"
       }
-      </script></div>
+      </script>
+      <template data-wb-heft-content="angaben">
+        <p>Eine Leiterschleife mit \(A_1=50\,\mathrm{cm^2}\) steht senkrecht zu den Feldlinien eines Magnetfelds mit \(B=0{,}20\,\mathrm T\). In \(0{,}10\,\mathrm s\) wird sie auf \(A_2=5{,}0\,\mathrm{cm^2}\) zusammengedrückt.</p>
+<div><strong>Rechenteile b und c</strong><p>Teil a sichert zuerst die physikalische Begründung. Danach folgen die quantitative Flächen- und Winkelrechnung.</p></div>
+      </template>
+    </div>
     <div class="wb-section-break"></div>
     <div data-wb-type="reveal"><script class="wb-config" type="application/json">{"id":"ind_reveal_flaechenaufgabe","title":"Ergebnisse kontrollieren","question":"Welche Ergebnisse erhältst du für b und c?","answer":"Die Flächenänderung beträgt 45 cm² = 4,5 · 10⁻³ m². Damit ist der Betrag der mittleren Spannung 9,0 mV. Beim Drehen muss die wirksame Fläche von A auf 0,1 A sinken. Aus cos(phi) = 0,1 folgt phi ≈ 84,3°."}</script></div>
     <div class="wb-section-break"></div>
@@ -247,32 +292,43 @@
     <p>Eine Induktionsspule besitzt \(n=300\) Windungen und \(A_\perp=13{,}2\,\mathrm{cm^2}\). Die Flussdichte nimmt in \(5{,}0\,\mathrm{ms}\) linear von \(0\) auf \(0{,}61\,\mathrm{mT}\) zu.</p>
     <div class="wb-callout"><strong>Rechnung</strong><div class="physics-formula">\[|U_\mathrm{ind}|=300\cdot13{,}2\cdot10^{-4}\,\mathrm{m^2}\cdot\frac{0{,}61\cdot10^{-3}\,\mathrm T}{5{,}0\cdot10^{-3}\,\mathrm s}\approx48\,\mathrm{mV}\]</div><p>Der experimentelle Wert von etwa 47 mV stimmt im Rahmen der Messgenauigkeit mit der Berechnung überein.</p></div>
     <div class="wb-section-break"></div>
-<div class="ind-grid" data-course-media="stack">
-      <figure class="ind-figure">
-        <img src="bilder/aufgabe2-induktionsspule.png" alt="Strom-Zeit-Diagramm einer Feldspule mit konstanten und linearen Abschnitten">
-        <figcaption>Stromstärke der Feldspule für die folgende Aufgabe.</figcaption>
-      </figure>
-      <div class="ind-task">
-        <h3>Aufgabe 4: Feldspule und Induktionsspule</h3>
-        <p>In einer Feldspule mit \(N=16000\) Windungen und \(l=0{,}48\,\mathrm m\) liegt eine Induktionsspule mit \(n=1000\) Windungen und \(A_\perp=28\,\mathrm{cm^2}\). Die Achsen sind parallel. Das Diagramm zeigt \(I(t)\) der Feldspule.</p>
-        <ol type="a"><li>Berechne den maximalen magnetischen Fluss durch eine Windung der Induktionsspule.</li><li>Erläutere, in welchen Zeitabschnitten eine Spannung induziert wird.</li><li>Berechne für \(0&lt;t&lt;8\,\mathrm s\) die Induktionsspannungen und zeichne das zugehörige \(U_\mathrm{ind}\)-t-Diagramm.</li></ol>
-      </div>
-    </div>
-    <div><strong>Verknüpfte Spulenrechnung</strong><p>Hier kombinierst du \(B=\mu_0(N/l)I\) mit dem Induktionsgesetz und wertest ein abschnittsweise lineares Diagramm aus.</p></div>
     <div class="wb-section-break"></div>
-    <div data-wb-type="heftaufgabe"><script class="wb-config" type="application/json">
+    <div data-wb-type="heftaufgabe">
+      <h2>Aufgabe 4: Feldspule und Induktionsspule</h2>
+      <script class="wb-config" type="application/json">
       {
         "id": "ind_essay_induktionsspule",
-        "title": "Heftaufgabe: Auswertung der Induktionsspule",
+        "title": "Aufgabe 4: Feldspule und Induktionsspule",
         "hint": "Arbeite im Heft. Bestimme in jedem Zeitintervall zuerst die Steigung des I-t-Diagramms.",
         "tasks": [
           {
-            "title": "Deine Rechnung und Diagrammbeschreibung",
+            "number": "a)",
+            "prompt": "Berechne den maximalen magnetischen Fluss durch eine Windung der Induktionsspule.",
+            "hint": "Lies den größten Strom aus dem Diagramm ab und berechne daraus zuerst B. Der Fluss ist pro Windung gefragt."
+          },
+          {
+            "number": "b)",
+            "prompt": "Erläutere, in welchen Zeitabschnitten eine Spannung induziert wird.",
+            "hint": "Vergleiche zunächst die waagerechten und geneigten Abschnitte von I(t)."
+          },
+          {
+            "number": "c)",
+            "prompt": "Berechne für \\(0\u003ct\u003c8\\,\\mathrm s\\) die Induktionsspannungen und zeichne das zugehörige \\(U_\\mathrm{ind}\\)-t-Diagramm.",
             "hint": "Markiere die Knicke im I-t-Diagramm. Übertrage die Steigung jedes Abschnitts zuerst auf B und dann auf die Spannung."
           }
-        ]
+        ],
+        "introContent": "angaben"
       }
-      </script></div>
+      </script>
+      <template data-wb-heft-content="angaben">
+        <p>In einer Feldspule mit \(N=16000\) Windungen und \(l=0{,}48\,\mathrm m\) liegt eine Induktionsspule mit \(n=1000\) Windungen und \(A_\perp=28\,\mathrm{cm^2}\). Die Achsen sind parallel. Das Diagramm zeigt \(I(t)\) der Feldspule.</p>
+<figure class="ind-figure">
+        <img src="bilder/aufgabe2-induktionsspule.png" alt="Strom-Zeit-Diagramm einer Feldspule mit konstanten und linearen Abschnitten">
+        <figcaption>Stromstärke der Feldspule für die folgende Aufgabe.</figcaption>
+      </figure>
+<div><strong>Verknüpfte Spulenrechnung</strong><p>Hier kombinierst du \(B=\mu_0(N/l)I\) mit dem Induktionsgesetz und wertest ein abschnittsweise lineares Diagramm aus.</p></div>
+      </template>
+    </div>
     <div class="wb-section-break"></div>
     <div data-wb-type="reveal"><script class="wb-config" type="application/json">{"id":"ind_reveal_induktionsspule","title":"Ergebnisse kontrollieren","question":"Welche Fluss- und Spannungswerte ergeben sich?","answer":"Bei I = 0,100 A ist B_max ≈ 4,19 mT und der maximale Fluss pro Windung Φ_max = B_max A ≈ 11,7 µWb. Von 0 bis 1 s, 4 bis 7 s sowie am Zeitpunkt 2 s ist die Stromstärke abschnittsweise konstant, daher ist U_ind = 0. Für 1 bis 2 s und 7 bis 8 s beträgt der Spannungsbetrag etwa 11,7 mV; für 2 bis 4 s etwa 5,86 mV. Die Vorzeichen der ansteigenden und abfallenden Abschnitte sind entgegengesetzt und hängen zusätzlich von der gewählten Anschlussorientierung ab."}</script></div>
     <div class="wb-section-break"></div>
@@ -436,28 +492,29 @@
     </div>
     <div class="wb-callout"><strong>Vorzeichenform des Induktionsgesetzes</strong><div class="physics-formula">\[U_\mathrm{ind}(t)=-n\,\dot\Phi(t)=-n\frac{\mathrm d\Phi}{\mathrm dt}\]</div><p>Bei festgelegter Orientierung führt eine positive Flussänderungsrate zu einer negativen Induktionsspannung und umgekehrt.</p></div>
     <div class="wb-section-break"></div>
-    <div class="ind-task">
-      <h3>Aufgabe 5: Ring und gekoppelte Leiterschleifen</h3>
-      <ol type="a"><li>Der Nordpol eines Stabmagneten wird schnell einem bifilar aufgehängten Aluminiumring genähert. Entscheide, ob der Ring angezogen oder abgestoßen wird. Bestimme außerdem die Elektronenrichtung im Ring, wenn du von der Magnetseite auf den Ring blickst.</li><li>Zwei Leiterschleifen liegen parallel. In Schleife A fließt ein gegen den Uhrzeigersinn gerichteter Strom, dessen Stärke zunimmt. Begründe, weshalb auch in Schleife B ein Strom fließt, und gib seine Richtung an.</li></ol>
-    </div>
     <div class="wb-section-break"></div>
-    <div data-wb-type="heftaufgabe"><script class="wb-config" type="application/json">
+    <div data-wb-type="heftaufgabe">
+      <h2>Aufgabe 5: Ring und gekoppelte Leiterschleifen</h2>
+      <script class="wb-config" type="application/json">
       {
         "id": "ind_essay_ring",
-        "title": "Heftaufgaben: Lenz-Begründungen",
+        "title": "Aufgabe 5: Ring und gekoppelte Leiterschleifen",
         "hint": "Arbeite im Heft jeweils in drei Schritten: äußere Flussänderung, Gegenfeld, daraus Stromrichtung oder Kraft.",
         "tasks": [
           {
-            "title": "Teil a: Magnet und Ring",
+            "number": "a)",
+            "prompt": "Der Nordpol eines Stabmagneten wird schnell einem bifilar aufgehängten Aluminiumring genähert. Entscheide, ob der Ring angezogen oder abgestoßen wird. Bestimme außerdem die Elektronenrichtung im Ring, wenn du von der Magnetseite auf den Ring blickst.",
             "hint": "Frage zuerst, ob der Fluss durch den Ring beim Annähern größer oder kleiner wird."
           },
           {
-            "title": "Teil b: zwei Schleifen",
+            "number": "b)",
+            "prompt": "Zwei Leiterschleifen liegen parallel. In Schleife A fließt ein gegen den Uhrzeigersinn gerichteter Strom, dessen Stärke zunimmt. Begründe, weshalb auch in Schleife B ein Strom fließt, und gib seine Richtung an.",
             "hint": "Bestimme das Feld der ersten Schleife an der zweiten. Leite deren Stromrichtung erst aus dem notwendigen Gegenfeld ab."
           }
         ]
       }
-      </script></div>
+      </script>
+    </div>
     <div class="wb-section-break"></div>
     <div data-wb-type="reveal"><script class="wb-config" type="application/json">{"id":"ind_reveal_ring","title":"Lösung kontrollieren","question":"Welche Gegenwirkungen ergeben sich?","answer":"a) Der Nordpol vergrößert beim Annähern den magnetischen Fluss durch den Ring. Der Ring erzeugt auf der Magnetseite ebenfalls einen Nordpol und wird abgestoßen. Von der Magnetseite aus betrachtet muss der technische Induktionsstrom gegen den Uhrzeigersinn, der Elektronenstrom also im Uhrzeigersinn verlaufen. b) Der zunehmende Strom in A vergrößert den Fluss durch B. B erzeugt ein Gegenfeld; sein technischer Strom verläuft deshalb im Uhrzeigersinn, der Elektronenstrom gegen den Uhrzeigersinn."}</script></div>
     <div class="wb-section-break"></div>
