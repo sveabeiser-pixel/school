@@ -518,19 +518,20 @@
         </p>
       </div>
 
-      <div data-wb-type="essay">
+      <div data-wb-type="heftaufgabe">
         <script type="application/json" class="wb-config">
-  {
-    "id":"essay-int-sim-max-min",
-    "title":"Auswertung der Simulation",
-    "storagePrefix":"wellen_interferenz_",
-    "exportName":"wellen-interferenz.txt",
-    "hint":"Notiere deine vier Einstellungen und formuliere eine kurze Regel zum Einfluss der Frequenz.",
-    "fields":[
-      {"label":"Deine Beobachtungen","key":"answer","kind":"textarea","placeholder":"Max 1, Min 1, Max 2, Min 2 + kurze Auswertung..."}
-    ]
-  }
-  </script>
+        {
+          "id": "essay-int-sim-max-min",
+          "title": "Heftaufgabe: Auswertung der Simulation",
+          "hint": "Arbeite im Heft. Notiere deine vier Einstellungen und formuliere eine kurze Regel zum Einfluss der Frequenz.",
+          "tasks": [
+            {
+              "prompt": "Dokumentiere die vier Einstellungen (Max 1, Min 1, Max 2 und Min 2) und leite daraus eine Regel zum Einfluss der Frequenz ab.",
+              "hint": "Halte bei einem Frequenzvergleich den übrigen Aufbau fest. Notiere Befunde für ein Maximum und ein Minimum, bevor du eine Regel formulierst."
+            }
+          ]
+        }
+        </script>
       </div>
 
       <div class="wb-section-break"></div>
@@ -885,15 +886,16 @@
 
       <div class="wb-section-break"></div>
 
-      <div data-wb-type="essay">
+      <div data-wb-type="heftaufgabe">
         <script type="application/json" class="wb-config">
         {
-          "id":"essay-int-4",
-          "title":"Erkläre: Wie würdest du experimentell prüfen, ob zwei Lichtquellen kohärent sind?",
-          "storagePrefix":"wellen_interferenz_",
-          "exportName":"wellen-interferenz.txt",
-          "fields":[
-            {"label":"Antwort","key":"answer","kind":"textarea","placeholder":"Beschreibe dein Vorgehen und woran du Kohärenz erkennst..."}
+          "id": "essay-int-4",
+          "title": "Heftaufgabe: Kohärenz experimentell prüfen",
+          "tasks": [
+            {
+              "prompt": "Entwirf ein Experiment, das zeigt, ob zwei Lichtquellen kohärent sind. Beschreibe, welches Ergebnis du als Hinweis auf Kohärenz wertest.",
+              "hint": "Überlege, ob sich das Muster mit der Zeit verschiebt. Entscheidend ist die Phasenbeziehung der Quellen, nicht allein ihre Helligkeit."
+            }
           ]
         }
         </script>
@@ -1063,15 +1065,16 @@
       <div class="wb-section-break"></div>
 
       <h2>Teste nun dein Wissen</h2>
-      <div data-wb-type="essay">
+      <div data-wb-type="heftaufgabe">
         <script type="application/json" class="wb-config">
         {
-          "id":"essay-int-1",
-          "title":"Erkläre in eigenen Worten: Wie kommst du von der Skizze zur Formel $\\Delta s = d \\cdot \\frac{a}{e}$?",
-          "storagePrefix":"wellen_interferenz_",
-          "exportName":"wellen-interferenz.txt",
-          "fields":[
-            {"label":"Antwort","key":"answer","kind":"textarea","placeholder":"Formuliere die Schritte und nenne die Näherung..."}
+          "id": "essay-int-1",
+          "title": "Heftaufgabe: Den Gangunterschied herleiten",
+          "tasks": [
+            {
+              "prompt": "Erkläre, wie du von der Skizze zur Näherungsformel $\\Delta s = d \\cdot a/e$ gelangst. Nenne dabei die verwendete Näherung.",
+              "hint": "Markiere denselben Winkel in beiden Teildreiecken. Vergleiche die Seitenverhältnisse und benenne die Näherung für kleine Winkel."
+            }
           ]
         }
         </script>
@@ -1221,15 +1224,16 @@
 
       <div class="wb-section-break"></div>
 
-      <div data-wb-type="essay">
+      <div data-wb-type="heftaufgabe">
         <script type="application/json" class="wb-config">
         {
-          "id":"essay-int-berechnung-1",
-          "title":"Transfer: Was passiert bei Änderungen am Aufbau?",
-          "storagePrefix":"wellen_interferenz_",
-          "exportName":"wellen-interferenz.txt",
-          "fields":[
-            {"label":"Antwort","key":"answer","kind":"textarea","placeholder":"Beschreibe, wie sich die Maxima-Abstände ändern und begründe mit einer Formel..."}
+          "id": "essay-int-berechnung-1",
+          "title": "Heftaufgabe: Transfer: Was passiert bei Änderungen am Aufbau?",
+          "tasks": [
+            {
+              "prompt": "Beschreibe, wie sich die Maxima-Abstände ändern und begründe mit einer Formel",
+              "hint": "Ändere im Ausdruck für den Maximaabstand zunächst nur eine Größe. Nutze erst danach zwei Änderungen gleichzeitig."
+            }
           ]
         }
         </script>
@@ -1824,18 +1828,19 @@
 
       <div class="wb-section-break"></div>
 
-      <div data-wb-type="essay">
+      <div data-wb-type="heftaufgabe">
         <script type="application/json" class="wb-config">
-      {
-        "id":"essay-int-bedingungen-1",
-        "title":"Denken in Bedingungen",
-        "storagePrefix":"wellen_interferenz_",
-        "exportName":"wellen-interferenz.txt",
-        "fields":[
-          {"label":"Antwort","key":"answer","kind":"textarea","placeholder":"Erläutere an einem eigenen Beispiel, wie du von der Bedingung (Max/Min) zur Position $a$ auf dem Schirm kommst. Nenne dabei mindestens eine Näherung oder eine exakte Beziehung."}
-        ]
-      }
-      </script>
+        {
+          "id": "essay-int-bedingungen-1",
+          "title": "Heftaufgabe: Denken in Bedingungen",
+          "tasks": [
+            {
+              "prompt": "Erläutere an einem eigenen Beispiel, wie du von der Bedingung (Max/Min) zur Position $a$ auf dem Schirm kommst. Nenne dabei mindestens eine Näherung oder eine exakte Beziehung.",
+              "hint": "Beginne mit dem Gangunterschied für die gewünschte Ordnung. Verbinde ihn über den Winkel mit der Position auf dem Schirm."
+            }
+          ]
+        }
+        </script>
       </div>
 
     </section>

@@ -909,19 +909,33 @@
 
       <div class="wb-section-break"></div>
 
-      <div data-wb-type="essay">
+      <div data-wb-type="heftaufgabe">
         <script class="wb-config" type="application/json">
         {
-          "id":"ep-essay-investigation",
-          "title":"Plane deine Untersuchung",
-          "hint":"Antworte präzise. Verwende mindestens drei Größen mit Formelzeichen und Einheit.",
-          "storagePrefix":"physik_einstieg_",
-          "exportName":"erste-physik-untersuchung.txt",
-          "fields":[
-            {"label":"Gewählte Mission und Forschungsfrage","key":"question","kind":"textarea","placeholder":"Ich untersuche ..., weil ..."},
-            {"label":"Messgrößen, Messgeräte und Vorgehen","key":"method","kind":"textarea","placeholder":"Ich messe die Größe ... mit ... in der Einheit ..."},
-            {"label":"Vorhersage mit Begründung","key":"prediction","kind":"textarea","placeholder":"Ich erwarte ..., weil ..."},
-            {"label":"Mögliche Unsicherheit und Verbesserung","key":"evaluation","kind":"textarea","placeholder":"Das Ergebnis könnte beeinflusst werden durch ..."}
+          "id": "ep-essay-investigation",
+          "title": "Heftaufgaben: Plane deine Untersuchung",
+          "hint": "Arbeite im Heft. Antworte präzise. Verwende mindestens drei Größen mit Formelzeichen und Einheit.",
+          "tasks": [
+            {
+              "title": "Gewählte Mission und Forschungsfrage",
+              "prompt": "Wähle eine Mission und formuliere deine Forschungsfrage.",
+              "hint": "Formuliere die Frage so, dass du sie mit einer Beobachtung oder einer Messreihe beantworten kannst."
+            },
+            {
+              "title": "Messgrößen, Messgeräte und Vorgehen",
+              "prompt": "Notiere Messgrößen, Einheiten, Messgeräte und Ablauf.",
+              "hint": "Lege eine Zeile pro Messgröße an: Formelzeichen, Einheit, Messgerät. Entscheide, was du veränderst und was gleich bleibt."
+            },
+            {
+              "title": "Vorhersage mit Begründung",
+              "prompt": "Formuliere eine begründete Vorhersage.",
+              "hint": "Schreibe eine Wenn-dann-Vorhersage und nenne die physikalische Idee, die dazu führt."
+            },
+            {
+              "title": "Mögliche Unsicherheit und Verbesserung",
+              "prompt": "Nenne eine mögliche Unsicherheit und erläutere eine Verbesserung.",
+              "hint": "Wähle eine konkrete Fehlerquelle. Erkläre, wie du ihre Wirkung durch eine Änderung des Aufbaus oder Wiederholungen verringern kannst."
+            }
           ]
         }
         </script>
@@ -1218,16 +1232,17 @@
 
       <div class="wb-section-break"></div>
 
-      <div data-wb-type="essay">
+      <div data-wb-type="heftaufgabe">
         <script class="wb-config" type="application/json">
         {
-          "id":"ep-motion-transfer-essay",
-          "title":"Erkläre mit Diagrammsprache",
-          "hint":"Schreibe 4–6 Sätze. Verwende die Wörter Steigung, Fläche, Geschwindigkeit und Beschleunigung.",
-          "storagePrefix":"physik_einstieg_",
-          "exportName":"bewegungsdiagramme.txt",
-          "fields":[
-            {"label":"Deine Erklärung","key":"explanation","kind":"textarea","placeholder":"Eine Gerade im s-t-Diagramm bedeutet ..., weil ... Im v-t-Diagramm ..."}
+          "id": "ep-motion-transfer-essay",
+          "title": "Heftaufgabe: Erkläre mit Diagrammsprache",
+          "hint": "Arbeite im Heft. Schreibe 4–6 Sätze. Verwende die Wörter Steigung, Fläche, Geschwindigkeit und Beschleunigung.",
+          "tasks": [
+            {
+              "prompt": "Vergleiche die Bedeutung der Steigung im s-t- und im v-t-Diagramm. Erkläre auch, was die Fläche unter dem Geschwindigkeitsgraphen beschreibt.",
+              "hint": "Frage im s-t- und v-t-Diagramm getrennt nach der Einheit der Steigung. Prüfe anschließend die Einheit der Fläche unter v(t)."
+            }
           ]
         }
         </script>

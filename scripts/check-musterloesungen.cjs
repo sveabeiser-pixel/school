@@ -32,6 +32,10 @@ function taskIds(html) {
     ids.add(attrs['data-p2-id'] || attrs.id || `p2_${pairIndex}`);
     pairIndex++;
   }
+  for (const match of html.matchAll(/<[^>]+\bdata-wb-heft\s*=[^>]*>/gi)) {
+    const id = attributes(match[0])['data-wb-heft'];
+    if (id) ids.add(id);
+  }
   return ids;
 }
 

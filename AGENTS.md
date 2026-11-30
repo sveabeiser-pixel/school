@@ -34,6 +34,7 @@ Diese Dateien enthalten/erwarten u. a. eine Book-/Sidebar-Navigation und Interak
 - `categorize` (Begriffe in Kategorien einsortieren)
 - `p2` (Zuordnung/Paare zusammenführen)
 - `trace` (Ablaufspur: Werte und Zustände Schritt für Schritt verfolgen)
+- `heftaufgabe` (schriftlich arbeiten: Aufgaben mit aufklappbaren Hilfestellungen, ohne digitale Eingabefelder)
 - `reveal` (Frage → Antwort einklappbar)
 - `essay` (Freitext, speichert lokal)
 - `order` (Reihenfolge sortieren)
@@ -259,6 +260,32 @@ Gib für jede Eingabespalte eine dauerhafte Antwortvorgabe im Tabellenkopf an: `
 Für längere Begründungen kann eine Eingabezelle zusätzlich `"kind":"textarea"` verwenden. `"match":"contains"` ist nur sinnvoll, wenn eine festgelegte Kernaussage in einer längeren Antwort vorkommen muss; standardmäßig werden Eingaben vollständig mit den zulässigen Antworten verglichen.
 
 
+#### Heftaufgabe (`heftaufgabe`)
+
+Nutze diesen Baustein statt `essay`, wenn die Schüler:innen Skizzen, Rechnungen oder Erklärungen ins Heft schreiben. `tasks` enthält eine oder mehrere Teilaufgaben mit `prompt`, optionalem `title` und einem eigenen `hint`. Gib im Tipp einen Ansatz, aber nicht das Ergebnis vor. Der Baustein zeigt ein Heftsymbol, speichert keine Antworten und erscheint nicht in der digitalen Abgabe. Behalte beim Umstellen von `essay` die vorhandene Aufgaben-ID für die Musterlösung bei.
+
+```html
+<div class="wb-section-break"></div>
+<div data-wb-type="heftaufgabe">
+  <script class="wb-config" type="application/json">
+  {
+    "id":"heft_feldlinien",
+    "title":"Heftaufgabe: Feldlinien skizzieren",
+    "tasks":[
+      {"title":"a) Richtung", "prompt":"Skizziere das Feld einer negativen Punktladung.", "hint":"Überlege, wohin sich eine positive Probeladung bewegen würde."},
+      {"title":"b) Feldstärke", "prompt":"Vergleiche die Feldstärke in doppeltem Abstand.", "hint":"Achte auf das Quadrat des Abstands."}
+    ]
+  }
+  </script>
+</div>
+<div class="wb-section-break"></div>
+```
+
+- Optional: `hint` auf Blockebene ergänzt oder ersetzt den Standard-Arbeitsauftrag „Bearbeite die Aufgaben im Heft.“. `layout: "grid"` stellt Teilaufgaben nebeneinander, wenn genug Platz vorhanden ist.
+- Steht die vollständige Aufgabe schon direkt darüber, verweise mit dem `title` eindeutig darauf (z. B. „Aufgabe 3: Feldstärke“), statt den Text zu wiederholen. In diesem Fall kann `prompt` entfallen.
+- Für Tabellen, Bilder oder formatierten HTML-Inhalt setze `content: "material"` in der betreffenden Teilaufgabe und ergänze im selben Block ein `<template data-wb-heft-content="material">…</template>`. Verfasse `prompt` und `hint` als Text, nicht als HTML. Die Vorlage enthält nur Anzeigeinhalte, keine Eingabefelder.
+- Eine optionale direkte `<h2>` mit demselben Titel vor dem JSON erhält einen vorhandenen Überschrifteneintrag in der Book-Navigation. Verwende sie bei der Umstellung bestehender Überschriften; sie wird nicht doppelt angezeigt.
+
 #### Essay
 
 Frage den Namen nicht in einzelnen Freitextaufgaben ab. Nutze ausschließlich die zentrale Namenseingabe der Book-Abgabe; `fields` enthält nur die fachlichen Antworten.
@@ -423,7 +450,7 @@ Du bist fertig, wenn:
 
 - `index.html` mit Einbindungen von `allgemeines_format.css` und `allgemeines_format.js` korrekt läuft,  
 - 6–10 logisch aufgebaute Seiten vorhanden sind,  
-- jeder Interaktionstyp mindestens einmal vorkommt (`mcq`, `verify`, `cloze`, `categorize`, `p2`, `trace`, `reveal`, `essay`, `order`),
+- jeder passende Interaktionstyp mindestens einmal vorkommt (`mcq`, `verify`, `cloze`, `categorize`, `p2`, `trace`, `reveal`, `order`, `essay` für Online-Freitext oder `heftaufgabe` für schriftliche Arbeit),
 - eine „Jetzt hast du das gelernt…“-Zusammenfassung enthalten ist,  
 - ein Abschnitt „Weiterforschen & Quellen“ existiert,  
 - die Selbstkontrolle (Kapitel 6) durchgeführt und eingearbeitet wurde.  

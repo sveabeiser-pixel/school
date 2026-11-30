@@ -242,7 +242,8 @@ function el(tag, attrs = {}, children = []) {
       "p2": "p2.png",
       "order": "order.png",
       "categorize": "categorize.png",
-      "trace": "trace.svg"
+      "trace": "trace.svg",
+      "heftaufgabe": "heftaufgabe.svg"
     };
     const key = String(type || "").toLowerCase();
     const imgName = typeMap[key];
@@ -257,7 +258,8 @@ function el(tag, attrs = {}, children = []) {
       p2:"Zuordnung",
       order:"Reihenfolge",
       categorize:"Kategorisieren",
-      trace:"Ablaufspur"
+      trace:"Ablaufspur",
+      heftaufgabe:"Heftaufgabe"
     })[key] || key.toUpperCase();
     return el_("div", {class:"wb-img wb-task-icon", "data-wb-task-icon": key}, [
       el_("img", {src: assetBasePath() + imgName, alt: `Aufgabentyp: ${typeLabel}`})
@@ -309,7 +311,7 @@ function el(tag, attrs = {}, children = []) {
   }
 
   function wrapBlock(type, cfg, bodyEl){
-    const title = cfg.title || ({mcq:"Multiple Choice", verify:"Wahr oder Falsch", cloze:"Lückentext (Drag the Words)", order:"Reihenfolge", categorize:"Kategorisieren", trace:"Ablaufspur", essay:"Essay / Freitext", reveal:"Frage & Antwort", "reveal-img":"Bild anzeigen"}[type] || "Baustein");
+    const title = cfg.title || ({mcq:"Multiple Choice", verify:"Wahr oder Falsch", cloze:"Lückentext (Drag the Words)", order:"Reihenfolge", categorize:"Kategorisieren", trace:"Ablaufspur", heftaufgabe:"Heftaufgabe", essay:"Essay / Freitext", reveal:"Frage & Antwort", "reveal-img":"Bild anzeigen"}[type] || "Baustein");
     const hint = cfg.hint || "";
     const head = el("div", {class:"wb-head"}, [
       el("div", {}, [
@@ -324,6 +326,33 @@ function el(tag, attrs = {}, children = []) {
   }
 
   // ---------- Blocks ----------
+  function createHeftaufgabe(cfg, mountEl){
+    if(!Array.isArray(cfg.tasks) || !cfg.tasks.length) throw new Error("Heftaufgabe: cfg.tasks braucht mindestens einen Eintrag.");
+    const templates = new Map((mountEl ? qsa(":scope > template[data-wb-heft-content]", mountEl) : [])
+      .map(template => [template.dataset.wbHeftContent, template]));
+    const tasks = cfg.tasks.map((task, index) => {
+      const content = templates.get(task.content);
+      const hint = task.hint ? el("details", {class:"wb-heft-tip"}, [
+        el("summary", {"aria-label":`Hilfestellung zu ${task.title || `Aufgabe ${index + 1}`}`}, ["Hilfestellung"]),
+        el("p", {}, [task.hint])
+      ]) : null;
+      return el("div", {class:"wb-heft-task"}, [
+        task.title ? el("h3", {}, [task.title]) : null,
+        task.prompt ? el("p", {}, [task.prompt]) : null,
+        content ? el("div", {class:"wb-heft-content"}, [content.content.cloneNode(true)]) : null,
+        hint
+      ]);
+    });
+    const body = el("div", {class:cfg.layout === "grid" ? "wb-heft wb-heft-grid" : "wb-heft"}, tasks);
+    const node = wrapBlock("heftaufgabe", {...cfg, hint:cfg.hint || "Bearbeite die Aufgaben im Heft."}, body);
+    const heading = mountEl && qs(":scope > h2", mountEl);
+    if(heading){
+      heading.classList.add("wb-title");
+      qs(".wb-title", node).replaceWith(heading);
+    }
+    return {node};
+  }
+
   function createMCQ(cfg){
     if(!Array.isArray(cfg.questions)) throw new Error("MCQ: cfg.questions must be an array");
     const container = el("div", {});
@@ -1656,6 +1685,7 @@ ${fi.input.value || ""}
   else if(type === "order") inst = createOrder(cfg);
   else if(type === "categorize") inst = createCategorize(cfg);
   else if(type === "trace") inst = createTrace(cfg);
+  else if(type === "heftaufgabe") inst = createHeftaufgabe(cfg, mountEl);
   else if(type === "essay") inst = createEssay(cfg);
   else if(type === "reveal") inst = createReveal(cfg);
   else if(type === "reveal-img" || type === "revealimg") inst = createRevealImage(cfg);
@@ -1667,6 +1697,7 @@ ${fi.input.value || ""}
   mountEl.innerHTML = "";
   mountEl.appendChild(inst.node);
   mountEl.__wbInstance = inst;
+  if(type === "heftaufgabe") typesetMath(inst.node);
   return inst;
 }
 
@@ -4160,7 +4191,7 @@ function autoMountPuzzle2(){
   else mountGradingFeedback();
 
   global.SBPuzzle2 = { autoMount: autoMountPuzzle2, mountOne: initPuzzle2 };
-  global.SBBlocks = { createMCQ, createVerify, createCloze, createOrder, createCategorize, createTrace, createEssay, createReveal, createRevealImage, autoMount: autoMountBlocks, mountOne: mountBlockOne };
+  global.SBBlocks = { createMCQ, createVerify, createCloze, createOrder, createCategorize, createTrace, createHeftaufgabe, createEssay, createReveal, createRevealImage, autoMount: autoMountBlocks, mountOne: mountBlockOne };
   global.SBBook   = { mount: mountBook, autoMount: autoMountBooks, registerResetStorageKey };
   global.SBTheme  = { mountOne: mountTheme, autoMount: autoMountThemes };
   global.SBLibrary = {

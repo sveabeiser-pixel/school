@@ -64,6 +64,7 @@ async function inventory(page,file){
   const page=await browser.newPage();
   for(const [name,data] of Object.entries(files)){
    const dir=name==='Akustik-Versuche.html'?'physik_1':'wellen',file=dir+'/'+name;
+   if(process.argv[2]&&!process.argv.slice(2).includes(file))continue;
    const inv=name==='wellen-book..html'?{title:'Wellen',css:['../assets/allgemeines_format.css'],style:'',book:{bookTitle:'Wellen',sectionTitle:'Wellen',themeDefault:'default'},pages:[{number:'1',title:'Wellen',heading:'Wellen',blocks:[],pairs:[]}]}:await inventory(page,file);
    const config={bookTitle:(inv.book.bookTitle||inv.title)+' · Musterlösung',sectionTitle:(inv.book.sectionTitle||inv.title)+' · Musterlösung',autoNav:true,autoNavHeadings:['h1','h2'],autoNavIncludeBlocks:false,enableResultsPage:false,themeDefault:inv.book.themeDefault||'default'};
    let count=0;

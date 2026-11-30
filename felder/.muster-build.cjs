@@ -35,10 +35,13 @@ const style = `
 `;
 
 async function main(){
+ const requested = process.argv[2];
+ const selected = requested ? specs.filter(spec => path.resolve(root,spec.source) === path.resolve(requested)) : specs;
+ if(!selected.length) throw new Error(`Keine Musterlösung für ${requested} konfiguriert.`);
  const browser = await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true});
  try {
   const page = await browser.newPage();
-  for(const spec of specs){
+  for(const spec of selected){
    const sourcePath = path.resolve(root,spec.source);
    const bytes = fs.readFileSync(sourcePath);
    const source = await page.evaluate(html=>{
@@ -51,7 +54,8 @@ async function main(){
       const heading = section.querySelector('h1,h2');
       return {
        number:section.dataset.wbPage,title:section.dataset.wbPageTitle,heading:heading.textContent,
-       tasks:[...section.querySelectorAll('[data-wb-type],[data-p2]')].map((el,index)=>{
+       tasks:[...section.querySelectorAll('[data-wb-type],[data-p2],[data-wb-heft]')].map(el=>{
+        if(el.hasAttribute('data-wb-heft')) return {type:'heftaufgabe',cfg:{id:el.dataset.wbHeft,title:el.querySelector('h2').textContent}};
         if(!el.hasAttribute('data-p2')) return {type:el.dataset.wbType,cfg:JSON.parse(el.querySelector('.wb-config').textContent)};
         return {type:'p2',cfg:{id:el.getAttribute('data-p2-id') || el.id || `p2_${[...doc.querySelectorAll('[data-p2]')].indexOf(el)}`,title:el.getAttribute('data-p2-title')},pairs:[...el.querySelectorAll('[data-side="L"][data-pair]')].map(left=>[left.textContent.trim(),[...el.querySelectorAll('[data-side="R"][data-pair]')].find(right=>right.dataset.pair===left.dataset.pair).textContent.trim()])};
        })
@@ -67,7 +71,7 @@ async function main(){
     if(!index) body = `<div class="course-kicker">Musterlösung</div>\n${body}`;
     for(const task of section.tasks){
      let answer = renderTask(task,spec.answers);
-     if(task.type !== 'essay') answer = answer.replace('<span class="solution-label">Eine mögliche Antwort</span>','');
+     if(!['essay','heftaufgabe'].includes(task.type)) answer = answer.replace('<span class="solution-label">Eine mögliche Antwort</span>','');
      answer = answer.replace(/\\+\(|\\+\)/g,'').replace(/T_\{1\/2\}/g,'T₁/₂');
      if(task.type==='p2' && section.number==='7' && spec===electric1){
       answer = answer.replace('Das Feld ist in diesem Bereich homogen.','Parallelität allein genügt nicht: Bei zusätzlich gleicher Feldliniendichte ist das Feld in diesem Bereich homogen.');

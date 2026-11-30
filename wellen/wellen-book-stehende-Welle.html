@@ -155,16 +155,17 @@
         </p>
       </div>
 
-      <div data-wb-type="essay">
+      <div data-wb-type="heftaufgabe">
         <script type="application/json" class="wb-config">
         {
-          "id":"essay-reflexion-festes-ende-stop",
-          "title":"Auswertung: Reflexionsmoment am festen Ende",
-          "storagePrefix":"wellen_",
-          "exportName":"wellen-ergebnisse.txt",
-          "hint":"Schreibe 2-5 Sätze zu einlaufender Welle, reflektierter Welle und Überlagerung beim Stop-Moment.",
-          "fields":[
-            {"label":"Deine Beobachtung","key":"answer","kind":"textarea","placeholder":"Beschreibe hier deine Beobachtung..."}
+          "id": "essay-reflexion-festes-ende-stop",
+          "title": "Heftaufgabe: Auswertung: Reflexionsmoment am festen Ende",
+          "hint": "Arbeite im Heft. Schreibe 2-5 Sätze zu einlaufender Welle, reflektierter Welle und Überlagerung beim Stop-Moment.",
+          "tasks": [
+            {
+              "prompt": "Halte die Beobachtung am Stop-Moment fest.",
+              "hint": "Vergleiche die Vorzeichen der beiden Auslenkungen direkt am festen Ende. Welche Randbedingung muss dort erfüllt bleiben?"
+            }
           ]
         }
         </script>
@@ -247,16 +248,17 @@
         </p>
       </div>
 
-      <div data-wb-type="essay">
+      <div data-wb-type="heftaufgabe">
         <script type="application/json" class="wb-config">
         {
-          "id":"essay-reflexion-loses-ende-stop",
-          "title":"Auswertung: Reflexionsmoment am losen Ende",
-          "storagePrefix":"wellen_",
-          "exportName":"wellen-ergebnisse.txt",
-          "hint":"Schreibe 2-5 Sätze zu Spiegelung an der y-Achse, fehlendem Phasensprung und dem beweglichen Endpunkt.",
-          "fields":[
-            {"label":"Deine Beobachtung","key":"answer","kind":"textarea","placeholder":"Beschreibe hier deine Beobachtung..."}
+          "id": "essay-reflexion-loses-ende-stop",
+          "title": "Heftaufgabe: Auswertung: Reflexionsmoment am losen Ende",
+          "hint": "Arbeite im Heft. Schreibe 2-5 Sätze zu Spiegelung an der y-Achse, fehlendem Phasensprung und dem beweglichen Endpunkt.",
+          "tasks": [
+            {
+              "prompt": "Halte die Beobachtung am Stop-Moment fest.",
+              "hint": "Schau direkt auf das bewegliche Ende. Vergleiche dort die einlaufende und die zurücklaufende Auslenkung."
+            }
           ]
         }
         </script>
@@ -425,15 +427,16 @@
 
       <div class="wb-section-break"></div>
 
-      <div data-wb-type="essay">
+      <div data-wb-type="heftaufgabe">
         <script type="application/json" class="wb-config">
         {
-          "id":"essay-reflexion-1",
-          "title":"Transfer: Erkläre in eigenen Worten den Unterschied zwischen Reflexion am festen und am losen Ende. Nenne ein eigenes Beispiel.",
-          "storagePrefix":"wellen_",
-          "exportName":"wellen-ergebnisse.txt",
-          "fields":[
-            {"label":"Antwort","key":"answer","kind":"textarea","placeholder":"Schreibe hier..."}
+          "id": "essay-reflexion-1",
+          "title": "Heftaufgabe: Festes und loses Ende vergleichen",
+          "tasks": [
+            {
+              "prompt": "Erkläre in eigenen Worten den Unterschied zwischen Reflexion am festen und am losen Ende. Nenne ein eigenes Beispiel.",
+              "hint": "Zeichne dieselbe einlaufende Auslenkung für beide Enden. Prüfe, ob sich die Auslenkung am Rand aufheben muss."
+            }
           ]
         }
         </script>
@@ -805,15 +808,16 @@
 
       <div class="wb-section-break"></div>
 
-      <div data-wb-type="essay">
+      <div data-wb-type="heftaufgabe">
         <script type="application/json" class="wb-config">
         {
-          "id":"essay-transmission-1",
-          "title":"Transfer: Erkläre die Unterschiede der reflektierten Welle bei dünn → dicht und dicht → dünn. Nutze dabei die Begriffe Phasensprung, Amplitude und Wellenlänge.",
-          "storagePrefix":"wellen_",
-          "exportName":"wellen-ergebnisse.txt",
-          "fields":[
-            {"label":"Antwort","key":"answer","kind":"textarea","placeholder":"Schreibe hier..."}
+          "id": "essay-transmission-1",
+          "title": "Heftaufgabe: Reflexion am Übergang",
+          "tasks": [
+            {
+              "prompt": "Erkläre die Unterschiede der reflektierten Welle bei dünn → dicht und dicht → dünn. Nutze dabei die Begriffe Phasensprung, Amplitude und Wellenlänge.",
+              "hint": "Verfolge Einfalls-, Reflexions- und Durchgangswelle getrennt. Frage, für welche Welle sich das Ausbreitungsmedium wirklich ändert."
+            }
           ]
         }
         </script>
@@ -1142,17 +1146,32 @@
         </ul>
       </div>
 
-      <div data-wb-type="essay">
+      <div data-wb-type="heftaufgabe">
         <script type="application/json" class="wb-config">
         {
-          "id":"essay-stehend-moden-stop-1",
-          "title":"Dokumentation deiner Stop-Momente",
-          "hint":"Beschreibe die Einstellungen und den beobachteten Zustand in kurzen Stichpunkten.",
-          "fields":[
-            {"label":"Fall A: fest/fest, n=2, maximale Auslenkung","key":"a","kind":"textarea","placeholder":"Knoten/Bäuche und Form beschreiben"},
-            {"label":"Fall B: fest/fest, n=2, Seil als Strich","key":"b","kind":"textarea","placeholder":"Was erkennst du beim Nulldurchgang?"},
-            {"label":"Fall C: fest/fest, n=3, maximale Auslenkung","key":"c","kind":"textarea","placeholder":"Vergleich zu n=2"},
-            {"label":"Fall D: fest/lose, n=3, zwei unterschiedliche Stop-Momente","key":"d","kind":"textarea","placeholder":"Endbedingungen vergleichen"}
+          "id": "essay-stehend-moden-stop-1",
+          "title": "Heftaufgaben: Dokumentation deiner Stop-Momente",
+          "hint": "Arbeite im Heft. Beschreibe die Einstellungen und den beobachteten Zustand in kurzen Stichpunkten.",
+          "tasks": [
+            {
+              "title": "Fall A: fest/fest, n=2, maximale Auslenkung",
+              "prompt": "Knoten/Bäuche und Form beschreiben",
+              "hint": "Markiere zuerst die festen Enden. Zähle danach Knoten und Bäuche zwischen den Enden."
+            },
+            {
+              "title": "Fall B: fest/fest, n=2, Seil als Strich",
+              "prompt": "Was erkennst du beim Nulldurchgang?",
+              "hint": "Vergleiche denselben Ort kurz vor und nach dem Nulldurchgang. Ein stehender Knoten ist nicht dasselbe wie eine momentane Nullauslenkung."
+            },
+            {
+              "title": "Fall C: fest/fest, n=3, maximale Auslenkung",
+              "hint": "Vergleiche die Abstände zwischen benachbarten Knoten mit Fall A."
+            },
+            {
+              "title": "Fall D: fest/lose, n=3, zwei unterschiedliche Stop-Momente",
+              "prompt": "Endbedingungen vergleichen",
+              "hint": "Prüfe in beiden Stop-Momenten, welcher Endpunkt seine Auslenkung ändern kann."
+            }
           ]
         }
         </script>
@@ -1322,15 +1341,16 @@
 
       <div class="wb-section-break"></div>
 
-      <div data-wb-type="essay">
+      <div data-wb-type="heftaufgabe">
         <script type="application/json" class="wb-config">
         {
-          "id":"essay-stehend-entstehung-1",
-          "title":"Transfer: Erkläre, warum stehende Wellen keine Energie in den Raum transportieren.",
-          "storagePrefix":"wellen_",
-          "exportName":"wellen-ergebnisse.txt",
-          "fields":[
-            {"label":"Antwort","key":"answer","kind":"textarea","placeholder":"Schreibe hier..."}
+          "id": "essay-stehend-entstehung-1",
+          "title": "Heftaufgabe: Energie bei stehenden Wellen",
+          "tasks": [
+            {
+              "prompt": "Erkläre, warum stehende Wellen keine Energie in den Raum transportieren.",
+              "hint": "Betrachte die beiden gegenläufigen Wellen getrennt. Vergleiche die Richtung ihrer mittleren Energietransporte."
+            }
           ]
         }
         </script>
@@ -1973,15 +1993,16 @@ decke sie dann aber immer wieder zu, wenn sie dich ein Stück weiter gebracht ha
 
       <div class="wb-section-break"></div>
 
-      <div data-wb-type="essay">
+      <div data-wb-type="heftaufgabe">
         <script type="application/json" class="wb-config">
         {
-          "id":"essay-stehend-1",
-          "title":"Transfer: Erkläre in eigenen Worten, warum die Gesamtwelle eine stehende Welle ist. Gehe auf Phase und Amplitude ein.",
-          "storagePrefix":"wellen_",
-          "exportName":"wellen-ergebnisse.txt",
-          "fields":[
-            {"label":"Antwort","key":"answer","kind":"textarea","placeholder":"Schreibe hier..."}
+          "id": "essay-stehend-1",
+          "title": "Heftaufgabe: Eine stehende Welle erkennen",
+          "tasks": [
+            {
+              "prompt": "Erkläre in eigenen Worten, warum die Gesamtwelle eine stehende Welle ist. Gehe auf Phase und Amplitude ein.",
+              "hint": "Wähle zwei feste Orte, einen Knoten und einen Bauch. Beobachte für jeden, was sich mit der Zeit ändert und was am Ort bleibt."
+            }
           ]
         }
         </script>

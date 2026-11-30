@@ -49,7 +49,7 @@ function text(value) {
 }
 function render(task, answers) {
   const c=task.cfg;
-  if(Object.hasOwn(answers,c.id))return `${task.type==='essay'?'<span class="solution-label">Eine mögliche Antwort</span>':''}${answers[c.id]}`;
+  if(Object.hasOwn(answers,c.id))return `${['essay','heftaufgabe'].includes(task.type)?'<span class="solution-label">Eine mögliche Antwort</span>':''}${answers[c.id]}`;
   switch(task.type){
     case 'mcq':return c.questions.map((q,i)=>`<h4>${i+1}. ${text(q.text)}</h4><ul>${q.choices.filter(x=>q.correct.includes(x.id)).map(x=>`<li><b>${esc(x.id)}</b>: ${text(x.label)}</li>`).join('')}</ul>${q.explain?`<p>${text(q.explain)}</p>`:''}`).join('');
     case 'verify':return (c.questions||[c]).map(q=>`<p><b>${q.answer?'Wahr':'Falsch'}:</b> ${text(q.statement||q.text)}</p><p>${text(q.explain||'')}</p>`).join('');
@@ -96,7 +96,7 @@ async function build(){
   const b=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true});
   const page=await b.newPage();
   try{
-    for(const spec of specs){
+    for(const spec of specs.filter(spec=>!process.argv[2]||process.argv.slice(2).includes(spec.source))){
       const sourcePath=path.join(root,spec.source),outputPath=path.join(root,spec.output);
       if(path.dirname(sourcePath)!==path.dirname(outputPath)||sourcePath===outputPath)throw new Error('Ungültiger Ausgabepfad');
       const bytes=fs.readFileSync(sourcePath);

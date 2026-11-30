@@ -116,15 +116,17 @@
     </div>
     <div class="wb-section-break"></div>
 
-    <div data-wb-type="essay">
+    <div data-wb-type="heftaufgabe">
       <script class="wb-config" type="application/json">
       {
-        "id":"felder_sim_essay",
-        "title":"Auswertung",
-        "hint":"Beschreibe deine Beobachtungen mit mindestens zwei Formeln.",
-        "storagePrefix":"felder_sim_",
-        "fields":[
-          {"label":"Deine Beobachtung","key":"beobachtung","kind":"textarea","placeholder":"Was verändert die Feldliniendichte? Was verändert die Zahl der Ladungszeichen? Begründe mit E=U/d und Q=C·U."}
+        "id": "felder_sim_essay",
+        "title": "Heftaufgabe: Auswertung",
+        "hint": "Arbeite im Heft. Beschreibe deine Beobachtungen mit mindestens zwei Formeln.",
+        "tasks": [
+          {
+            "prompt": "Was verändert die Feldliniendichte? Was verändert die Zahl der Ladungszeichen? Begründe mit E=U/d und Q=C·U.",
+            "hint": "Halte zwei Regler fest und variiere den dritten. Vergleiche die E- und Q-Anzeigen, nicht nur die Zeichnung."
+          }
         ]
       }
       </script>
@@ -138,16 +140,28 @@
     <p>Merke: Beim Entladen sind Spannungsquelle und Kondensator getrennt, aber der Stromkreis über den Widerstand bleibt geschlossen. Deshalb kann sich der Kondensator entladen. Nur bei einer vollständigen Unterbrechung des Stromkreises bliebe seine Ladung im idealisierten Modell erhalten.</p>
     <p>Quelle &amp; Weiterforschen: <a href="https://www.leifiphysik.de/elektrizitaetslehre/kondensator-kapazitaet/grundwissen/ein-und-ausschalten-von-rc-kreisen" target="_blank" rel="noopener">LEIFIphysik: Ein- und Ausschalten von RC-Kreisen</a>.</p>
     <div class="wb-section-break"></div>
-    <div data-wb-type="essay">
+    <div data-wb-type="heftaufgabe">
       <script class="wb-config" type="application/json">
       {
-        "id":"felder_sim_rc_essay",
-        "title":"Auswertung: Zeitmaß, Energie und Umschalter",
-        "hint":"Verwende zunächst R = 10 kΩ, C = 100 µF und U₀ = 12 V. Ändere jeweils nur einen Parameter.",
-        "fields":[
-          {"label":"Aufladen und Entladen","key":"zeitverlauf","kind":"textarea","prompt":"Bestimme τ und T₁/₂. Vergleiche U_C, I, Q und W bei t = 0 und T₁/₂ für beide Versuche. Bestimme U_C bei τ. Warum ist beim Entladen nach einer Spannungshalbwertszeit nur noch ein Viertel der Anfangsenergie vorhanden?"},
-          {"label":"Einfluss von R, C und U₀","key":"parameter","kind":"textarea","prompt":"Verdopple jeweils nur R, nur C und nur U₀. Erkläre die Änderungen von Zeitkonstante, Halbwertszeit, Anfangsstrom beim Laden sowie endgültiger Ladung und Energie. Nutze die zugehörigen Formeln."},
-          {"label":"Umschalten ohne neuen Ladezustand","key":"umschalten","kind":"textarea","prompt":"Lade mit den Anfangswerten bis T₁/₂ und schalte dann auf Entladen um. Vergleiche unmittelbar davor und danach U_C, Q, W und I. Warum fließt trotz abgetrennter Quelle weiter Strom? Unterscheide diesen Fall vom vollständig isolierten Kondensator."}
+        "id": "felder_sim_rc_essay",
+        "title": "Heftaufgaben: Auswertung: Zeitmaß, Energie und Umschalter",
+        "hint": "Arbeite im Heft. Verwende zunächst R = 10 kΩ, C = 100 µF und U₀ = 12 V. Ändere jeweils nur einen Parameter.",
+        "tasks": [
+          {
+            "title": "Aufladen und Entladen",
+            "prompt": "Bestimme τ und T₁/₂. Vergleiche U_C, I, Q und W bei t = 0 und T₁/₂ für beide Versuche. Bestimme U_C bei τ. Warum ist beim Entladen nach einer Spannungshalbwertszeit nur noch ein Viertel der Anfangsenergie vorhanden?",
+            "hint": "Vergleiche U und W für den Entladevorgang getrennt. Prüfe bei W, in welcher Potenz U eingeht."
+          },
+          {
+            "title": "Einfluss von R, C und U₀",
+            "prompt": "Verdopple jeweils nur R, nur C und nur U₀. Erkläre die Änderungen von Zeitkonstante, Halbwertszeit, Anfangsstrom beim Laden sowie endgültiger Ladung und Energie. Nutze die zugehörigen Formeln.",
+            "hint": "Lege eine Tabelle mit einer Zeile pro verdoppeltem Parameter an. Nutze jeweils wieder dieselben Ausgangswerte."
+          },
+          {
+            "title": "Umschalten ohne neuen Ladezustand",
+            "prompt": "Lade mit den Anfangswerten bis T₁/₂ und schalte dann auf Entladen um. Vergleiche unmittelbar davor und danach U_C, Q, W und I. Warum fließt trotz abgetrennter Quelle weiter Strom? Unterscheide diesen Fall vom vollständig isolierten Kondensator.",
+            "hint": "Zeichne beide Schalterstellungen und verfolge den geschlossenen Pfad nach dem Umschalten."
+          }
         ]
       }
       </script>
@@ -163,16 +177,28 @@
     <p>Vergleiche die Voreinstellungen „Elektronenkanone“, „Positive Ladung“ und „Gegenfeld“. Beim Vergleich des Ladungsvorzeichens musst du die Masse gleich lassen. In den voreingestellten Beispielen haben Elektron und positive Ladung unterschiedliche Massen. Spurpunkte liegen zeitlich gleich weit auseinander.</p>
     <p>Quelle &amp; Weiterforschen: <a href="https://www.leifiphysik.de/elektrizitaetslehre/bewegte-ladungen-feldern/grundwissen/geladene-teilchen-im-elektrischen-laengsfeld" target="_blank" rel="noopener">LEIFIphysik: Geladene Teilchen im elektrischen Längsfeld</a>.</p>
     <div class="wb-section-break"></div>
-    <div data-wb-type="essay">
+    <div data-wb-type="heftaufgabe">
       <script class="wb-config" type="application/json">
       {
-        "id":"felder_sim_laengsfeld_essay",
-        "title":"Auswertung: Bewegung im Längsfeld",
-        "hint":"Vergleiche jeweils bei gleicher Masse und begründe mit aₓ = qEₓ/m.",
-        "fields":[
-          {"label":"Aus der Ruhe beschleunigen","key":"beschleunigung","kind":"textarea","prompt":"Begründe bei der Voreinstellung Elektronenkanone die Richtungen von E, F und a. Berechne die Endgeschwindigkeit nach 10 cm. Was bewirken doppelte Masse und doppelter Ladungsbetrag bei der Kraft und Beschleunigung?"},
-          {"label":"Bremsen und Umkehren","key":"umkehr","kind":"textarea","prompt":"Wähle Gegenfeld. Bestimme aus v₀ = 4,0 · 10⁶ m/s und Eₓ = +1000 V/m die Umkehrzeit und die Umkehrstrecke. Beschreibe Geschwindigkeit und Beschleunigung am Umkehrpunkt und danach."},
-          {"label":"Grenzfälle und Feldvergleich","key":"transfer","kind":"textarea","prompt":"Vergleiche q > 0 und q < 0 bei gleicher Masse. Erkläre den Wechsel nur eines bzw. beider Vorzeichen von q und E sowie die Fälle q = 0 und E = 0. Was bleibt im unten gezeigten Querfeld gleich, was ändert sich gegenüber dem Längsfeld?"}
+        "id": "felder_sim_laengsfeld_essay",
+        "title": "Heftaufgaben: Auswertung: Bewegung im Längsfeld",
+        "hint": "Arbeite im Heft. Vergleiche jeweils bei gleicher Masse und begründe mit aₓ = qEₓ/m.",
+        "tasks": [
+          {
+            "title": "Aus der Ruhe beschleunigen",
+            "prompt": "Begründe bei der Voreinstellung Elektronenkanone die Richtungen von E, F und a. Berechne die Endgeschwindigkeit nach 10 cm. Was bewirken doppelte Masse und doppelter Ladungsbetrag bei der Kraft und Beschleunigung?",
+            "hint": "Zeichne E und F zuerst für eine positive Ladung, dann für das Elektron. Berechne die Endgeschwindigkeit aus der Energieänderung."
+          },
+          {
+            "title": "Bremsen und Umkehren",
+            "prompt": "Wähle Gegenfeld. Bestimme aus v₀ = 4,0 · 10⁶ m/s und Eₓ = +1000 V/m die Umkehrzeit und die Umkehrstrecke. Beschreibe Geschwindigkeit und Beschleunigung am Umkehrpunkt und danach.",
+            "hint": "Markiere den Augenblick mit vₓ = 0. Bestimme die Strecke aus dem Ort zu diesem Zeitpunkt."
+          },
+          {
+            "title": "Grenzfälle und Feldvergleich",
+            "prompt": "Vergleiche q > 0 und q \u003c 0 bei gleicher Masse. Erkläre den Wechsel nur eines bzw. beider Vorzeichen von q und E sowie die Fälle q = 0 und E = 0. Was bleibt im unten gezeigten Querfeld gleich, was ändert sich gegenüber dem Längsfeld?",
+            "hint": "Vergleiche zuerst die Produkte qEₓ. Beim Querfeld prüfe zusätzlich, in welcher Richtung keine Kraft wirkt."
+          }
         ]
       }
       </script>
@@ -236,15 +262,17 @@
     </div>
     <div class="wb-section-break"></div>
 
-    <div data-wb-type="essay">
+    <div data-wb-type="heftaufgabe">
       <script class="wb-config" type="application/json">
       {
-        "id":"felder_sim_teilchen_essay",
-        "title":"Auswertung: Teilchenbahn",
-        "hint":"Beschreibe die Bahn mit Kraft, Feldrichtung und Ladungsvorzeichen.",
-        "storagePrefix":"felder_sim_",
-        "fields":[
-          {"label":"Deine Beobachtung: Wann wird die Bahn stärker gekrümmt? Wann kehrt sich die Ablenkung um? Begründe mit Fₑₗ = q · E.","key":"teilchenbahn","kind":"textarea","placeholder":"Schreibe deine Lösung hier."}
+        "id": "felder_sim_teilchen_essay",
+        "title": "Heftaufgabe: Auswertung: Teilchenbahn",
+        "hint": "Arbeite im Heft. Beschreibe die Bahn mit Kraft, Feldrichtung und Ladungsvorzeichen.",
+        "tasks": [
+          {
+            "prompt": "Wann wird die Bahn stärker gekrümmt? Wann kehrt sich die Ablenkung um? Begründe mit Fₑₗ = q · E.",
+            "hint": "Vergleiche bei gleicher Eintrittsgeschwindigkeit erst zwei Feldstärken, dann zwei Ladungsvorzeichen."
+          }
         ]
       }
       </script>
@@ -263,9 +291,30 @@
     <p>Jetzt liefert eine Quelle ständig Elektronen nach. Die blauen Elektronen bewegen sich entgegen der technischen Stromrichtung I. Der Kraftpfeil zeigt, wohin der festgehaltene Leiter bei beweglicher Lagerung zunächst ausweichen würde. Vergleiche umgekehrte Richtungen und die Parallelstellung.</p>
     <div class="field-sim-card" data-field-sim="lorentz-current-wire" data-wb-simulation></div>
     <div class="wb-section-break"></div>
-    <div data-wb-type="essay">
+    <div data-wb-type="heftaufgabe">
       <script class="wb-config" type="application/json">
-      {"id":"felder_sim_lorentz_leiter_essay","title":"Auswertung: Ladungstrennung und Leiterkraft","hint":"Nutze die Beschriftung A vorne, B hinten. Ändere pro Vergleich nur eine Einstellung.","fields":[{"label":"Bewegter Stab","key":"bewegter_stab","kind":"textarea","prompt":"Stelle N oben, S unten ein. Beschreibe die negativen Enden bei Bewegung nach rechts, links und oben. Erkläre das Kräftegleichgewicht und was nach dem Bewegungsstopp passiert. Bestimme außerdem den Betrag der Gleichgewichtsspannung für B = 0,20 T, v = 1,0 m/s und l = 10 cm."},{"label":"Leiter mit Strom","key":"leiterkraft","kind":"textarea","prompt":"Stelle N oben, S unten und Elektronen A → B ein. Gib die Kraftrichtung und die technische Stromrichtung an. Vergleiche das Umkehren einer oder beider Richtungen sowie einen Leiter parallel zum Feld. Berechne den Kraftbetrag für B = 0,20 T, |I| = 2,0 A und l = 10 cm und vergleiche mit doppeltem Strom."},{"label":"Zwei unterschiedliche Folgen","key":"vergleich","kind":"textarea","prompt":"Erkläre, weshalb sich die Elektronen im offenen bewegten Stab nicht dauerhaft von einem Ende zum anderen bewegen, bei eingeschalteter Quelle aber schon."}]}
+      {
+        "id": "felder_sim_lorentz_leiter_essay",
+        "title": "Heftaufgaben: Auswertung: Ladungstrennung und Leiterkraft",
+        "hint": "Arbeite im Heft. Nutze die Beschriftung A vorne, B hinten. Ändere pro Vergleich nur eine Einstellung.",
+        "tasks": [
+          {
+            "title": "Bewegter Stab",
+            "prompt": "Stelle N oben, S unten ein. Beschreibe die negativen Enden bei Bewegung nach rechts, links und oben. Erkläre das Kräftegleichgewicht und was nach dem Bewegungsstopp passiert. Bestimme außerdem den Betrag der Gleichgewichtsspannung für B = 0,20 T, v = 1,0 m/s und l = 10 cm.",
+            "hint": "Bestimme die Kraft auf Elektronen für jede Bewegungsrichtung. Suche danach die elektrische Gegenkraft."
+          },
+          {
+            "title": "Leiter mit Strom",
+            "prompt": "Stelle N oben, S unten und Elektronen A → B ein. Gib die Kraftrichtung und die technische Stromrichtung an. Vergleiche das Umkehren einer oder beider Richtungen sowie einen Leiter parallel zum Feld. Berechne den Kraftbetrag für B = 0,20 T, |I| = 2,0 A und l = 10 cm und vergleiche mit doppeltem Strom.",
+            "hint": "Bestimme die Kraftrichtung mit der Handregel für Elektronen und unterscheide sie von der technischen Stromrichtung."
+          },
+          {
+            "title": "Zwei unterschiedliche Folgen",
+            "prompt": "Erkläre, weshalb sich die Elektronen im offenen bewegten Stab nicht dauerhaft von einem Ende zum anderen bewegen, bei eingeschalteter Quelle aber schon.",
+            "hint": "Untersuche zuerst, ob ein geschlossener Stromkreis und eine Spannungsquelle vorhanden sind."
+          }
+        ]
+      }
       </script>
     </div>
     <div class="wb-section-break"></div>
@@ -326,15 +375,17 @@
     </div>
     <div class="wb-section-break"></div>
 
-    <div data-wb-type="essay">
+    <div data-wb-type="heftaufgabe">
       <script class="wb-config" type="application/json">
       {
-        "id":"felder_sim_magnetfeld_essay",
-        "title":"Auswertung: Kreisbahn",
-        "hint":"Beschreibe die Kreisbahn mit Lorentzkraft, Geschwindigkeit, Ladung und Magnetfeld.",
-        "storagePrefix":"felder_sim_",
-        "fields":[
-          {"label":"Deine Beobachtung: Wann wird der Radius größer? Wann kehrt sich die Drehrichtung um? Begründe mit F_L = q · v · B und r = m · v/(|q| · B).","key":"magnetfeldbahn","kind":"textarea","placeholder":"Schreibe deine Lösung hier."}
+        "id": "felder_sim_magnetfeld_essay",
+        "title": "Heftaufgabe: Auswertung: Kreisbahn",
+        "hint": "Arbeite im Heft. Beschreibe die Kreisbahn mit Lorentzkraft, Geschwindigkeit, Ladung und Magnetfeld.",
+        "tasks": [
+          {
+            "prompt": "Wann wird der Radius größer? Wann kehrt sich die Drehrichtung um? Begründe mit F_L = q · v · B und r = m · v/(|q| · B).",
+            "hint": "Ändere für den Radius nur den Feldbetrag. Ändere danach nur das Ladungsvorzeichen und beobachte den Drehsinn."
+          }
         ]
       }
       </script>
@@ -395,15 +446,17 @@
     </div>
     <div class="wb-section-break"></div>
 
-    <div data-wb-type="essay">
+    <div data-wb-type="heftaufgabe">
       <script class="wb-config" type="application/json">
       {
-        "id":"felder_sim_helix_essay",
-        "title":"Auswertung: Schraubenbahn",
-        "hint":"Beschreibe, welche Größe Radius, Drehrichtung und Steigung beeinflusst.",
-        "storagePrefix":"felder_sim_",
-        "fields":[
-          {"label":"Deine Beobachtung: Wie ändern sich Radius und Steigung, wenn du nacheinander v, q, E und B veränderst?","key":"schraubenbahn","kind":"textarea","placeholder":"Schreibe deine Lösung hier."}
+        "id": "felder_sim_helix_essay",
+        "title": "Heftaufgabe: Auswertung: Schraubenbahn",
+        "hint": "Arbeite im Heft. Beschreibe, welche Größe Radius, Drehrichtung und Steigung beeinflusst.",
+        "tasks": [
+          {
+            "prompt": "Wie ändern sich Radius und Steigung, wenn du nacheinander v, q, E und B veränderst?",
+            "hint": "Zerlege die Startgeschwindigkeit in einen Anteil parallel und einen senkrecht zu B. Vergleiche Radius und Strecke entlang der Achse pro Umlauf."
+          }
         ]
       }
       </script>
@@ -477,15 +530,17 @@
     </div>
     <div class="wb-section-break"></div>
 
-    <div data-wb-type="essay">
+    <div data-wb-type="heftaufgabe">
       <script class="wb-config" type="application/json">
       {
-        "id":"felder_sim_induktion_essay",
-        "title":"Auswertung: Vier Ursachen vergleichen",
-        "hint":"Vergleiche mindestens drei Modi. Nutze magnetischen Fluss, Änderungsrate und Lenz'sches Gesetz.",
-        "storagePrefix":"felder_sim_",
-        "fields":[
-          {"label":"Wann ist die Induktionsspannung null? Wann wechselt sie das Vorzeichen? Welche Parameter verändern ihren Betrag?","key":"induktionslabor","kind":"textarea","placeholder":"Schreibe deine Beobachtung und Begründung hier."}
+        "id": "felder_sim_induktion_essay",
+        "title": "Heftaufgabe: Auswertung: Vier Ursachen vergleichen",
+        "hint": "Arbeite im Heft. Vergleiche mindestens drei Modi. Nutze magnetischen Fluss, Änderungsrate und Lenz'sches Gesetz.",
+        "tasks": [
+          {
+            "prompt": "Wann ist die Induktionsspannung null? Wann wechselt sie das Vorzeichen? Welche Parameter verändern ihren Betrag?",
+            "hint": "Beobachte zuerst, ob sich der Fluss überhaupt ändert. Vergleiche dann sein Vorzeichen mit dem Vorzeichen seiner Änderung."
+          }
         ]
       }
       </script>

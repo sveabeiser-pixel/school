@@ -21,6 +21,13 @@
     .ef-influence-chain{display:grid;grid-template-columns:repeat(4,minmax(150px,1fr));gap:10px;margin:14px 0}
     .ef-influence-step{border:1px solid rgba(0,0,0,.16);border-radius:6px;padding:12px;background:#fff}
     .ef-influence-step strong{display:block;margin-bottom:5px;color:#214f87}
+    .ef-values{width:100%;max-width:28rem;border-collapse:collapse;margin:.65rem 0 1rem;text-align:right;font-variant-numeric:tabular-nums}
+    .ef-values caption{text-align:left;margin-bottom:.35rem}
+    .ef-values th,.ef-values td{border-bottom:1px solid var(--wb-line);padding:.35rem .55rem}
+    .ef-values thead{background:var(--wb-head-bg)}
+    .ef-tip{border-top:1px solid var(--wb-line);margin-top:.75rem}
+    .ef-tip summary{cursor:pointer;font-weight:700;padding:.5rem 0;min-height:44px;box-sizing:border-box}
+    .ef-tip summary:focus-visible{outline:2px solid currentColor;outline-offset:2px}
     @media (max-width:760px){
       .ef-img-grid{grid-template-columns:1fr}.ef-figure{max-width:100%}
       .ef-influence-chain{grid-template-columns:1fr 1fr}
@@ -53,6 +60,7 @@
   <section data-wb-page="1" data-wb-page-title="Start">
     <h1>Elektrische Felder: Warum Ladungen Kräfte ausüben</h1>
     <p class="wb-muted">Du lernst hier, wie Ladungen wirken, wie man sie nachweist und warum man den Raum um geladene Körper als elektrisches Feld beschreibt.</p>
+    <p><strong>Für dein Heft:</strong> Schreibe Erklärungen und Rechenwege auf Papier und zeichne Skizzen ins Heft. Klappe eine Hilfestellung erst auf, wenn du einen Ansatz versucht hast. Kurze Selbstchecks bearbeitest du weiterhin direkt auf der Seite.</p>
     <p>Elektrische Wirkungen sind oft unsichtbar. Verpackungschips kleben an der Haut, Haare stehen beim Bandgenerator ab, Blitze springen durch die Luft, und ein Elektroskop zeigt eine Ladung an, ohne dass du einzelne Elektronen sehen kannst. Die Physik beschreibt solche Vorgänge mit wenigen Grundideen: Ladung, Kraft, Feld und Energie.</p>
     <div class="wb-section-break"></div>
 
@@ -220,24 +228,20 @@
     </div>
     <div class="wb-section-break"></div>
 
-    <div data-wb-type="essay">
+    <div data-wb-type="heftaufgabe">
+      <h2>Heftaufgabe: Elektroskop erklären</h2>
       <script class="wb-config" type="application/json">
       {
-              "id": "ef_essay_elektroskop",
-              "title": "Aufgabe: Elektroskop erklären",
-              "hint": "Antworte in 4-6 Sätzen. Nutze die Wörter Ladung, Zeiger und Abstoßung.",
-              "storagePrefix": "ef_",
-              "fields": [
-                      {
-                              "label": "Deine Erklärung: Beschreibe den Aufbau und erkläre, warum der Zeiger ausschlägt.",
-                              "key": "text",
-                              "kind": "textarea",
-                              "placeholder": "Schreibe deine Lösung hier."
-                      }
-              ]
+        "id":"ef_essay_elektroskop",
+        "title":"Heftaufgabe: Elektroskop erklären",
+        "tasks":[{
+          "prompt":"Skizziere das Elektroskop aus der Abbildung und beschrifte Metallplatte, Halterung und Zeiger. Beschreibe in vier bis sechs Sätzen, was nach der Berührung der Metallplatte mit einem geladenen Körper geschieht. Nutze die Begriffe Ladung, Zeiger und Abstoßung.",
+          "hint":"Verfolge vom Berührungspunkt aus den leitenden Weg. Welche beiden Teile tragen danach Ladung? Überlege, wann zwischen diesen Teilen eine abstoßende Kraft wirken kann."
+        }]
       }
       </script>
     </div>
+    <div class="wb-section-break"></div>
   </section>
 
   <section data-wb-page="4" data-wb-page-title="Trennung">
@@ -406,6 +410,7 @@
 
     <h2>Simulation: Metallgitter oder geschlossene Hülle?</h2>
     <p>Vergleiche zuerst ein Metallgitter mit unterschiedlich großen Öffnungen. Wechsle danach zum geschlossenen Faraday-Käfig. Beobachte an der gelben Probe, wie stark das äußere Feld hinter dem Gitter beziehungsweise in der Hülle noch wirkt.</p>
+    <details class="ef-tip"><summary>Hilfestellung zum Vergleich</summary><p>Lass die äußere Feldstärke unverändert. Ändere erst nur die Öffnungsgröße und beobachte jedes Mal dieselbe Probe.</p></details>
     <div class="field-sim-card field-mini-sim" data-field-sim="electrostatic-shielding"></div>
     <div class="wb-section-break"></div>
 
@@ -506,31 +511,28 @@
     </div>
     <div class="wb-section-break"></div>
 
-    <div data-wb-type="essay">
+    <div data-wb-type="heftaufgabe">
+      <h2>Heftaufgaben: Beobachtungen vorhersagen</h2>
       <script class="wb-config" type="application/json">
       {
         "id":"ef_essay_influenz_transfer",
-        "title":"Transfer: Beobachtung vorhersagen und begründen",
-        "hint":"Antworte in vollständigen Sätzen. Verwende die Begriffe Elektron, Influenz, Feldstärke und Ionenwind an den passenden Stellen.",
-        "storagePrefix":"ef_",
-        "fields":[
+        "title":"Heftaufgaben: Beobachtungen vorhersagen",
+        "hint":"Halte deine Vermutung im Heft fest und begründe sie mit passenden Fachbegriffen: Elektron, Influenz, Feldstärke oder Ionenwind.",
+        "tasks":[
           {
-            "label":"1. Eine negativ geladene Platte wird einem neutralen Metallring genähert. Beschreibe Ladungsverteilung, Gesamtladung und Kraftrichtung.",
-            "key":"ring_negativ",
-            "kind":"textarea",
-            "placeholder":"Vorhersage und Begründung ..."
+            "title":"1. Negative Platte und neutraler Ring",
+            "prompt":"Eine negativ geladene Platte wird einem neutralen, isoliert aufgehängten Metallring genähert. Skizziere Platte und Ring und markiere die Ladungsverteilung. Gib die Gesamtladung des Rings an. Begründe, in welche Richtung die resultierende Kraft in der Nähe der endlichen Platte wirkt.",
+            "hint":"Beginne bei den beweglichen Elektronen im Ring. Vergleiche dann die Kräfte auf der nahen und auf der fernen Ringseite. Berührt der Ring dabei die Platte?"
           },
           {
-            "label":"2. Vergleiche eine Glasplatte und ein geerdetes Metallgitter zwischen Platte und Ring. Welche Beobachtung erwartest du jeweils?",
-            "key":"glas_gitter",
-            "kind":"textarea",
-            "placeholder":"Vergleich ..."
+            "title":"2. Glasplatte oder Metallgitter?",
+            "prompt":"Schiebe gedanklich erst eine Glasplatte, dann ein geerdetes Metallgitter zwischen die geladene Platte und den Ring. Zeichne eine Vergleichstabelle ins Heft: Was erwartest du für die Feldwirkung am Ring, und wie erklärst du den Unterschied?",
+            "hint":"Vergleiche die Beweglichkeit der Ladungen in beiden Materialien. Was kann sich zusätzlich ändern, wenn ein Leiter mit der Erde verbunden ist?"
           },
           {
-            "label":"3. Erkläre zwei mögliche Ursachen für die Bewegung einer Kerzenflamme am geladenen Stab und anschließend die Drehrichtung eines elektrostatischen Propellers.",
-            "key":"flamme_propeller",
-            "kind":"textarea",
-            "placeholder":"Erklärung ..."
+            "title":"3. Kerzenflamme und elektrostatischer Propeller",
+            "prompt":"Erkläre zwei mögliche Ursachen für die Ablenkung einer Kerzenflamme in der Nähe eines geladenen Stabs. Zeichne danach an einem Propellerblatt je einen Pfeil für den ausströmenden Ionenwind und für die Wirkung auf das Blatt. Leite daraus die Drehrichtung für diese Skizze ab.",
+            "hint":"Unterscheide eine Kraft direkt auf geladene Teilchen in der Flamme von der Wirkung bewegter Luft. Vergleiche für den zweiten Teil einen Rotorarm mit einem Rückstoßantrieb."
           }
         ]
       }
@@ -645,6 +647,7 @@
       <p>Der violette Pfeil zeigt die Feldrichtung an der Position deines Zeigers. Feldlinien beginnen an positiven Ladungen und enden an negativen Ladungen. Äquipotenziallinien stehen überall senkrecht auf den Feldlinien. Ihre berechneten Werte sind in dieser Darstellung relativ; entscheidend sind Form und räumlicher Verlauf.</p>
     </div>
     <div class="field-sim-card" data-field-sim="electrostatic-field"></div>
+    <details class="ef-tip"><summary>Hilfestellung zum Feldlabor</summary><p>Vergleiche beim Dipol und bei den Platten zunächst die Linien in der Mitte. Sieh dir dann die Ränder an. Schalte für den Winkelvergleich Feld- und Äquipotenziallinien gleichzeitig ein.</p></details>
     <div class="wb-section-break"></div>
 
     <div data-wb-type="reveal">
@@ -780,6 +783,7 @@
     <h2>Simulation: Vom Gitter zum Faraday-Käfig</h2>
     <p>Die Simulation startet mit einer geschlossenen Metallhülle. Schalte auf Metallgitter um und vergrößere die Öffnungen. Vergleiche außerdem den geerdeten und den ungeerdeten Leiter. Achte darauf, welche Aussage sich auf die Feldstärke und welche sich nur auf das elektrische Potenzial bezieht.</p>
     <div class="field-sim-card field-mini-sim" data-field-sim="electrostatic-shielding" data-default-mode="cage"></div>
+    <details class="ef-tip"><summary>Hilfestellung zum Gitter und zur Hülle</summary><p>Ändere jeweils nur eine Einstellung. Vergleiche für die Erdung zuerst dieselbe geschlossene Hülle einmal mit und einmal ohne Erdverbindung. Achte darauf, ob sich die Feldwirkung an der Probe ändert.</p></details>
     <div class="wb-section-break"></div>
 
     <h2>Warum schützt ein Auto?</h2>
@@ -862,7 +866,7 @@
 
   <section data-wb-page="10" data-wb-page-title="Rechnen">
     <h1>Rechenaufgaben: Kraft, Ladung und Feldstärke</h1>
-    <p>Hier bearbeitest du die rechnerischen Aufgaben aus dem Text. Schreibe deine Rechenwege sauber auf: gegebene Größen, Umrechnung, Formel, Einsetzen, Ergebnis mit Einheit.</p>
+    <p>Schreibe deine Rechenwege ins Heft: <strong>Gegeben → in SI-Einheiten umrechnen → Formel → einsetzen → Ergebnis mit Einheit.</strong> Gib bei Vektoren auch die Richtung an.</p>
     <div class="wb-section-break"></div>
 
     <div class="wb-callout">
@@ -911,54 +915,52 @@
     </div>
     <div class="wb-section-break"></div>
 
-    <div data-wb-type="essay">
+    <div data-wb-type="heftaufgabe">
+      <h2>Heftaufgaben: Rechnen und begründen</h2>
       <script class="wb-config" type="application/json">
       {
-              "id": "ef_essay_rechnen",
-              "title": "Rechenaufgaben mit vollständigem Weg",
-              "hint": "Bearbeite die Aufgaben schriftlich. Nutze Einheiten und begründe deine Entscheidung.",
-              "storagePrefix": "ef_",
-              "fields": [
-                      {
-                              "label": "1. Proportionalität nachweisen: q in nC: 5,0; 7,0; 13,0; 25,0. F in N: 0,0009; 0,0012; 0,0025; 0,0049. Zeige auf zwei Arten, ob F und q proportional sind, und bestimme eine Proportionalitätskonstante.",
-                              "key": "prop",
-                              "kind": "textarea",
-                              "placeholder": "Schreibe deine Lösung hier."
-                      },
-                      {
-                              "label": "2. Ping-Pong-Ball im Kondensator: Ein leitend lackierter Ping-Pong-Ball hat m = 5 g und q = -0,3 nC. Beschreibe, wie du prüfen würdest, ob er in einem Kondensator schweben kann.",
-                              "key": "pingpong",
-                              "kind": "textarea",
-                              "placeholder": "Schreibe deine Lösung hier."
-                      },
-                      {
-                              "label": "3. Kraftvektoren senkrecht: Ein Teilchen mit q = 5 nC erfährt zwei senkrechte Kräfte F₁ = 50 µN und F₂ = 100 µN. Bestimme zeichnerisch oder rechnerisch die resultierende Kraft und daraus die Feldstärke.",
-                              "key": "vektoren",
-                              "kind": "textarea",
-                              "placeholder": "Schreibe deine Lösung hier."
-                      }
-              ]
+        "id":"ef_essay_rechnen",
+        "title":"Heftaufgaben: Rechnen und begründen",
+        "tasks":[
+          {
+            "title":"1. Sind Kraft und Ladung proportional?",
+            "prompt":"Prüfe mit den Messwerten auf zwei Arten, ob die Kraft F näherungsweise proportional zur Probeladung q ist. Bestimme eine Proportionalitätskonstante mit Einheit.",
+            "content":"messwerte",
+            "hint":"Vergleiche die Quotienten F/q. Trage außerdem q waagerecht und F senkrecht auf. Welche Gerade müsste zu einer Proportionalität passen? Lies ihre Steigung ab und beachte die Einheiten der Achsen."
+          },
+          {
+            "title":"2. Kann der Ping-Pong-Ball schweben?",
+            "prompt":"Ein leitend lackierter Ball (Masse m = 5 g, Ladung q = −0,3 nC) befindet sich zwischen zwei waagerechten Kondensatorplatten. Skizziere die Kräfte, bestimme Betrag und Richtung des benötigten Feldes und beurteile, ob Schweben in Luft realistisch wäre. Als Orientierung: Luft kann bei ungefähr 3 · 10⁶ V/m elektrisch durchschlagen.",
+            "hint":"Trage die Gewichtskraft zuerst ein. Wie muss die elektrische Kraft beim Schweben im Vergleich dazu gerichtet sein? Nutze den Betrag der Ladung zum Rechnen und ihr Vorzeichen für die Feldrichtung."
+          },
+          {
+            "title":"3. Zwei Kräfte im rechten Winkel",
+            "prompt":"Auf eine Ladung von +5 nC wirken zwei zueinander senkrechte Kräfte: F₁ = 50 µN und F₂ = 100 µN. Bestimme zeichnerisch oder rechnerisch den Betrag und die Richtung der resultierenden Kraft. Bestimme daraus das resultierende elektrische Feld.",
+            "hint":"Zeichne beide Kraftpfeile am gleichen Punkt und ergänze das Kräfteparallelogramm. Welche Strecke ist die Resultierende? Verwende bei einer maßstäblichen Zeichnung die Pfeillänge und den Winkel; beim Rechnen helfen Pythagoras und Tangens."
+          }
+        ]
       }
       </script>
+      <template data-wb-heft-content="messwerte">
+        <table class="ef-values">
+          <caption>Messwerte im unveränderten Feld</caption>
+          <thead><tr><th scope="col">Ladung <i>q</i> in nC</th><th scope="col">Kraft <i>F</i> in N</th></tr></thead>
+          <tbody>
+            <tr><td>5,0</td><td>0,0009</td></tr>
+            <tr><td>7,0</td><td>0,0012</td></tr>
+            <tr><td>13,0</td><td>0,0025</td></tr>
+            <tr><td>25,0</td><td>0,0049</td></tr>
+          </tbody>
+        </table>
+      </template>
     </div>
     <div class="wb-section-break"></div>
 
-    <div data-wb-type="reveal">
-      <script class="wb-config" type="application/json">
-      {
-        "id":"ef_reveal_pingpong",
-        "title":"Hinweis: Schweben im Kondensator",
-        "question":"Welche Bedingung muss für den Ping-Pong-Ball gelten?",
-        "answer":"Zum Schweben muss die elektrische Kraft die Gewichtskraft ausgleichen: |q|E = mg. Daraus folgt E = mg/|q|. Danach vergleichst du, ob diese Feldstärke mit den verfügbaren Kondensatorwerten erreichbar ist. Achte auch auf die Richtung: Bei negativer Ladung wirkt die elektrische Kraft entgegen der Feldrichtung."
-      }
-      </script>
-    </div>
   </section>
 
   <section data-wb-page="11" data-wb-page-title="Zeichnen">
     <h1>Zeichen- und Analyseaufgaben zu Feldlinien</h1>
-    <p>Diese Aufgaben trainieren das, was man bei elektrischen Feldern besonders häufig braucht: Feldlinienbilder lesen, Kraftvektoren einzeichnen und begründen, wo das Feld stärker ist.</p>
-    <p>Bearbeite die Aufgaben, bevor du die Lösungen oder Hinweise nutzt. Entscheidend ist nicht nur das Ergebnis, sondern deine Begründung.</p>
+    <p>Übertrage die nötigen Skizzen ins Heft. Beschrifte deine Pfeile eindeutig: Zeigen sie die Feldrichtung oder die Kraft auf ein bestimmtes Teilchen? Begründe deine Entscheidungen, bevor du den Selbstcheck machst.</p>
     <div class="wb-section-break"></div>
 
     <div class="ef-img-grid">
@@ -968,8 +970,42 @@
       </figure>
       <div class="ef-img-note">
         <strong>Was du untersuchen sollst:</strong>
-        <p>Vergleiche Punkt A und Punkt B. Achte auf Feldliniendichte, Feldrichtung und darauf, dass ein Elektron entgegen der Feldrichtung beschleunigt wird.</p>
+        <p>Vergleiche die beiden Kugeln und die markierten Punkte A und B. Nutze das Bild für die folgenden vier Teilaufgaben.</p>
       </div>
+    </div>
+    <div class="wb-section-break"></div>
+
+    <div data-wb-type="heftaufgabe">
+      <h2>Heftaufgabe: Feldlinienbild mit A und B auswerten</h2>
+      <script class="wb-config" type="application/json">
+      {
+        "id":"ef_essay_feldbild_ab",
+        "title":"Heftaufgabe: Feldlinienbild mit A und B auswerten",
+        "layout":"grid",
+        "tasks":[
+          {
+            "title":"a) Ladungen und Pfeile",
+            "prompt":"Bestimme die Vorzeichen der beiden Kugelladungen. Erkläre, welche physikalische Richtung die schwarzen Pfeile anzeigen.",
+            "hint":"Verfolge je eine Feldlinie bis zu einer Kugel. Nutze als Gedankenhilfe eine kleine positive Probeladung: Was würde ein Pfeil für sie bedeuten?"
+          },
+          {
+            "title":"b) Ladungsbeträge",
+            "prompt":"Welche Kugel trägt die betragsmäßig größere Ladung? Begründe deine Entscheidung mithilfe des Feldlinienbilds.",
+            "hint":"Vergleiche die Zahl der Linien, die an den Kugeln beginnen oder enden. Berücksichtige auch Linien, die zum Bildrand laufen."
+          },
+          {
+            "title":"c) Feld in A und B",
+            "prompt":"Vergleiche die Feldstärke in A und B im Betrag. Skizziere für beide Punkte je einen Feldpfeil in der passenden Richtung.",
+            "hint":"Vergleiche die Abstände benachbarter Linien direkt an den Punkten. Lege für die Richtung eine kurze Tangente an die jeweils nächste Feldlinie."
+          },
+          {
+            "title":"d) Ein Elektron startet in B",
+            "prompt":"Ein Elektron ruht zunächst in B. Zeichne einen Kraftpfeil für den Start und begründe, in welche Richtung es sich zunächst bewegt.",
+            "hint":"Kopiere zuerst deinen Feldpfeil aus c). Prüfe dann mit dem Vorzeichen der Elektronenladung, wie sich der Kraftpfeil dazu verhält."
+          }
+        ]
+      }
+      </script>
     </div>
     <div class="wb-section-break"></div>
 
@@ -1007,92 +1043,39 @@
     </div>
     <div class="wb-section-break"></div>
 
-    <div data-wb-type="essay">
+    <div data-wb-type="heftaufgabe">
+      <h2>Heftaufgaben: Feldlinien selbst zeichnen</h2>
       <script class="wb-config" type="application/json">
       {
-              "id": "ef_essay_zeichen",
-              "title": "Zeichenaufgaben und Begründungen",
-              "hint": "Fertige die Skizzen auf Papier an und beschreibe hier deine Begründung.",
-              "storagePrefix": "ef_",
-              "fields": [
-                      {
-                              "label": "1. Negative Punktladung: Skizziere das Feldlinienbild einer negativen Punktladung. Was ändert sich, wenn die Ladungsmenge doppelt so groß ist?",
-                              "key": "negativ",
-                              "kind": "textarea",
-                              "placeholder": "Schreibe deine Lösung hier."
-                      },
-                      {
-                              "label": "2. Mehrere Ladungen: Skizziere ein Feldlinienbild für drei gleiche Punktladungen im gleichseitigen Dreieck und ein Quadrupol-Feld. Beschreibe jeweils die Symmetrie.",
-                              "key": "mehrere",
-                              "kind": "textarea",
-                              "placeholder": "Schreibe deine Lösung hier."
-                      },
-                      {
-                              "label": "3. Metalloberfläche: Skizziere das Feld einer Punktladung vor einer metallischen Oberfläche. Warum treffen Feldlinien dort senkrecht auf?",
-                              "key": "metall",
-                              "kind": "textarea",
-                              "placeholder": "Schreibe deine Lösung hier."
-                      },
-                      {
-                              "label": "4. Ungleiches Dipolfeld: Skizziere einen Dipol, bei dem eine Ladungsmenge betragsmäßig dreimal so groß ist wie die andere. Was ändert sich an der Feldliniendichte?",
-                              "key": "dipol",
-                              "kind": "textarea",
-                              "placeholder": "Schreibe deine Lösung hier."
-                      }
-              ]
+        "id":"ef_essay_zeichen",
+        "title":"Heftaufgaben: Feldlinien selbst zeichnen",
+        "layout":"grid",
+        "tasks":[
+          {
+            "title":"1. Eine negative Punktladung",
+            "prompt":"Skizziere nebeneinander das Feld von −Q und −2Q. Verwende in beiden Bildern denselben Maßstab. Erkläre, was sich in gleichem Abstand ändert und was gleich bleibt.",
+            "hint":"Betrachte getrennt die Richtung der Pfeile und die Dichte der Linien. Beim Vergleich hilft ein Kreis mit gleichem Radius in beiden Skizzen."
+          },
+          {
+            "title":"2. Ein Dreieck und ein Quadrupol",
+            "prompt":"Zeichne zuerst drei gleich große positive Ladungen an den Ecken eines gleichseitigen Dreiecks. Zeichne danach vier gleich große Ladungsbeträge an den Ecken eines Quadrats, mit abwechselnden Vorzeichen. Skizziere die Felder und beschreibe jeweils ihre Symmetrie.",
+            "hint":"Markiere zuerst die Vorzeichen. Prüfe dann bei einer Spiegelung oder Drehung, ob sowohl die Anordnung der Ladungen als auch ihre Vorzeichen erhalten bleiben."
+          },
+          {
+            "title":"3. Eine Ladung vor Metall",
+            "prompt":"Skizziere das Feld einer positiven Punktladung vor einer ebenen, geerdeten Metallfläche. Erkläre, warum die Feldlinien im elektrostatischen Gleichgewicht senkrecht auf die Fläche treffen.",
+            "hint":"Stell dir vor, eine Linie träfe schräg auf die Fläche. Welche Kraft hätte ein bewegliches Elektron dann entlang der Oberfläche?"
+          },
+          {
+            "title":"4. Zwei entgegengesetzte Ladungen: +3Q und −Q",
+            "prompt":"Skizziere das Feld für dieses Ladungspaar. Vergleiche die Feldliniendichte in gleichem kleinen Abstand zu beiden Ladungen. Erkläre, wohin die Linien führen, die die beiden Ladungen nicht verbinden.",
+            "hint":"Verwende für gleiche Ladungsbeträge dieselbe Anzahl von Feldlinien. Muss jede Linie, die an einer Ladung beginnt, in deiner Skizze auch an der anderen enden?"
+          }
+        ]
       }
       </script>
     </div>
     <div class="wb-section-break"></div>
-
-    <div data-wb-type="essay">
-      <script class="wb-config" type="application/json">
-      {
-              "id": "ef_essay_feldbild_ab",
-              "title": "Aufgabe: Feldlinienbild mit A und B auswerten",
-              "hint": "Nutze das Bild oben. Antworte begründet, nicht nur mit Stichworten.",
-              "storagePrefix": "ef_",
-              "fields": [
-                      {
-                              "label": "a) Ladungen und Pfeile: Erläutere, welche Ladungen sich auf den beiden Kugeln befinden und was die schwarzen Pfeile bedeuten.",
-                              "key": "ladungen_pfeile",
-                              "kind": "textarea",
-                              "placeholder": "Schreibe deine Lösung hier."
-                      },
-                      {
-                              "label": "b) Beträge der Ladungen: Bestimme, welche Kugel betragsmäßig die kleinere bzw. größere Ladung trägt. Begründe mit dem Feldlinienbild.",
-                              "key": "betrag",
-                              "kind": "textarea",
-                              "placeholder": "Schreibe deine Lösung hier."
-                      },
-                      {
-                              "label": "c) Punkte A und B: Vergleiche die Feldstärke in A und B in Betrag und Richtung.",
-                              "key": "punkte",
-                              "kind": "textarea",
-                              "placeholder": "Schreibe deine Lösung hier."
-                      },
-                      {
-                              "label": "d) Elektron in B: Beschreibe, in welche Richtung sich ein anfänglich ruhendes Elektron vom Punkt B aus bewegen würde.",
-                              "key": "elektron",
-                              "kind": "textarea",
-                              "placeholder": "Schreibe deine Lösung hier."
-                      }
-              ]
-      }
-      </script>
-    </div>
-    <div class="wb-section-break"></div>
-
-    <div data-wb-type="reveal">
-      <script class="wb-config" type="application/json">
-      {
-        "id":"ef_reveal_rechnen",
-        "title":"Hinweis zur Proportionalitätsaufgabe",
-        "question":"Wie kannst du zeigen, dass elektrische Kraft und Probeladung proportional sind?",
-        "answer":"Du hast zwei Wege: Zeichne ein F-q-Diagramm und prüfe, ob eine Ursprungsgerade zu den Messpunkten passt. Oder berechne für jedes Wertepaar den Quotienten F/q. Sind die Quotienten annähernd gleich, ist das ein Hinweis auf Proportionalität."
-      }
-      </script>
-    </div>
   </section>
 
   <section data-wb-page="12" data-wb-page-title="Fortsetzung">

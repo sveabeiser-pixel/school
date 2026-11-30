@@ -1208,6 +1208,27 @@ body.wb-global-fs{
 .wb-score{font-weight: 900; color:#0b3f86}
 .wb-feedback{font-size: 13px; color: var(--wb-muted, #6b7280); margin-top: 8px}
 
+/* Heftaufgaben */
+.wb-block[data-wb-type="heftaufgabe"]{border-radius:8px}
+.wb-block[data-wb-type="heftaufgabe"] .wb-title{margin:0}
+.wb-block[data-wb-type="heftaufgabe"] .wb-head .wb-task-icon{
+  flex:0 0 44px;
+  width:44px;
+  margin:0;
+}
+.wb-block[data-wb-type="heftaufgabe"] .wb-head .wb-task-icon img{display:block;width:100%;height:auto}
+.wb-heft{display:grid;gap:.75rem;overflow-wrap:anywhere}
+.wb-heft-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,max(260px,42%)),1fr));column-gap:1.25rem}
+.wb-heft-task{min-width:0;padding:0 0 .75rem;border-bottom:1px solid var(--wb-line, #e5e7eb)}
+.wb-heft-task:last-child{padding-bottom:0;border-bottom:0}
+.wb-heft-task h3{font-size:1rem;margin:0 0 .45rem}
+.wb-heft-task p{margin:0 0 .55rem}
+.wb-heft-content{min-width:0;max-width:100%;overflow-x:auto;margin-bottom:.5rem}
+.wb-heft-content img{max-width:100%;height:auto}
+.wb-heft-tip summary{cursor:pointer;font-weight:700;min-height:44px;box-sizing:border-box;padding:.55rem 0}
+.wb-heft-tip summary:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
+.wb-heft-tip > p{margin:0 0 .35rem .9rem}
+
 /* Ablaufspur: Zustände eines Algorithmus schrittweise verfolgen */
 .wb-trace-scroll{
   overflow-x:auto;

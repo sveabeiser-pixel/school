@@ -425,16 +425,17 @@
         </p>
       </div>
 
-      <div data-wb-type="essay">
+      <div data-wb-type="heftaufgabe">
         <script type="application/json" class="wb-config">
         {
-          "id":"essay-ds-whichway-compare",
-          "title":"Vergleichsaufgabe: Mit vs. ohne Welcher-Weg-Information",
-          "storagePrefix":"interferenz2_",
-          "exportName":"interferenz2-ergebnisse.txt",
-          "hint":"Schreibe 6-10 Sätze. Nenne konkret: Form von a, b und c, Anzahl sichtbarer Maxima/Minima und was sich beim Umschalten sofort ändert.",
-          "fields":[
-            {"label":"Dein Vergleich","key":"vergleich","kind":"textarea","placeholder":"Beschreibe hier sehr genau den Unterschied zwischen den beiden Modi..."}
+          "id": "essay-ds-whichway-compare",
+          "title": "Heftaufgabe: Vergleichsaufgabe: Mit vs. ohne Welcher-Weg-Information",
+          "hint": "Arbeite im Heft. Schreibe 6-10 Sätze. Nenne konkret: Form von a, b und c, Anzahl sichtbarer Maxima/Minima und was sich beim Umschalten sofort ändert.",
+          "tasks": [
+            {
+              "prompt": "Beschreibe sehr genau den Unterschied zwischen den beiden Modi",
+              "hint": "Halte Spaltbreite und Abstand fest und ändere nur die Welcher-Weg-Einstellung. Vergleiche a und b einzeln mit der Summe beziehungsweise dem gemeinsamen Bild c."
+            }
           ]
         }
         </script>
@@ -590,15 +591,16 @@
       <div class="wb-section-break"></div>
 
       <h2>Essay</h2>
-      <div data-wb-type="essay">
+      <div data-wb-type="heftaufgabe">
         <script type="application/json" class="wb-config">
         {
-          "id":"essay-ds-1",
-          "title":"Transfer: Welcher-Weg und Quantenradierer",
-          "storagePrefix":"wellen_interferenz2_",
-          "exportName":"wellen-interferenz2-antworten.txt",
-          "fields":[
-                   {"label":"Antwort", "key":"answer", "kind":"textarea", "placeholder":"Erkläre in eigenen Worten, warum das Interferenzmuster verschwindet, wenn der Weg bestimmbar ist, und was der Quantenradierer daran ändert."}
+          "id": "essay-ds-1",
+          "title": "Heftaufgabe: Transfer: Welcher-Weg und Quantenradierer",
+          "tasks": [
+            {
+              "prompt": "Erkläre in eigenen Worten, warum das Interferenzmuster verschwindet, wenn der Weg bestimmbar ist, und was der Quantenradierer daran ändert.",
+              "hint": "Trenne das Muster aller Treffer von einem sortierten Teilmuster. Welche Information unterscheidet die beiden Wege vor der Sortierung?"
+            }
           ]
         }
         </script>
@@ -1365,15 +1367,16 @@ und versuche, die Veränderungen mit den gelernten Zusammenhängen zu erklären 
       <div class="wb-section-break"></div>
 
       <h2>Essay</h2>
-      <div data-wb-type="essay">
+      <div data-wb-type="heftaufgabe">
         <script type="application/json" class="wb-config">
         {
-          "id":"essay-int2-1",
-          "title":"Transfer: Doppelspalt im Alltag",
-          "storagePrefix":"wellen_interferenz2_",
-          "exportName":"wellen-interferenz2-antworten.txt",
-          "fields":[
-            {"label":"Antwort","key":"answer","kind":"textarea","placeholder":"Erkläre in eigenen Worten, wie der Doppelspalt als Überlagerung zweier Quellen verstanden werden kann. Nutze mindestens eine Formel und beschreibe, was am Schirm gemessen wird."}
+          "id": "essay-int2-1",
+          "title": "Heftaufgabe: Transfer: Doppelspalt im Alltag",
+          "tasks": [
+            {
+              "prompt": "Erkläre in eigenen Worten, wie der Doppelspalt als Überlagerung zweier Quellen verstanden werden kann. Nutze mindestens eine Formel und beschreibe, was am Schirm gemessen wird.",
+              "hint": "Skizziere für einen einzigen Punkt am Schirm zwei Wege. Deute die Helligkeit dort mit dem Gangunterschied."
+            }
           ]
         }
         </script>
@@ -2357,14 +2360,17 @@ Da ein Doppelspalt aus zwei Einzelspalten besteht, ist das Interferenzmuster der
       <div class="wb-section-break"></div>
 
       <h2>Transfer</h2>
-      <div data-wb-type="essay">
+      <div data-wb-type="heftaufgabe">
         <script type="application/json" class="wb-config">
         {
-          "id":"essay-gitter-1",
-          "title":"Was würde passieren, wenn ...?",
-          "hint":"Antworte in 4-8 Sätzen und nutze mindestens zwei Fachbegriffe korrekt.",
-          "fields":[
-            {"label":"Deine Antwort","key":"text","kind":"textarea","placeholder":"Was ändert sich am Muster, wenn du N stark erhöhst und gleichzeitig g verkleinerst? Begründe mit Formeln."}
+          "id": "essay-gitter-1",
+          "title": "Heftaufgabe: Was würde passieren, wenn ...?",
+          "hint": "Arbeite im Heft. Antworte in 4-8 Sätzen und nutze mindestens zwei Fachbegriffe korrekt.",
+          "tasks": [
+            {
+              "prompt": "Was ändert sich am Muster, wenn du N stark erhöhst und gleichzeitig g verkleinerst? Begründe mit Formeln.",
+              "hint": "Unterscheide die Breite einer Spitze vom Abstand benachbarter Spitzen. Welche der beiden Größen N und g verändert vor allem was?"
+            }
           ]
         }
         </script>
@@ -2530,17 +2536,33 @@ Da ein Doppelspalt aus zwei Einzelspalten besteht, ist das Interferenzmuster der
         </ul>
       </div>
 
-      <div data-wb-type="essay">
+      <div data-wb-type="heftaufgabe">
         <script type="application/json" class="wb-config">
         {
-          "id":"essay-missing-sim-1",
-          "title":"Dokumentation: Fehlende Ordnungen selbst finden",
-          "hint":"Trage für jede fehlende Ordnung konkrete Simulationswerte ein und begründe kurz mit der Formel.",
-          "fields":[
-            {"label":"Beispiel für fehlendes 1. Maximum (m=1)","key":"m1","kind":"textarea","placeholder":"g=..., b=..., lambda=..., g/b=..., passendes p=..., kurze Begründung"},
-            {"label":"Beispiel für fehlendes 2. Maximum (m=2)","key":"m2","kind":"textarea","placeholder":"g=..., b=..., lambda=..., g/b=..., passendes p=..., kurze Begründung"},
-            {"label":"Beispiel für fehlendes 3. Maximum (m=3)","key":"m3","kind":"textarea","placeholder":"g=..., b=..., lambda=..., g/b=..., passendes p=..., kurze Begründung"},
-            {"label":"Muster erkannt?","key":"pattern","kind":"textarea","placeholder":"Welche Regel erkennst du zwischen m, p und g/b?"}
+          "id": "essay-missing-sim-1",
+          "title": "Heftaufgaben: Dokumentation: Fehlende Ordnungen selbst finden",
+          "hint": "Arbeite im Heft. Trage für jede fehlende Ordnung konkrete Simulationswerte ein und begründe kurz mit der Formel.",
+          "tasks": [
+            {
+              "title": "Beispiel für fehlendes 1. Maximum (m=1)",
+              "prompt": "Finde im Labor Werte für g, b und λ, bei denen das erste Hauptmaximum fehlt. Notiere auch g/b und die passende Ordnung p der Einzelspaltminima.",
+              "hint": "Suche eine Einstellung, bei der das erste Hauptmaximum genau auf einem Minimum der Einzelspalt-Hüllkurve liegt."
+            },
+            {
+              "title": "Beispiel für fehlendes 2. Maximum (m=2)",
+              "prompt": "Finde ein Beispiel für m = 2. Notiere wieder g, b, λ, g/b und p und begründe deine Wahl.",
+              "hint": "Lege m = 2 fest und suche ein zulässiges ganzzahliges p. Prüfe deine Wahl im Diagramm."
+            },
+            {
+              "title": "Beispiel für fehlendes 3. Maximum (m=3)",
+              "prompt": "Finde ein Beispiel für m = 3. Notiere g, b, λ, g/b und p und prüfe die Bedingung.",
+              "hint": "Prüfe für m = 3 zuerst, ob das Maximum überhaupt im dargestellten Winkelbereich liegt."
+            },
+            {
+              "title": "Muster erkannt?",
+              "prompt": "Welche allgemeine Regel zwischen m, p und g/b erkennst du?",
+              "hint": "Schreibe beide Bedingungen für denselben Winkel untereinander und eliminiere den gemeinsamen Faktor sin α."
+            }
           ]
         }
         </script>
@@ -2594,14 +2616,17 @@ Da ein Doppelspalt aus zwei Einzelspalten besteht, ist das Interferenzmuster der
       <div class="wb-section-break"></div>
 
       <h2>Transfer</h2>
-      <div data-wb-type="essay">
+      <div data-wb-type="heftaufgabe">
         <script type="application/json" class="wb-config">
         {
-          "id":"essay-missing-1",
-          "title":"Parameter-Variation",
-          "hint":"Antworte in 4-8 Sätzen. Nutze die Begriffe Hüllkurve, Hauptmaximum und fehlende Ordnung korrekt.",
-          "fields":[
-            {"label":"Deine Antwort","key":"text","kind":"textarea","placeholder":"Was ändert sich am Muster, wenn du b bei konstantem g vergrößerst? Erkläre auch, was mit fehlenden Ordnungen passieren kann."}
+          "id": "essay-missing-1",
+          "title": "Heftaufgabe: Parameter-Variation",
+          "hint": "Arbeite im Heft. Antworte in 4-8 Sätzen. Nutze die Begriffe Hüllkurve, Hauptmaximum und fehlende Ordnung korrekt.",
+          "tasks": [
+            {
+              "prompt": "Was ändert sich am Muster, wenn du b bei konstantem g vergrößerst? Erkläre auch, was mit fehlenden Ordnungen passieren kann.",
+              "hint": "Halte g und λ fest und verfolge ein Hauptmaximum. Prüfe, welche Minima der Hüllkurve sich beim Ändern von b verschieben."
+            }
           ]
         }
         </script>
@@ -2864,14 +2889,17 @@ Da ein Doppelspalt aus zwei Einzelspalten besteht, ist das Interferenzmuster der
         Du planst eine Entspiegelung für ein Display. Begründe, welche Größen du kontrollieren musst
         und warum eine einzelne Schicht nicht alle Reflexe für alle Winkel und Farben vollständig entfernen kann.
       </p>
-      <div data-wb-type="essay">
+      <div data-wb-type="heftaufgabe">
         <script type="application/json" class="wb-config">
         {
-          "id":"essay-thinfilm-1",
-          "title":"Transferfrage",
-          "hint":"Antworte in 5-8 Sätzen. Nutze die Begriffe Gangunterschied, Phasensprung und Kohärenzlänge korrekt.",
-          "fields":[
-            {"label":"Deine Antwort","key":"text","kind":"textarea","placeholder":"Erkläre die physikalischen Grenzen einer Entspiegelung mit nur einer Schicht."}
+          "id": "essay-thinfilm-1",
+          "title": "Heftaufgabe: Transferfrage",
+          "hint": "Arbeite im Heft. Antworte in 5-8 Sätzen. Nutze die Begriffe Gangunterschied, Phasensprung und Kohärenzlänge korrekt.",
+          "tasks": [
+            {
+              "prompt": "Erkläre die physikalischen Grenzen einer Entspiegelung mit nur einer Schicht.",
+              "hint": "Vergleiche zuerst zwei Wellenlängen, dann zwei Einfallswinkel. Welche Bedingungen müssten bei beiden gleichzeitig erfüllt sein?"
+            }
           ]
         }
         </script>

@@ -95,17 +95,27 @@
       <li>Entscheide begründet, ob man für einen Schrottplatz-Elektromagneten eher magnetisch weiches oder magnetisch hartes Eisen verwenden sollte.</li>
       <li>Erkläre, warum eine Hysteresekurve bei magnetisch harten Materialien breiter ist als bei magnetisch weichen Materialien.</li>
     </ol>
-    <div data-wb-type="essay">
+    <div data-wb-type="heftaufgabe">
       <script class="wb-config" type="application/json">
       {
-        "id":"mf_essay_spulenarten",
-        "title":"Lösungsfeld: Spulenarten",
-        "hint":"Die Aufgaben stehen oberhalb. Die Helmholtz-Aufgabe ist Vertiefung.",
-        "storagePrefix":"mf_",
-        "fields":[
-          {"label":"Aufgabe 1","key":"spulenarten_1","kind":"textarea","placeholder":"Diagrammidee, Rechnung und Vergleich"},
-          {"label":"Aufgabe 2 Vertiefung","key":"spulenarten_2","kind":"textarea","placeholder":"Rechnung"},
-          {"label":"Aufgaben 3-4","key":"spulenarten_3_4","kind":"textarea","placeholder":"Materialwahl und Hysterese"}
+        "id": "mf_essay_spulenarten",
+        "title": "Heftaufgaben: Spulenarten",
+        "hint": "Arbeite im Heft. Die Helmholtz-Aufgabe ist Vertiefung.",
+        "tasks": [
+          {
+            "title": "1: Kurze Spule",
+            "prompt": "Diagrammidee, Rechnung und Vergleich",
+            "hint": "Beginne bei x = 0 und trage B gegen x auf. Der Vergleichswert für die schlanke Spule ist das Modell für ihr Inneres."
+          },
+          {
+            "title": "2: Helmholtzspulen (Vertiefung)",
+            "hint": "Bestimme c_H aus dem ersten Aufbau und leite für den zweiten Aufbau ein Verhältnis der Feldstärken her."
+          },
+          {
+            "title": "3-4: Materialwahl und Hysterese",
+            "prompt": "Materialwahl und Hysterese",
+            "hint": "Vergleiche, was nach dem Abschalten im Kern magnetisch bleibt und wie stark ein Gegenfeld zum Ummagnetisieren sein muss."
+          }
         ]
       }
       </script>
@@ -175,17 +185,25 @@
       <li>Eine Spule mit \(n=100\), \(l=0{,}5\,\mathrm m\) ist in Ost-West-Richtung ausgerichtet. Bei \(I_\mathrm{Sp}=130\,\mathrm{mA}\) wird eine Magnetnadel um \(\alpha=60^\circ\) aus der Nordrichtung gedreht. Zeige, dass \(\tan\alpha=\frac{B_\mathrm{Sp}}{B_h}\), und berechne \(B_h\).</li>
       <li>Erkläre, warum eine gewöhnliche Kompassnadel nicht die vollständige Stärke des Erdmagnetfelds anzeigen kann.</li>
     </ol>
-    <div data-wb-type="essay">
+    <div data-wb-type="heftaufgabe">
       <script class="wb-config" type="application/json">
       {
-        "id":"mf_essay_erde",
-        "title":"Lösungsfeld: Erdmagnetfeld",
-        "hint":"Nutze Komponentenzerlegung und die Spulenformel.",
-        "storagePrefix":"mf_",
-        "fields":[
-          {"label":"Aufgabe 1","key":"erde_1","kind":"textarea","placeholder":"Rechnung"},
-          {"label":"Aufgabe 2 Vertiefung","key":"erde_2","kind":"textarea","placeholder":"Herleitung und Rechnung"},
-          {"label":"Aufgabe 3","key":"erde_3","kind":"textarea","placeholder":"Erklärung"}
+        "id": "mf_essay_erde",
+        "title": "Heftaufgaben: Erdmagnetfeld",
+        "hint": "Arbeite im Heft. Nutze Komponentenzerlegung und die Spulenformel.",
+        "tasks": [
+          {
+            "title": "1: Athen und Island",
+            "hint": "Zerlege das Erdfeld in horizontalen und vertikalen Anteil. Skizziere dann in der Horizontalebene das rechtwinklige Felddreieck."
+          },
+          {
+            "title": "2: Felddreieck (Vertiefung)",
+            "hint": "Zeichne B_h und das Spulenfeld senkrecht zueinander. Prüfe, welche Seite dem Ablenkwinkel gegenüberliegt."
+          },
+          {
+            "title": "3: Grenzen des Kompasses",
+            "hint": "Überlege, um welche Achse sich eine gewöhnliche Kompassnadel drehen kann und welche Feldkomponente sie nicht anzeigt."
+          }
         ]
       }
       </script>
@@ -247,18 +265,30 @@
       <li>Zweifach positiv geladene Heliumionen \(He^{++}\) mit \(m_\mathrm{He}=4u\) und \(v=4\cdot10^6\,\mathrm{m/s}\) treten durch eine Blende in ein homogenes Magnetfeld mit \(B=0{,}8\,\mathrm T\). Bestimme den Radius der Kreisbahn.</li>
       <li>Begründe ohne Rechnung, warum ein Proton bei gleicher Geschwindigkeit und gleichem Magnetfeld einen viel größeren Bahnradius als ein Elektron besitzt.</li>
     </ol>
-    <div data-wb-type="essay">
+    <div data-wb-type="heftaufgabe">
       <script class="wb-config" type="application/json">
       {
-        "id":"mf_essay_fadenstrahlrohr",
-        "title":"Lösungsfeld: Fadenstrahlrohr",
-        "hint":"Nutze Energieerhaltung, Lorentzkraft und Zentripetalkraft.",
-        "storagePrefix":"mf_",
-        "fields":[
-          {"label":"Aufgabe 1","key":"faden_1","kind":"textarea","placeholder":"Rechnung"},
-          {"label":"Aufgabe 2","key":"faden_2","kind":"textarea","placeholder":"Rechnung mit allen Messwerten"},
-          {"label":"Aufgabe 3","key":"faden_3","kind":"textarea","placeholder":"Rechnung"},
-          {"label":"Aufgabe 4","key":"faden_4","kind":"textarea","placeholder":"Begründung"}
+        "id": "mf_essay_fadenstrahlrohr",
+        "title": "Heftaufgaben: Fadenstrahlrohr",
+        "hint": "Arbeite im Heft. Nutze Energieerhaltung, Lorentzkraft und Zentripetalkraft.",
+        "tasks": [
+          {
+            "title": "1: Radius, Tempo und Umlaufdauer",
+            "hint": "Berechne zuerst die Geschwindigkeit aus der Beschleunigungsspannung. Setze danach die Lorentzkraft als Zentripetalkraft an."
+          },
+          {
+            "title": "2: Spezifische Ladung aus Messwerten",
+            "prompt": "Rechnung mit allen Messwerten",
+            "hint": "Berechne für jedes Wertepaar das Produkt B · r oder seinen daraus abgeleiteten Wert für e/m. Wandle alle Werte vorher um."
+          },
+          {
+            "title": "3: Heliumionen",
+            "hint": "Setze die Ionenladung mit zwei Elementarladungen und die Masse mit vier atomaren Masseneinheiten an."
+          },
+          {
+            "title": "4: Proton und Elektron",
+            "hint": "Vergleiche die Massen bei gleichen Ladungsbeträgen. Welche Kraft muss dieselbe Kreisbewegung jeweils liefern?"
+          }
         ]
       }
       </script>
@@ -326,17 +356,25 @@
       <li>In einem Massenspektrometer haben die Felder des Geschwindigkeitsfilters \(E=10^5\,\mathrm{V/m}\) und \(B_1=0{,}5\,\mathrm T\). Das Magnetfeld für die Kreisbahnen hat \(B_2=0{,}3\,\mathrm T\). a) Bestimme die Geschwindigkeit der Ionen. b) Berechne die Radien der Kreisbahnen für Sauerstoffionen mit \(m_1=2{,}66\cdot10^{-26}\,\mathrm{kg}\), \(m_2=2{,}99\cdot10^{-26}\,\mathrm{kg}\) und Ladung \(+e\). Bestimme den Abstand, in dem die Ionen auf dem Detektor auftreffen.</li>
       <li>Erkläre qualitativ, warum zwei Isotope desselben Elements im Massenspektrometer getrennte Trefferstellen erzeugen können.</li>
     </ol>
-    <div data-wb-type="essay">
+    <div data-wb-type="heftaufgabe">
       <script class="wb-config" type="application/json">
       {
-        "id":"mf_essay_massenspektrometer",
-        "title":"Lösungsfeld: Massenspektrometer",
-        "hint":"Nutze zuerst v=E/B und danach die Kreisbahnformel.",
-        "storagePrefix":"mf_",
-        "fields":[
-          {"label":"Aufgabe 1","key":"massenspektrometer_1","kind":"textarea","placeholder":"Rechnung"},
-          {"label":"Aufgabe 2","key":"massenspektrometer_2","kind":"textarea","placeholder":"Rechnung"},
-          {"label":"Aufgabe 3","key":"massenspektrometer_3","kind":"textarea","placeholder":"Erklärung"}
+        "id": "mf_essay_massenspektrometer",
+        "title": "Heftaufgaben: Massenspektrometer",
+        "hint": "Arbeite im Heft. Nutze zuerst v=E/B und danach die Kreisbahnformel.",
+        "tasks": [
+          {
+            "title": "1: Massen aus Detektorabständen",
+            "hint": "Trenne Filter und Ablenkfeld. Der Abstand von der Eintrittsblende nach einem Halbkreis entspricht dem Durchmesser der Bahn."
+          },
+          {
+            "title": "2: Sauerstoffionen",
+            "hint": "Berechne für beide Ionen zuerst dieselbe Filtergeschwindigkeit. Nutze danach B₂ statt B₁ und vergleiche die Durchmesser."
+          },
+          {
+            "title": "3: Getrennte Trefferstellen",
+            "hint": "Vergleiche bei gleichem Ladungszustand, welchen Einfluss die unterschiedliche Masse nach dem Filter hat."
+          }
         ]
       }
       </script>
@@ -402,16 +440,22 @@
       <li>Ein Proton und ein zweifach positiv geladenes Heliumion besitzen dieselbe Geschwindigkeit und bewegen sich im selben Magnetfeld. Vergleiche qualitativ die Zyklotronfrequenzen. Achte auf Ladung und Masse.</li>
       <li>Begründe, warum ein Zyklotron für sehr hohe Teilchenenergien nicht mehr mit exakt konstanter Frequenz betrieben werden kann.</li>
     </ol>
-    <div data-wb-type="essay">
+    <div data-wb-type="heftaufgabe">
       <script class="wb-config" type="application/json">
       {
-        "id":"mf_essay_abitur_eb",
-        "title":"Lösungsfeld: Abiturtraining E- und B-Felder",
-        "hint":"Arbeite zuerst mit der Kreisbahn, danach mit der Kondensatorablenkung.",
-        "storagePrefix":"mf_",
-        "fields":[
-          {"label":"Aufgabe 1 a-c","key":"abitur_eb","kind":"textarea","placeholder":"Herleitung und Rechnung"},
-          {"label":"Aufgaben 2-4","key":"zyklotron_2_4","kind":"textarea","placeholder":"Begründungen zum Zyklotron"}
+        "id": "mf_essay_abitur_eb",
+        "title": "Heftaufgaben: Abiturtraining E- und B-Felder",
+        "hint": "Arbeite im Heft zuerst mit der Kreisbahn, danach mit der Kondensatorablenkung.",
+        "tasks": [
+          {
+            "title": "Aufgabe 1 a-c",
+            "hint": "Leite v zunächst aus der Kreisbahn her. Im Kondensator brauchst du die beiden Komponenten der Austrittsgeschwindigkeit."
+          },
+          {
+            "title": "Aufgaben 2-4",
+            "prompt": "Begründungen zum Zyklotron",
+            "hint": "Vergleiche, wann das elektrische Feld Energie überträgt und wann das Magnetfeld nur umlenkt. Nutze für die Frequenz das Verhältnis |q|/m und prüfe dessen Gültigkeitsbereich."
+          }
         ]
       }
       </script>
@@ -515,17 +559,25 @@
       <li>Vergleiche eine magnetische Linse mit einer optischen Sammellinse. Nenne eine Gemeinsamkeit und einen entscheidenden Unterschied.</li>
       <li>Begründe, warum eine klassische Festplatte magnetisch beschreibbares Material benötigt.</li>
     </ol>
-    <div data-wb-type="essay">
+    <div data-wb-type="heftaufgabe">
       <script class="wb-config" type="application/json">
       {
-        "id":"mf_essay_anwendungen",
-        "title":"Lösungsfeld: Anwendungen",
-        "hint":"Die Aufgaben stehen oberhalb. Nutze Fachwörter wie Feldlinie, Lorentzkraft, Magnetisierung und bewegte Ladung.",
-        "storagePrefix":"mf_",
-        "fields":[
-          {"label":"Aufgaben 1-2","key":"anwendungen_1_2","kind":"textarea","placeholder":"Naturphänomene erklären"},
-          {"label":"Aufgabe 3 Vertiefung","key":"anwendungen_3","kind":"textarea","placeholder":"Penning-Falle erklären"},
-          {"label":"Aufgaben 4-5","key":"anwendungen_4_5","kind":"textarea","placeholder":"Technikvergleiche"}
+        "id": "mf_essay_anwendungen",
+        "title": "Heftaufgaben: Anwendungen",
+        "hint": "Arbeite im Heft. Nutze Fachwörter wie Feldlinie, Lorentzkraft, Magnetisierung und bewegte Ladung.",
+        "tasks": [
+          {
+            "title": "Aufgaben 1-2",
+            "hint": "Vergleiche Teilchen, die Licht in der Atmosphäre auslösen, mit Teilchen, die im Magnetfeld gefangen bleiben."
+          },
+          {
+            "title": "Aufgabe 3 Vertiefung",
+            "hint": "Betrachte Bewegungen quer zur Fallenachse und längs der Achse getrennt."
+          },
+          {
+            "title": "Aufgaben 4-5",
+            "hint": "Vergleiche bei den Linsen, was gebündelt wird. Frage bei der Festplatte, welche Eigenschaft nach dem Ausschalten erhalten bleiben muss."
+          }
         ]
       }
       </script>
@@ -652,17 +704,26 @@
         <h2>Aufgabenhinweis</h2>
         <p>Bei Aufgabe 5 brauchst du zuerst das Kräftegleichgewicht im Geschwindigkeitsfilter. Danach nutzt du die Kreisbahnformel im zweiten Magnetfeld.</p>
       </div>
-    <div data-wb-type="essay">
+    <div data-wb-type="heftaufgabe">
       <script class="wb-config" type="application/json">
       {
-        "id":"mf_essay_gesamtaufgaben",
-        "title":"Lösungsfeld: Gesamtaufgaben",
-        "hint":"Die Aufgaben stehen oberhalb. Markiere Vertiefungsaufgaben auch in deiner Lösung.",
-        "storagePrefix":"mf_",
-        "fields":[
-          {"label":"Aufgaben 1-2: Grundlagen","key":"gesamt_1_2","kind":"textarea","placeholder":"Rechnung und Begründung"},
-          {"label":"Aufgaben 3-6: Vertiefung","key":"gesamt_3_6","kind":"textarea","placeholder":"Rechnung und Begründung"},
-          {"label":"Aufgabe 7: Vertiefung Fehleranalyse","key":"gesamt_7","kind":"textarea","placeholder":"Warum passt die Formel nicht?"}
+        "id": "mf_essay_gesamtaufgaben",
+        "title": "Heftaufgaben: Gesamtaufgaben",
+        "hint": "Arbeite im Heft. Markiere Vertiefungsaufgaben auch in deiner Lösung.",
+        "tasks": [
+          {
+            "title": "Aufgaben 1-2: Grundlagen",
+            "hint": "Zeichne das F-I-Diagramm für den ersten Versuch. Bestimme für die Spule, welches Feld der Strom mit oder ohne Kern erzeugt."
+          },
+          {
+            "title": "Aufgaben 3-6: Vertiefung",
+            "hint": "Ordne den Teilaufgaben zuerst die Modelle Hallspannung, Kreisbahn, Geschwindigkeitsfilter oder Schraubenbahn zu. Skizziere jeweils die relevanten Richtungen."
+          },
+          {
+            "title": "Aufgabe 7: Vertiefung Fehleranalyse",
+            "prompt": "Warum passt die Formel nicht?",
+            "hint": "Prüfe, ob ein Leiterstück mit Strom oder ein einzelnes Teilchen mit Geschwindigkeit gegeben ist."
+          }
         ]
       }
       </script>
@@ -768,16 +829,23 @@
       <li>Schraubenbahn: Erhöhe das elektrische Feld. Beschreibe, warum die Bahn entlang der Achse stärker gestreckt wird.</li>
       <li>Schraubenbahn: Setze \(B\) sehr klein. Erkläre, warum die Bahn dann kaum noch gekrümmt ist.</li>
     </ol>
-    <div data-wb-type="essay">
+    <div data-wb-type="heftaufgabe">
       <script class="wb-config" type="application/json">
       {
-        "id":"mf_essay_simulationen",
-        "title":"Lösungsfeld: Simulationen",
-        "hint":"Beschreibe jeweils Beobachtung und Begründung. Nutze Je-desto-Sätze.",
-        "storagePrefix":"mf_",
-        "fields":[
-          {"label":"Kreisbahn: Aufgaben 1-3","key":"simulation_kreis","kind":"textarea","placeholder":"Beobachtung und Begründung"},
-          {"label":"Schraubenbahn: Aufgaben 4-5","key":"simulation_schraube","kind":"textarea","placeholder":"Beobachtung und Begründung"}
+        "id": "mf_essay_simulationen",
+        "title": "Heftaufgaben: Simulationen",
+        "hint": "Arbeite im Heft. Beschreibe jeweils Beobachtung und Begründung. Nutze Je-desto-Sätze.",
+        "tasks": [
+          {
+            "title": "Kreisbahn: Aufgaben 1-3",
+            "prompt": "Beobachtung und Begründung",
+            "hint": "Variiere jeweils nur eine Größe. Vergleiche Radius und Drehsinn getrennt, statt beides als „stärkere Ablenkung“ zusammenzufassen."
+          },
+          {
+            "title": "Schraubenbahn: Aufgaben 4-5",
+            "prompt": "Beobachtung und Begründung",
+            "hint": "Vergleiche die Strecke entlang der Feldachse mit der Bewegung senkrecht dazu. Welche Kraft wirkt in welcher Richtung?"
+          }
         ]
       }
       </script>
@@ -875,16 +943,23 @@
     </div>
     <div class="wb-section-break"></div>
 
-    <div data-wb-type="essay">
+    <div data-wb-type="heftaufgabe">
       <script class="wb-config" type="application/json">
       {
-        "id":"mf_essay_abschluss",
-        "title":"Abgabe: Magnetische Felder",
-        "hint":"Schreibe zusammenhängend. Nutze mindestens drei Fachbegriffe korrekt.",
-        "storagePrefix":"mf_",
-        "fields":[
-          {"label":"Zusammenfassung","key":"abschluss_basis","kind":"textarea","placeholder":"Erkläre Magnetfeld, Feldlinien, Flussdichte, Kraft auf einen stromdurchflossenen Leiter und schlanke Spule."},
-          {"label":"Vertiefung","key":"abschluss_lf","kind":"textarea","placeholder":"Erkläre Lorentzkraft, Hall-Effekt, Hysterese, Fadenstrahlrohr, Massenspektrometer, Zyklotron, Kreisbahn oder Schraubenbahn."}
+        "id": "mf_essay_abschluss",
+        "title": "Heftaufgaben: Magnetische Felder",
+        "hint": "Arbeite im Heft. Schreibe zusammenhängend. Nutze mindestens drei Fachbegriffe korrekt.",
+        "tasks": [
+          {
+            "title": "Zusammenfassung",
+            "prompt": "Erkläre Magnetfeld, Feldlinien, Flussdichte, Kraft auf einen stromdurchflossenen Leiter und schlanke Spule.",
+            "hint": "Ordne deine Erklärung vom Feldbild über den Strom als Feldquelle bis zur Kraftwirkung auf einen Leiter."
+          },
+          {
+            "title": "Vertiefung",
+            "prompt": "Erkläre Lorentzkraft, Hall-Effekt, Hysterese, Fadenstrahlrohr, Massenspektrometer, Zyklotron, Kreisbahn oder Schraubenbahn.",
+            "hint": "Wähle ein Gerät oder eine Bahn aus und verknüpfe die beobachtete Wirkung mit einer Ursache im E- oder B-Feld."
+          }
         ]
       }
       </script>

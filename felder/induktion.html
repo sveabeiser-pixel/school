@@ -99,7 +99,18 @@
       <ol type="a"><li>Skizziere qualitativ in einem gemeinsamen Zeitdiagramm die Geschwindigkeit des Magneten und die Induktionsspannung.</li><li>Erläutere, wie Fallhöhe, Magnetstärke und Windungszahl die Diagramme beeinflussen.</li><li>Der Magnet fällt mit vertauschten Polen durch die Spule. Beschreibe die Veränderung am Spannungsdiagramm.</li></ol>
     </div>
     <div class="wb-section-break"></div>
-    <div data-wb-type="essay"><script class="wb-config" type="application/json">{"id":"ind_essay_fallmagnet","title":"Deine Auswertung zum fallenden Magneten","hint":"Begründe Ausschlagsrichtung, Betrag und zeitlichen Verlauf. Die vollständige Aufgabenstellung steht über diesem Feld.","storagePrefix":"ind_","fields":[{"label":"Deine Lösung","key":"fallmagnet","kind":"textarea","placeholder":"Schreibe deine Lösung hier."}]}</script></div>
+    <div data-wb-type="heftaufgabe"><script class="wb-config" type="application/json">
+      {
+        "id": "ind_essay_fallmagnet",
+        "title": "Heftaufgabe: Auswertung zum fallenden Magneten",
+        "tasks": [
+          {
+            "prompt": "Skizziere zu Aufgabe 1 die Zeitverläufe im Heft. Begründe Zeitpunkt, Richtung und Betrag der Spannungsausschläge.",
+            "hint": "Markiere im Zeitdiagramm Annäherung, Durchgang und Entfernung. Betrachte für das Vorzeichen nicht den Fluss selbst, sondern seine Änderung."
+          }
+        ]
+      }
+      </script></div>
     <div class="wb-section-break"></div>
   </section>
 
@@ -127,7 +138,18 @@
       <ol type="a"><li>Erkläre, wie die konstante Induktionsspannung zwischen den Leiterenden entsteht.</li><li>Berechne die induzierte Spannung.</li><li>Die Leiterenden werden über Kabel und einen Widerstand \(R=20\,\Omega\) geschlossen. Berechne die Stromstärke.</li><li>Berechne den Betrag der Lorentzkraft auf den Leiter und gib ihre Richtung an.</li></ol>
     </div>
     <div class="wb-section-break"></div>
-    <div data-wb-type="essay"><script class="wb-config" type="application/json">{"id":"ind_essay_bewegter_leiter","title":"Rechnung zum bewegten Leiter","hint":"Rechne alle Größen zuerst in SI-Einheiten um. Die vollständige Aufgabenstellung steht über diesem Feld.","storagePrefix":"ind_","fields":[{"label":"Deine Rechnung und Begründung","key":"bewegter_leiter","kind":"textarea","placeholder":"Schreibe deine Lösung hier."}]}</script></div>
+    <div data-wb-type="heftaufgabe"><script class="wb-config" type="application/json">
+      {
+        "id": "ind_essay_bewegter_leiter",
+        "title": "Heftaufgabe: Rechnung zum bewegten Leiter",
+        "tasks": [
+          {
+            "prompt": "Beantworte Aufgabe 2 im Heft. Rechne alle Größen zuerst in SI-Einheiten um.",
+            "hint": "Unterscheide den offenen Stab vom geschlossenen Stromkreis. Bestimme erst U, dann I und danach die Kraft auf den Leiter."
+          }
+        ]
+      }
+      </script></div>
     <div class="wb-section-break"></div>
     <div data-wb-type="reveal"><script class="wb-config" type="application/json">{"id":"ind_reveal_bewegter_leiter","title":"Lösung kontrollieren","question":"Welche Ergebnisse erhältst du in b bis d?","answer":"Mit d = 0,050 m und v = 0,20 m/s folgt U_ind = Bvd = 1,0 mV. Daraus ergibt sich I = U/R = 50 µA. Der stromdurchflossene Leiter erfährt F = BId = 2,5 · 10⁻⁷ N. Nach der Lenz'schen Regel ist diese Kraft der verursachenden Bewegung entgegengerichtet."}</script></div>
     <div class="wb-section-break"></div>
@@ -171,7 +193,19 @@
     </div>
     <div><strong>Rechenteile b und c</strong><p>Teil a sichert zuerst die physikalische Begründung. Danach folgen die quantitative Flächen- und Winkelrechnung.</p></div>
     <div class="wb-section-break"></div>
-    <div data-wb-type="essay"><script class="wb-config" type="application/json">{"id":"ind_essay_flaechenaenderung","title":"Deine Lösung zur Flächenänderung","hint":"Nutze für c die wirksame Fläche A_perp = A cos(phi). Die Aufgabenstellung bleibt über dem Feld sichtbar.","storagePrefix":"ind_","fields":[{"label":"Deine Begründung und Rechnung","key":"flaechenaenderung","kind":"textarea","placeholder":"Schreibe deine Lösung hier."}]}</script></div>
+    <div data-wb-type="heftaufgabe"><script class="wb-config" type="application/json">
+      {
+        "id": "ind_essay_flaechenaenderung",
+        "title": "Heftaufgabe: Induktion durch Flächenänderung",
+        "hint": "Arbeite im Heft. Nutze für c die wirksame Fläche A · cos φ.",
+        "tasks": [
+          {
+            "title": "Deine Begründung und Rechnung",
+            "hint": "Berechne die Differenz der alten und neuen wirksamen Fläche. Für die Drehung muss der Fluss um denselben Betrag abnehmen."
+          }
+        ]
+      }
+      </script></div>
     <div class="wb-section-break"></div>
     <div data-wb-type="reveal"><script class="wb-config" type="application/json">{"id":"ind_reveal_flaechenaufgabe","title":"Ergebnisse kontrollieren","question":"Welche Ergebnisse erhältst du für b und c?","answer":"Die Flächenänderung beträgt 45 cm² = 4,5 · 10⁻³ m². Damit ist der Betrag der mittleren Spannung 9,0 mV. Beim Drehen muss die wirksame Fläche von A auf 0,1 A sinken. Aus cos(phi) = 0,1 folgt phi ≈ 84,3°."}</script></div>
     <div class="wb-section-break"></div>
@@ -226,7 +260,19 @@
     </div>
     <div><strong>Verknüpfte Spulenrechnung</strong><p>Hier kombinierst du \(B=\mu_0(N/l)I\) mit dem Induktionsgesetz und wertest ein abschnittsweise lineares Diagramm aus.</p></div>
     <div class="wb-section-break"></div>
-    <div data-wb-type="essay"><script class="wb-config" type="application/json">{"id":"ind_essay_induktionsspule","title":"Auswertung der Induktionsspule","hint":"Bestimme in jedem Zeitintervall zuerst die Steigung des I-t-Diagramms. Die Aufgabenstellung und das Diagramm bleiben über dem Feld sichtbar.","storagePrefix":"ind_","fields":[{"label":"Deine Rechnung und Diagrammbeschreibung","key":"induktionsspule","kind":"textarea","placeholder":"Schreibe deine Lösung hier."}]}</script></div>
+    <div data-wb-type="heftaufgabe"><script class="wb-config" type="application/json">
+      {
+        "id": "ind_essay_induktionsspule",
+        "title": "Heftaufgabe: Auswertung der Induktionsspule",
+        "hint": "Arbeite im Heft. Bestimme in jedem Zeitintervall zuerst die Steigung des I-t-Diagramms.",
+        "tasks": [
+          {
+            "title": "Deine Rechnung und Diagrammbeschreibung",
+            "hint": "Markiere die Knicke im I-t-Diagramm. Übertrage die Steigung jedes Abschnitts zuerst auf B und dann auf die Spannung."
+          }
+        ]
+      }
+      </script></div>
     <div class="wb-section-break"></div>
     <div data-wb-type="reveal"><script class="wb-config" type="application/json">{"id":"ind_reveal_induktionsspule","title":"Ergebnisse kontrollieren","question":"Welche Fluss- und Spannungswerte ergeben sich?","answer":"Bei I = 0,100 A ist B_max ≈ 4,19 mT und der maximale Fluss pro Windung Φ_max = B_max A ≈ 11,7 µWb. Von 0 bis 1 s, 4 bis 7 s sowie am Zeitpunkt 2 s ist die Stromstärke abschnittsweise konstant, daher ist U_ind = 0. Für 1 bis 2 s und 7 bis 8 s beträgt der Spannungsbetrag etwa 11,7 mV; für 2 bis 4 s etwa 5,86 mV. Die Vorzeichen der ansteigenden und abfallenden Abschnitte sind entgegengesetzt und hängen zusätzlich von der gewählten Anschlussorientierung ab."}</script></div>
     <div class="wb-section-break"></div>
@@ -305,18 +351,33 @@
       </div>
     </div>
     <div class="wb-section-break"></div>
-    <div data-wb-type="essay">
+    <div data-wb-type="heftaufgabe">
       <script class="wb-config" type="application/json">
       {
-        "id":"ind_essay_induktionslabor",
-        "title":"Untersuchungsauftrag: Die vier Versuche vergleichen",
-        "hint":"Sage zuerst einen Verlauf voraus und prüfe ihn anschließend. Verändere für einen Vergleich jeweils nur einen Parameter.",
-        "storagePrefix":"ind_",
-        "fields":[
-          {"key":"labor_bewegung","label":"1. Hinein- und herausfahren","kind":"textarea","prompt":"Beschreibe die Induktionsspannung beim Eintreten, bei vollständiger Überlappung und beim Austreten. Warum kann sich die Schleife bewegen, obwohl die Spannung null bleibt?","placeholder":"Deine Beobachtung und Begründung"},
-          {"key":"labor_drehung","label":"2. Schleife drehen","kind":"textarea","prompt":"Vergleiche die beiden Diagramme: Wann ist der Fluss maximal oder null, und wann ist der Betrag der Spannung maximal? Begründe mit der Änderungsrate des Flusses.","placeholder":"Dein Diagrammvergleich"},
-          {"key":"labor_flaeche_feld","label":"3. Fläche oder Magnetfeld ändern","kind":"textarea","prompt":"Vergleiche Vergrößern und Verkleinern der Fläche mit Verstärken und Abschwächen des Magnetfelds. Was bleibt jeweils konstant? Erkläre die abschnittsweise konstante Spannung und den Vorzeichenwechsel.","placeholder":"Dein Vergleich der Versuche"},
-          {"key":"labor_parameter","label":"4. Windungszahl und Feldrichtung","kind":"textarea","prompt":"Verdopple die Windungszahl bei sonst gleichen Einstellungen und vergleiche dieselbe Bewegungsphase. Kehre danach die Feldrichtung um. Beschreibe jeweils die Änderung von Fluss und Spannung und erkläre die Richtung des Gegenfeldes mit Lenz.","placeholder":"Dein Parametervergleich"}
+        "id": "ind_essay_induktionslabor",
+        "title": "Heftaufgaben: Untersuchungsauftrag: Die vier Versuche vergleichen",
+        "hint": "Arbeite im Heft. Sage zuerst einen Verlauf voraus und prüfe ihn anschließend. Verändere für einen Vergleich jeweils nur einen Parameter.",
+        "tasks": [
+          {
+            "title": "1. Hinein- und herausfahren",
+            "prompt": "Beschreibe die Induktionsspannung beim Eintreten, bei vollständiger Überlappung und beim Austreten. Warum kann sich die Schleife bewegen, obwohl die Spannung null bleibt?",
+            "hint": "Markiere Ein- und Austritt in einer Skizze. Vergleiche die jeweils vom Feld durchsetzte Fläche."
+          },
+          {
+            "title": "2. Schleife drehen",
+            "prompt": "Vergleiche die beiden Diagramme: Wann ist der Fluss maximal oder null, und wann ist der Betrag der Spannung maximal? Begründe mit der Änderungsrate des Flusses.",
+            "hint": "Suche im Flussdiagramm waagerechte Tangenten und die steilsten Stellen. Vergleiche diese Zeitpunkte mit der Spannung."
+          },
+          {
+            "title": "3. Fläche oder Magnetfeld ändern",
+            "prompt": "Vergleiche Vergrößern und Verkleinern der Fläche mit Verstärken und Abschwächen des Magnetfelds. Was bleibt jeweils konstant? Erkläre die abschnittsweise konstante Spannung und den Vorzeichenwechsel.",
+            "hint": "Lege zwei Spalten für B und wirksame Fläche an. Markiere pro Versuch, welche Größe sich ändert."
+          },
+          {
+            "title": "4. Windungszahl und Feldrichtung",
+            "prompt": "Verdopple die Windungszahl bei sonst gleichen Einstellungen und vergleiche dieselbe Bewegungsphase. Kehre danach die Feldrichtung um. Beschreibe jeweils die Änderung von Fluss und Spannung und erkläre die Richtung des Gegenfeldes mit Lenz.",
+            "hint": "Vergleiche immer denselben Abschnitt der Bewegung. Trenne die Flussänderung pro Windung von der Summe der Spannungen."
+          }
         ]
       }
       </script>
@@ -380,7 +441,23 @@
       <ol type="a"><li>Der Nordpol eines Stabmagneten wird schnell einem bifilar aufgehängten Aluminiumring genähert. Entscheide, ob der Ring angezogen oder abgestoßen wird. Bestimme außerdem die Elektronenrichtung im Ring, wenn du von der Magnetseite auf den Ring blickst.</li><li>Zwei Leiterschleifen liegen parallel. In Schleife A fließt ein gegen den Uhrzeigersinn gerichteter Strom, dessen Stärke zunimmt. Begründe, weshalb auch in Schleife B ein Strom fließt, und gib seine Richtung an.</li></ol>
     </div>
     <div class="wb-section-break"></div>
-    <div data-wb-type="essay"><script class="wb-config" type="application/json">{"id":"ind_essay_ring","title":"Deine Lenz-Begründungen","hint":"Arbeite jeweils in drei Schritten: äußere Flussänderung, Gegenfeld, daraus Stromrichtung oder Kraft. Die Aufgabenstellung bleibt sichtbar.","storagePrefix":"ind_","fields":[{"label":"Teil a: Magnet und Ring","key":"ring_magnet","kind":"textarea","placeholder":"Schreibe deine Lösung hier."},{"label":"Teil b: zwei Schleifen","key":"ring_schleifen","kind":"textarea","placeholder":"Schreibe deine Lösung hier."}]}</script></div>
+    <div data-wb-type="heftaufgabe"><script class="wb-config" type="application/json">
+      {
+        "id": "ind_essay_ring",
+        "title": "Heftaufgaben: Lenz-Begründungen",
+        "hint": "Arbeite im Heft jeweils in drei Schritten: äußere Flussänderung, Gegenfeld, daraus Stromrichtung oder Kraft.",
+        "tasks": [
+          {
+            "title": "Teil a: Magnet und Ring",
+            "hint": "Frage zuerst, ob der Fluss durch den Ring beim Annähern größer oder kleiner wird."
+          },
+          {
+            "title": "Teil b: zwei Schleifen",
+            "hint": "Bestimme das Feld der ersten Schleife an der zweiten. Leite deren Stromrichtung erst aus dem notwendigen Gegenfeld ab."
+          }
+        ]
+      }
+      </script></div>
     <div class="wb-section-break"></div>
     <div data-wb-type="reveal"><script class="wb-config" type="application/json">{"id":"ind_reveal_ring","title":"Lösung kontrollieren","question":"Welche Gegenwirkungen ergeben sich?","answer":"a) Der Nordpol vergrößert beim Annähern den magnetischen Fluss durch den Ring. Der Ring erzeugt auf der Magnetseite ebenfalls einen Nordpol und wird abgestoßen. Von der Magnetseite aus betrachtet muss der technische Induktionsstrom gegen den Uhrzeigersinn, der Elektronenstrom also im Uhrzeigersinn verlaufen. b) Der zunehmende Strom in A vergrößert den Fluss durch B. B erzeugt ein Gegenfeld; sein technischer Strom verläuft deshalb im Uhrzeigersinn, der Elektronenstrom gegen den Uhrzeigersinn."}</script></div>
     <div class="wb-section-break"></div>

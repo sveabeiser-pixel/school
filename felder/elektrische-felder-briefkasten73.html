@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="musterloesung-source" content="elektrische-felder.html">
-<meta name="musterloesung-source-sha256" content="5e5f3acabaaa47b999fe6dba0cd7905837ef672c9fea93581d301383b6b57d01">
+<meta name="musterloesung-source-sha256" content="49bccd6886fb529f4b84cf78d501d75226233ab31a85ae7e7d7e8b60796d8b35">
 <title>Elektrische Felder und Ladungen – Musterlösung</title>
 <link rel="stylesheet" href="../assets/allgemeines_format.css">
 <link rel="stylesheet" href="../assets/felder-simulations.css?v=20261005-2">
@@ -23,6 +23,13 @@
     .ef-influence-chain{display:grid;grid-template-columns:repeat(4,minmax(150px,1fr));gap:10px;margin:14px 0}
     .ef-influence-step{border:1px solid rgba(0,0,0,.16);border-radius:6px;padding:12px;background:#fff}
     .ef-influence-step strong{display:block;margin-bottom:5px;color:#214f87}
+    .ef-values{width:100%;max-width:28rem;border-collapse:collapse;margin:.65rem 0 1rem;text-align:right;font-variant-numeric:tabular-nums}
+    .ef-values caption{text-align:left;margin-bottom:.35rem}
+    .ef-values th,.ef-values td{border-bottom:1px solid var(--wb-line);padding:.35rem .55rem}
+    .ef-values thead{background:var(--wb-head-bg)}
+    .ef-tip{border-top:1px solid var(--wb-line);margin-top:.75rem}
+    .ef-tip summary{cursor:pointer;font-weight:700;padding:.5rem 0;min-height:44px;box-sizing:border-box}
+    .ef-tip summary:focus-visible{outline:2px solid currentColor;outline-offset:2px}
     @media (max-width:760px){
       .ef-img-grid{grid-template-columns:1fr}.ef-figure{max-width:100%}
       .ef-influence-chain{grid-template-columns:1fr 1fr}
@@ -32,6 +39,7 @@
     .ef-influence-step { color: #172033; }
     .wb-book:is([data-theme="dark"], [data-theme="dark-blue"]) .ef-caption { color: var(--wb-muted); }
   </style>
+<link rel="stylesheet" href="../assets/kursstufe-layout.css?v=20261021-1">
 <link rel="stylesheet" href="../assets/musterloesungen.css">
 <style>
 .wb-book .wb-side-footer{display:none}
@@ -57,7 +65,6 @@
 .wb-book:not(.wb-present-mode) .wb-icon-btn{width:32px;height:32px;flex-shrink:0}
 }
 </style>
-<link rel="stylesheet" href="../assets/kursstufe-layout.css?v=20261021-1">
 </head>
 <body>
 <div data-wb-book>
@@ -84,8 +91,8 @@
 <article class="solution-block" data-solution="ef_order_elektroskop"><h3>Ablauf: Elektroskop lädt sich auf</h3>
 <ol><li>Ein geladener Körper berührt oder beeinflusst das Elektroskop.</li><li>Ladung wird auf leitende Teile des Elektroskops übertragen oder verschoben.</li><li>Zeiger und Halterung tragen gleichnamige Ladung.</li><li>Gleichnamige Ladungen stoßen sich ab.</li><li>Der Zeiger schlägt aus.</li></ol></article>
 <div class="wb-section-break"></div>
-<article class="solution-block" data-solution="ef_essay_elektroskop"><h3>Aufgabe: Elektroskop erklären</h3>
-<span class="solution-label">Eine mögliche Antwort</span><p>Das Elektroskop besitzt eine leitende Metallplatte, eine leitende Halterung und einen beweglichen Zeiger, die gegenüber dem Gehäuse isoliert sind. Bei Berührung mit einem geladenen Körper wird Ladung übertragen und auf diese Metallteile verteilt. Zeiger und Halterung tragen dadurch gleichnamige Ladungen. Ihre Abstoßung lässt den Zeiger ausschlagen. Bei bloßer Annäherung eines geladenen Körpers erfolgt stattdessen Influenz: Die Ladungen im Elektroskop verschieben sich, ohne dass dessen Gesamtladung geändert werden muss.</p></article>
+<article class="solution-block" data-solution="ef_essay_elektroskop"><h3>Heftaufgabe: Elektroskop erklären</h3>
+<span class="solution-label">Eine mögliche Antwort</span><h4>Beschriftung der Skizze</h4><p>Oben die Metallplatte, daran die leitende Halterung im isolierenden Durchgang, am Drehpunkt der bewegliche Zeiger. Markiere an Halterung und Zeiger nach der Berührung gleichnamige Ladungen und zeichne den Kraftpfeil am Zeiger von der Halterung weg.</p><h4>Erklärung</h4><p>Die drei Metallteile sind leitend verbunden und gegenüber dem Gehäuse isoliert. Bei der Berührung der Platte mit einem geladenen Körper wird Ladung übertragen. Sie verteilt sich auf die leitenden Teile. Halterung und Zeiger tragen danach gleichnamige Ladungen, deren Abstoßung den Zeiger ausschlagen lässt.</p></article>
 </section>
 <section data-wb-page="4" data-wb-page-title="Trennung">
 <h1>Ladungstrennung und elektrische Energie</h1>
@@ -111,7 +118,7 @@
 <article class="solution-block" data-solution="p2_0"><h3>Finde Paare: Versuch und Erklärung</h3>
 <div class="solution-table" tabindex="0" role="region" aria-label="Musterlösung als Tabelle"><table><thead><tr><th scope="col">Begriff</th><th scope="col">Bedeutung</th></tr></thead><tbody><tr><td>Neutraler Metallring an positiver Platte</td><td>Elektronenüberschuss auf der nahen Ringseite</td></tr><tr><td>Glasplatte zwischen Platte und Ring</td><td>Feld wird verändert, aber nicht leitend abgeschirmt</td></tr><tr><td>Geerdetes Metallgitter</td><td>Feldwirkung hinter dem Gitter wird stark reduziert</td></tr><tr><td>Geladene Metallspitze</td><td>Starkes Feld kann Luft ionisieren</td></tr><tr><td>Elektrostatischer Propeller</td><td>Rückstoß des Ionenwinds erzeugt ein Drehmoment</td></tr></tbody></table></div></article>
 <div class="wb-section-break"></div>
-<article class="solution-block" data-solution="ef_essay_influenz_transfer"><h3>Transfer: Beobachtung vorhersagen und begründen</h3>
+<article class="solution-block" data-solution="ef_essay_influenz_transfer"><h3>Heftaufgaben: Beobachtungen vorhersagen</h3>
 <span class="solution-label">Eine mögliche Antwort</span><h4>1. Negative Platte und neutraler Ring</h4><p>Elektronen werden von der nahen Ringseite auf die ferne Seite verdrängt. Nahe Seite: Elektronenmangel, positiv; ferne Seite: Elektronenüberschuss, negativ. Die Gesamtladung bleibt null. Im inhomogenen Feld einer endlichen Platte ist die Anziehung der nahen positiven Seite stärker als die Abstoßung der fernen negativen Seite: Der Ring wird zur Platte gezogen. Im ideal homogenen Feld ist die resultierende Kraft auf den neutralen Ring dagegen null.</p><h4>2. Glas und geerdetes Metallgitter</h4><p>Glas wird polarisiert und verändert das Feld, schirmt es aber nicht leitend ab; der Ring zeigt weiterhin Influenz. Im geerdeten Metallgitter können Elektronen umverteilt werden und mit der Erde ausgetauscht werden. Dadurch sinkt die Feldstärke dahinter stark und die Wirkung auf den Ring nimmt ab. Große Maschen lassen Restfelder hindurch, kleinere Maschen verbessern die Abschirmung.</p><h4>3. Flamme und Propeller</h4><p>Erstens wirkt die elektrische Kraft direkt auf die Elektronen und Ionen der heißen Flamme. Wenn die sichtbare Bewegung von positiven Ionen dominiert wird, wird die Flamme von einem negativen Stab angezogen und von einem positiven abgestoßen. Zweitens kann eine hohe Feldstärke an einer Metallspitze Luft ionisieren; beschleunigte Ionen nehmen durch Stöße neutrale Luft mit. Dieser Ionenwind kann die Flamme seitlich drücken, unabhängig davon, ob reine Ladungsanziehung sie zum Stab ziehen würde. Bei gleichsinnig gebogenen Propellerspitzen erzeugt der Rückstoß des Ionenwinds ein Drehmoment: Der Propeller dreht sich entgegen der Ausströmrichtung.</p></article>
 <div class="wb-section-break"></div>
 <article class="solution-block" data-solution="ef_reveal_influenz_sicherung"><h3>Jetzt hast du das gelernt</h3>
@@ -165,26 +172,20 @@
 <article class="solution-block" data-solution="ef_mcq_rechnen_2"><h3>Rechencheck: Feldstärken vergleichen</h3>
 <h4>Kondensator 1: q₁ = 1,0 nC, F₁ = 0,10 mN. Kondensator 2: q₂ = 3,0 nC, F₂ = 0,20 mN. Welche Feldstärke ist größer?</h4><p>Kondensator 1 hat die größere Feldstärke.</p><p>E1 = 0,10 mN / 1,0 nC = 1,0 · 10^5 N/C. E2 = 0,20 mN / 3,0 nC ≈ 6,7 · 10^4 N/C. Kondensator 1 hat also die größere Feldstärke.</p><h4>Ein Wassertropfen mit q = 10 nC befindet sich in einem Gewitterfeld mit E = 3,2 MN/C. Wie groß ist die Kraft?</h4><p>0,032 N</p><p>F = q · E = 10 · 10⁻⁹ C · 3,2 · 10⁶ N/C = 3,2 · 10⁻² N = 0,032 N.</p></article>
 <div class="wb-section-break"></div>
-<article class="solution-block" data-solution="ef_essay_rechnen"><h3>Rechenaufgaben mit vollständigem Weg</h3>
+<article class="solution-block" data-solution="ef_essay_rechnen"><h3>Heftaufgaben: Rechnen und begründen</h3>
 <span class="solution-label">Eine mögliche Antwort</span><h4>1. Proportionalitätsnachweis</h4><p>Die Quotienten F/q sind 1,80·10⁵; 1,71·10⁵; 1,92·10⁵ und 1,96·10⁵ N/C. Sie sind annähernd, aber nicht exakt gleich. Die Messpunkte (5 nC; 0,9 mN), (7 nC; 1,2 mN), (13 nC; 2,5 mN), (25 nC; 4,9 mN) liegen näherungsweise auf einer Ursprungsgeraden. Damit sind Quotientenvergleich und F-q-Diagramm zwei Nachweise einer näherungsweisen Proportionalität; ohne Fehlerangaben lässt sich die statistische Vereinbarkeit nicht weiter beurteilen. Eine Ausgleichsgerade durch den Ursprung liefert E = Σ(qᵢFᵢ)/Σqᵢ² ≈ <b>1,93·10⁵ N/C</b>.</p><h4>2. Ping-Pong-Ball</h4><p>m = 0,005 kg, |q| = 3,0·10⁻¹⁰ C. Zum Schweben gilt |q|E = mg, also <b>E = 1,64·10⁸ V/m</b>. Bei negativer Ladung muss das Feld nach unten zeigen, damit die Kraft nach oben wirkt. Mit der tatsächlichen Plattengeometrie wäre U = Ed erforderlich, bei d = 1 cm beispielsweise 1,64 MV. Diese Feldstärke liegt weit über der typischen Durchschlagsfeldstärke von Luft von etwa 3·10⁶ V/m. Im gewöhnlichen luftgefüllten Schul-Kondensator ist Schweben mit diesen Angaben daher nicht erreichbar.</p><h4>3. Senkrechte Kraftvektoren</h4><p>Fres = √(F₁²+F₂²) = √(50²+100²) µN = <b>111,8 µN</b>. Eres = Fres/q = 111,8·10⁻⁶ N/(5·10⁻⁹ C) = <b>2,24·10⁴ N/C</b>. Die Richtung ist um arctan(100/50) = 63,4° gegen F₁ in Richtung F₂ geneigt. Da q positiv ist, zeigt E⃗ in dieselbe Richtung.</p></article>
-<div class="wb-section-break"></div>
-<article class="solution-block" data-solution="ef_reveal_pingpong"><h3>Hinweis: Schweben im Kondensator</h3>
-<p>Zum Schweben müssen Gewichtskraft und elektrische Kraft entgegengesetzt gleich groß sein: |q|E = mg. Mit m = 5 g und q = −0,3 nC folgt E = 1,64·10⁸ V/m nach unten. Dieser Wert ist in einem normalen Luftkondensator wegen des elektrischen Durchschlags nicht erreichbar.</p></article>
 </section>
 <section data-wb-page="11" data-wb-page-title="Zeichnen">
 <h1>Zeichen- und Analyseaufgaben zu Feldlinien</h1>
 <div class="wb-section-break"></div>
+<article class="solution-block" data-solution="ef_essay_feldbild_ab"><h3>Heftaufgabe: Feldlinienbild mit A und B auswerten</h3>
+<span class="solution-label">Eine mögliche Antwort</span><h4>a. Ladungen und Pfeile</h4><p>Die linke Kugel ist positiv: Pfeile zeigen von ihr weg. Die rechte Kugel ist negativ: Feldlinien von links enden an ihr. Die schwarzen Pfeile zeigen die lokale elektrische Feldrichtung, also die Kraftrichtung für eine positive Probeladung.</p><h4>b. Ladungsbeträge</h4><p>Die linke Kugel trägt die größere Ladung, weil sehr viel mehr Linien von ihr ausgehen, als an der rechten Kugel enden. Die überschüssigen Linien laufen nach außen. Die rechte Kugel besitzt betragsmäßig die kleinere negative Ladung; insgesamt ist die Anordnung positiv geladen.</p><h4>c. Punkte A und B</h4><p>In A liegen die Linien wesentlich dichter, daher ist |E(A)| größer als |E(B)|. Die Feldrichtung ist jeweils tangential zur örtlichen Linie: in A nach links und leicht nach oben, in B annähernd nach rechts und leicht nach unten. Die genaue Richtung ergibt sich aus der Krümmung, nicht aus einer geraden Verbindung zur nächstliegenden Kugel.</p><h4>d. Elektron in B</h4><p>Ein anfänglich ruhendes Elektron wird entgegen E⃗ beschleunigt, im Bild zunächst nach links und leicht nach oben. Die weitere Bahn folgt nicht notwendig einer Feldlinie, da das Elektron Trägheit besitzt und Feldlinien die momentane Kraftrichtung anzeigen.</p></article>
+<div class="wb-section-break"></div>
 <article class="solution-block" data-solution="ef_mcq_aufgaben"><h3>Aufgabencheck</h3>
 <h4>Im Bild liegen die Feldlinien bei Punkt A dichter als bei Punkt B. Was folgt daraus?</h4><p>Das elektrische Feld ist bei A stärker.</p><p>Feldliniendichte ist ein Hinweis auf Feldstärke: dichter bedeutet stärker.</p><h4>Ein Elektron wird in ein Feld gesetzt. Wie verhält sich seine Kraft im Vergleich zur Feldrichtung?</h4><p>Die Kraft zeigt entgegen der Feldrichtung.</p><p>Das elektrische Feld ist über die Kraft auf eine positive Probeladung definiert. Ein Elektron ist negativ geladen, daher wirkt die Kraft entgegengesetzt.</p></article>
 <div class="wb-section-break"></div>
-<article class="solution-block" data-solution="ef_essay_zeichen"><h3>Zeichenaufgaben und Begründungen</h3>
+<article class="solution-block" data-solution="ef_essay_zeichen"><h3>Heftaufgaben: Feldlinien selbst zeichnen</h3>
 <span class="solution-label">Eine mögliche Antwort</span><h4>1. Negative Punktladung</h4><p>Alle Feldlinien verlaufen radial zur Ladung hin; eine Skizze hat ringsum gleichmäßig verteilte, nach innen gerichtete Pfeile. Bei −2Q bleibt die Form unverändert. Bei gleichem Abstand verdoppelt sich E = k|Q|/r²; bei gleicher zeichnerischer Skalierung zeichnest du doppelt so viele Feldlinien.</p><h4>2. Dreieck und Quadrupol</h4><p>Drei gleiche positive Ladungen an den Ecken eines gleichseitigen Dreiecks erzeugen ein Feld mit dreizähliger Drehsymmetrie (120°) und drei Spiegelachsen. Linien beginnen an allen drei Ladungen, weichen voneinander aus und laufen ins Unendliche. Im Schwerpunkt gilt E⃗ = 0. Bei drei negativen Ladungen kehren sich die Pfeile um. Ein möglicher Quadrupol besteht aus +Q links oben und rechts unten sowie −Q rechts oben und links unten an einem Quadrat. Die Linien verbinden benachbarte Plus- und Minusladungen. Es gibt 180°-Drehsymmetrie und Spiegelachsen entlang der Diagonalen; im Mittelpunkt ist E⃗ = 0. Eine 90°-Drehung vertauscht Plus und Minus, ist also keine Symmetrie der gerichteten Feldlinien.</p><h4>3. Metalloberfläche</h4><p>Für eine positive Punktladung vor einer geerdeten ebenen Metallfläche entspricht das Feld außerhalb dem einer zweiten, spiegelbildlich angeordneten negativen Bildladung. Feldlinien gehen von +Q aus und enden senkrecht auf der Metallfläche; im Metall ist E = 0. Eine tangentiale Feldkomponente würde Elektronen entlang der Oberfläche bewegen und dem elektrostatischen Gleichgewicht widersprechen. Bei ungeerdetem Metall muss zusätzlich die vorgegebene Gesamtladung berücksichtigt werden.</p><h4>4. Ungleiche Ladungen</h4><p>Bei +3Q und −Q beginnen dreimal so viele Linien an der positiven wie an der negativen Ladung enden. Ein Drittel verbindet die Ladungen, zwei Drittel laufen ins Unendliche. Bei gleichem sehr kleinem Abstand zur jeweiligen Ladung ist das Feld nahe +3Q ungefähr dreimal stärker. Das Bild ist asymmetrisch; die gesamte Feldstärke entsteht durch Vektoraddition beider Beiträge. Streng genommen ist dies wegen der Nettoladung +2Q kein reines Dipolfeld.</p></article>
-<div class="wb-section-break"></div>
-<article class="solution-block" data-solution="ef_essay_feldbild_ab"><h3>Aufgabe: Feldlinienbild mit A und B auswerten</h3>
-<span class="solution-label">Eine mögliche Antwort</span><h4>a. Ladungen und Pfeile</h4><p>Die linke Kugel ist positiv: Pfeile zeigen von ihr weg. Die rechte Kugel ist negativ: Feldlinien von links enden an ihr. Die schwarzen Pfeile zeigen die lokale elektrische Feldrichtung, also die Kraftrichtung für eine positive Probeladung.</p><h4>b. Ladungsbeträge</h4><p>Die linke Kugel trägt die größere Ladung, weil sehr viel mehr Linien von ihr ausgehen, als an der rechten Kugel enden. Die überschüssigen Linien laufen nach außen. Die rechte Kugel besitzt betragsmäßig die kleinere negative Ladung; insgesamt ist die Anordnung positiv geladen.</p><h4>c. Punkte A und B</h4><p>In A liegen die Linien wesentlich dichter, daher ist |E(A)| größer als |E(B)|. Die Feldrichtung ist jeweils tangential zur örtlichen Linie: in A nach links und leicht nach oben, in B annähernd nach rechts und leicht nach unten. Die genaue Richtung ergibt sich aus der Krümmung, nicht aus einer geraden Verbindung zur nächstliegenden Kugel.</p><h4>d. Elektron in B</h4><p>Ein anfänglich ruhendes Elektron wird entgegen E⃗ beschleunigt, im Bild zunächst nach links und leicht nach oben. Die weitere Bahn folgt nicht notwendig einer Feldlinie, da das Elektron Trägheit besitzt und Feldlinien die momentane Kraftrichtung anzeigen.</p></article>
-<div class="wb-section-break"></div>
-<article class="solution-block" data-solution="ef_reveal_rechnen"><h3>Hinweis zur Proportionalitätsaufgabe</h3>
-<p>Du hast zwei Wege: Zeichne ein F-q-Diagramm und prüfe, ob eine Ursprungsgerade zu den Messpunkten passt. Oder berechne für jedes Wertepaar den Quotienten F/q. Sind die Quotienten annähernd gleich, ist das ein Hinweis auf Proportionalität.</p></article>
 </section>
 <section data-wb-page="12" data-wb-page-title="Fortsetzung">
 <h1>Weiter zu Potenzial und Kondensator</h1>

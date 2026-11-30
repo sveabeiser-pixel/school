@@ -57,6 +57,7 @@ Diese Anweisung ergänzt die `AGENTS.md` im Projektstamm. Sie gilt für alle Fac
 | `order` | Vollständige Liste in der richtigen Reihenfolge. |
 | `reveal` | Die vollständige, fachlich geprüfte Antwort. |
 | `essay` | Konkrete Beispielantwort, beschriftet mit `Eine mögliche Antwort`, passend zu allen Teilfragen und verlangten Rechnungen, Beispielen oder Begründungen. |
+| `heftaufgabe` | Konkrete Lösung für jede Teilaufgabe, bei Bedarf mit Rechenweg oder Skizze. Hinterlege sie unter der `id` der Heftaufgabe in den Antwortdaten; der aufklappbare Tipp ist keine Musterantwort. |
 | Codeaufgabe | Lauffähiger Beispielcode in der verlangten Sprache und Umgebung; bei Bedarf Ausgabe oder Ablaufspur. |
 | Experiment | Erwartete Beobachtung und Auswertung mit klaren Bedingungen. Keine erfundenen Messwerte als reale Ergebnisse darstellen. |
 | Simulation | Konkrete Beobachtung, Vergleich der gefragten Parameter und die geforderte Schlussfolgerung. |

@@ -225,45 +225,39 @@
     </div>
     <div class="wb-section-break"></div>
 
-    <div data-wb-type="essay">
+    <div data-wb-type="heftaufgabe">
       <script class="wb-config" type="application/json">
       {
-              "id": "ef_essay_spannung",
-              "title": "Aufgaben: Spannung und Energie",
-              "hint": "Bearbeite die Aufgaben mit Formel, Einsetzen und Ergebnis.",
-              "storagePrefix": "ef_",
-              "fields": [
-                      {
-                              "label": "1a. Kondensatorfeld: Zwischen zwei Platten mit d = 2,0 cm liegt U = 1,0 kV. Berechne E und die Kraft auf q = 10 nC.",
-                              "key": "kondensatorfeld",
-                              "kind": "textarea",
-                              "placeholder": "Schreibe deine Lösung hier."
-                      },
-                      {
-                              "label": "1b. Energie beim Transport: Bestimme die Energie, welche die Feldkräfte beim Transport dieser Ladung von einer Platte zur anderen übertragen.",
-                              "key": "energie_transport",
-                              "kind": "textarea",
-                              "placeholder": "Schreibe deine Lösung hier."
-                      },
-                      {
-                              "label": "2a. Platten auseinanderziehen: Ein Kondensator bleibt an U = 3,0 kV angeschlossen. d wird größer. Beschreibe den Einfluss auf E.",
-                              "key": "platten_e",
-                              "kind": "textarea",
-                              "placeholder": "Schreibe deine Lösung hier."
-                      },
-                      {
-                              "label": "2b. Aussage bewerten: Bewerte: Bei gleicher Spannung ist die benötigte Energie für eine Ladung q unabhängig vom Plattenabstand.",
-                              "key": "platten_energie",
-                              "kind": "textarea",
-                              "placeholder": "Schreibe deine Lösung hier."
-                      },
-                      {
-                              "label": "Abituraufgabe Metallkugel: Bearbeite die Metallkugel-Aufgabe: Skizze, α aus sin(α) = s / l, Fₑₗ über tan(α) = Fₑₗ / (m · g), E = U / d, q = Fₑₗ / E, Begründung bei größerem d.",
-                              "key": "abitur_kugel",
-                              "kind": "textarea",
-                              "placeholder": "Schreibe deine Lösung hier."
-                      }
-              ]
+        "id": "ef_essay_spannung",
+        "title": "Heftaufgaben: Spannung und Energie",
+        "hint": "Arbeite im Heft. Bearbeite die Aufgaben mit Formel, Einsetzen und Ergebnis.",
+        "tasks": [
+          {
+            "title": "1a. Kondensatorfeld",
+            "prompt": "Zwischen zwei Platten mit d = 2,0 cm liegt U = 1,0 kV. Berechne E und die Kraft auf q = 10 nC.",
+            "hint": "Rechne zuerst kV, cm und nC in SI-Einheiten um. Berechne E, bevor du die Ladung ins Spiel bringst."
+          },
+          {
+            "title": "1b. Energie beim Transport",
+            "prompt": "Bestimme die Energie, welche die Feldkräfte beim Transport dieser Ladung von einer Platte zur anderen übertragen.",
+            "hint": "Unterscheide die Arbeit des Feldes von der Änderung der potenziellen Energie. Beginne mit dem Spannungsunterschied zwischen den Platten."
+          },
+          {
+            "title": "2a. Platten auseinanderziehen",
+            "prompt": "Ein Kondensator bleibt an U = 3,0 kV angeschlossen. d wird größer. Beschreibe den Einfluss auf E.",
+            "hint": "Markiere in E = U/d die Größe, die die angeschlossene Quelle fest vorgibt."
+          },
+          {
+            "title": "2b. Aussage bewerten",
+            "prompt": "Bewerte: Bei gleicher Spannung ist die benötigte Energie für eine Ladung q unabhängig vom Plattenabstand.",
+            "hint": "Vergleiche Kraft und Weg für zwei Plattenabstände. Betrachte dann das Produkt aus beiden."
+          },
+          {
+            "title": "Abituraufgabe Metallkugel",
+            "prompt": "Bearbeite die Metallkugel-Aufgabe: Skizze, α aus sin(α) = s / l, Fₑₗ über tan(α) = Fₑₗ / (m · g), E = U / d, q = Fₑₗ / E, Begründung bei größerem d.",
+            "hint": "Zeichne Gewichtskraft, elektrische Kraft und Fadenkraft in eine Skizze. Der Fadenwinkel verbindet Geometrie und Kräftegleichgewicht."
+          }
+        ]
       }
       </script>
     </div>
@@ -375,57 +369,49 @@
     </div>
     <div class="wb-section-break"></div>
 
-    <div data-wb-type="essay">
+    <div data-wb-type="heftaufgabe">
       <script class="wb-config" type="application/json">
       {
-              "id": "ef_essay_sigma",
-              "title": "Aufgaben: Flächenladungsdichte",
-              "hint": "Bearbeite die Aufgaben schriftlich. Nutze sinnvolle Einheiten.",
-              "storagePrefix": "ef_",
-              "fields": [
-                      {
-                              "label": "1b. Kupferkugel: Berechne die Ladungsmenge auf einer Kugel mit r = 3,0 cm und σ = 3537 C/m². Nutze die Kugeloberfläche A = 4πr².",
-                              "key": "kugel_sigma",
-                              "kind": "textarea",
-                              "placeholder": "Schreibe deine Lösung hier."
-                      },
-                      {
-                              "label": "2. Zwei Testplatten: Zwei Testplatten haben Flächen im Verhältnis 2:1. Bei Kontakt verteilt sich Q proportional zur Fläche. Berechne für Qges = 3 C und leite eine allgemeine Formel her.",
-                              "key": "testplatten",
-                              "kind": "textarea",
-                              "placeholder": "Schreibe deine Lösung hier."
-                      },
-                      {
-                              "label": "3. Feldstärke aus σ: Berechne E für σ = 0,18 nC/m².",
-                              "key": "feld_sigma",
-                              "kind": "textarea",
-                              "placeholder": "Schreibe deine Lösung hier."
-                      },
-                      {
-                              "label": "4. ε₀ bestimmen: Beschreibe, wie du aus einem σ-E-Diagramm die elektrische Feldkonstante bestimmst.",
-                              "key": "epsilon_diagramm",
-                              "kind": "textarea",
-                              "placeholder": "Schreibe deine Lösung hier."
-                      },
-                      {
-                              "label": "5. Proportionalität Q und E: Zeige, dass bei konstanter Plattenfläche A die Ladungsmenge Q und die Feldstärke E proportional sind.",
-                              "key": "q_e_prop",
-                              "kind": "textarea",
-                              "placeholder": "Schreibe deine Lösung hier."
-                      },
-                      {
-                              "label": "6. Spannung aus σ und d: Stelle eine Formel für U auf, wenn nur d und σ gemessen werden. Beschreibe außerdem eine Messmöglichkeit für σ.",
-                              "key": "spannung_sigma",
-                              "kind": "textarea",
-                              "placeholder": "Schreibe deine Lösung hier."
-                      },
-                      {
-                              "label": "7. Abstand ändern: Beschreibe σ, Q, E und U, wenn der Plattenabstand bei angeschlossener bzw. getrennter Spannungsquelle verdoppelt oder allgemein verändert wird.",
-                              "key": "abstand_sigma",
-                              "kind": "textarea",
-                              "placeholder": "Schreibe deine Lösung hier."
-                      }
-              ]
+        "id": "ef_essay_sigma",
+        "title": "Heftaufgaben: Flächenladungsdichte",
+        "hint": "Arbeite im Heft. Bearbeite die Aufgaben schriftlich. Nutze sinnvolle Einheiten.",
+        "tasks": [
+          {
+            "title": "1b. Kupferkugel",
+            "prompt": "Berechne die Ladungsmenge auf einer Kugel mit r = 3,0 cm und σ = 3537 C/m². Nutze die Kugeloberfläche A = 4πr².",
+            "hint": "Rechne den Radius vor dem Quadrieren in Meter um. Multipliziere die Oberfläche dann mit der Ladung pro Quadratmeter."
+          },
+          {
+            "title": "2. Zwei Testplatten",
+            "prompt": "Zwei Testplatten haben Flächen im Verhältnis 2:1. Bei Kontakt verteilt sich Q proportional zur Fläche. Berechne für Qges = 3 C und leite eine allgemeine Formel her.",
+            "hint": "Teile die Gesamtfläche gedanklich in drei gleich große Teile. Übertrage den Flächenanteil auf den Ladungsanteil."
+          },
+          {
+            "title": "3. Feldstärke aus σ",
+            "prompt": "Berechne E für σ = 0,18 nC/m².",
+            "hint": "Stelle die Beziehung zwischen σ und E nach E um. Achte besonders auf das Präfix n."
+          },
+          {
+            "title": "4. ε₀ bestimmen",
+            "prompt": "Beschreibe, wie du aus einem σ-E-Diagramm die elektrische Feldkonstante bestimmst.",
+            "hint": "Schreibe die Achsenbeschriftungen zuerst auf. Welcher Quotient entspricht der Steigung in deiner Darstellung?"
+          },
+          {
+            "title": "5. Proportionalität Q und E",
+            "prompt": "Zeige, dass bei konstanter Plattenfläche A die Ladungsmenge Q und die Feldstärke E proportional sind.",
+            "hint": "Ersetze σ in beiden Gleichungen und sammle die Faktoren, die sich nicht ändern."
+          },
+          {
+            "title": "6. Spannung aus σ und d",
+            "prompt": "Stelle eine Formel für U auf, wenn nur d und σ gemessen werden. Beschreibe außerdem eine Messmöglichkeit für σ.",
+            "hint": "Überlege, welche Größe ein Ladungsmessgerät direkt misst und welche Fläche du bei einer kleinen Testplatte kennen musst."
+          },
+          {
+            "title": "7. Abstand ändern",
+            "prompt": "Beschreibe σ, Q, E und U, wenn der Plattenabstand bei angeschlossener bzw. getrennter Spannungsquelle verdoppelt oder allgemein verändert wird.",
+            "hint": "Lege im Heft zwei Spalten an. Entscheide in jeder Spalte zuerst, ob Ladung zur Quelle fließen kann."
+          }
+        ]
       }
       </script>
     </div>
@@ -541,17 +527,28 @@
     <p class="wb-muted">Modell: ideale parallele Platten, homogenes Feld ohne Randeffekte, kein Ladungsverlust und sofortiger Spannungsausgleich beim Anschließen. Dielektrika füllen den ganzen Zwischenraum. Abstände, Ladungszeichen und Feldlinien sind schematisch dargestellt. Die Energieanzeige zeigt die im Kondensator gespeicherte Feldenergie.</p>
     <div class="wb-section-break"></div>
 
-    <div data-wb-type="essay">
+    <div data-wb-type="heftaufgabe">
       <script class="wb-config" type="application/json">
       {
-        "id":"ef2_essay_kondensatorlabor",
-        "title":"Experiment: Was bleibt konstant?",
-        "hint":"Vermute zuerst, teste dann. Starte jeden Versuch mit Zurücksetzen: U₀ = 2,0 kV, d = 4,0 cm, A = 200 cm² und εᵣ = 1. Notiere C, Q, U und W vor und nach jeder Änderung.",
-        "storagePrefix":"ef_",
-        "fields":[
-          {"label":"1. Abstand ändern bei angeschlossener Quelle","key":"quelle_angeschlossen","kind":"textarea","prompt":"Lass die Quelle angeschlossen und vergrößere nur d von 4,0 auf 8,0 cm. Welche der Größen C, Q, U und W bleiben konstant, welche halbieren oder verdoppeln sich? Prüfe deine Vorhersage mit den Anzeigen und begründe mit C = ε₀A/d, Q = CU und W = ½CU².","placeholder":"Vermutung, Werte vorher/nachher und Begründung …"},
-          {"label":"2. Abstand ändern nach dem Abtrennen","key":"quelle_getrennt","kind":"textarea","prompt":"Setze zurück und trenne zuerst die Spannungsquelle ab. Vergrößere danach nur d von 4,0 auf 8,0 cm. Vergleiche C, Q, U und W mit Versuch 1. Warum bleibt die Ladung erhalten? Woher stammt die zusätzliche Feldenergie? Nutze U = Q/C und W = Q²/(2C).","placeholder":"Vermutung, Werte vorher/nachher und Energiebilanz …"},
-          {"label":"3. Plattenfläche verdoppeln","key":"flaeche_vergleich","kind":"textarea","prompt":"Verdopple nach dem Zurücksetzen nur A von 200 auf 400 cm² bei angeschlossener Quelle. Wiederhole den Versuch nach erneutem Zurücksetzen und Abtrennen der Quelle. Vergleiche C, Q, U und W in beiden Fällen. Erkläre, warum eine größere Kapazität je nach Anschlusszustand zu mehr oder weniger gespeicherter Energie führt.","placeholder":"Vorhersage, beide Messwertvergleiche und Erklärung …"}
+        "id": "ef2_essay_kondensatorlabor",
+        "title": "Heftaufgaben: Experiment: Was bleibt konstant?",
+        "hint": "Arbeite im Heft. Vermute zuerst, teste dann. Starte jeden Versuch mit Zurücksetzen: U₀ = 2,0 kV, d = 4,0 cm, A = 200 cm² und εᵣ = 1. Notiere C, Q, U und W vor und nach jeder Änderung.",
+        "tasks": [
+          {
+            "title": "1. Abstand ändern bei angeschlossener Quelle",
+            "prompt": "Lass die Quelle angeschlossen und vergrößere nur d von 4,0 auf 8,0 cm. Welche der Größen C, Q, U und W bleiben konstant, welche halbieren oder verdoppeln sich? Prüfe deine Vorhersage mit den Anzeigen und begründe mit C = ε₀A/d, Q = CU und W = ½CU².",
+            "hint": "Markiere in deiner Tabelle zuerst die Größe, die die Quelle festlegt. Vergleiche dann jeweils den Quotienten aus End- und Anfangswert."
+          },
+          {
+            "title": "2. Abstand ändern nach dem Abtrennen",
+            "prompt": "Setze zurück und trenne zuerst die Spannungsquelle ab. Vergrößere danach nur d von 4,0 auf 8,0 cm. Vergleiche C, Q, U und W mit Versuch 1. Warum bleibt die Ladung erhalten? Woher stammt die zusätzliche Feldenergie? Nutze U = Q/C und W = Q²/(2C).",
+            "hint": "Verfolge den möglichen Weg der Ladungsträger nach dem Abtrennen. Überlege, welche mechanische Arbeit beim Vergrößern des Abstands nötig ist."
+          },
+          {
+            "title": "3. Plattenfläche verdoppeln",
+            "prompt": "Verdopple nach dem Zurücksetzen nur A von 200 auf 400 cm² bei angeschlossener Quelle. Wiederhole den Versuch nach erneutem Zurücksetzen und Abtrennen der Quelle. Vergleiche C, Q, U und W in beiden Fällen. Erkläre, warum eine größere Kapazität je nach Anschlusszustand zu mehr oder weniger gespeicherter Energie führt.",
+            "hint": "Halte in beiden Vergleichen d fest. Wähle für die Energie jeweils eine Formel mit der Größe, die in diesem Versuch konstant bleibt."
+          }
         ]
       }
       </script>
@@ -593,39 +590,34 @@
     <div class="wb-section-break"></div>
 
 
-    <div data-wb-type="essay">
+    <div data-wb-type="heftaufgabe">
       <script class="wb-config" type="application/json">
       {
-              "id": "ef_essay_kapazitaet",
-              "title": "Aufgaben: Kapazität untersuchen",
-              "hint": "Begründe mit Formeln und mit anschaulichen Argumenten.",
-              "storagePrefix": "ef_",
-              "fields": [
-                      {
-                              "label": "2. Kapazität 100-fach erhöhen: Beschreibe mehrere Möglichkeiten, die Kapazität eines Plattenkondensators stark zu erhöhen.",
-                              "key": "kap_100",
-                              "kind": "textarea",
-                              "placeholder": "Schreibe deine Lösung hier."
-                      },
-                      {
-                              "label": "3. Zusammenhang E und C: Stelle eine Formel auf, die elektrische Feldstärke und Kapazität eines Plattenkondensators verknüpft.",
-                              "key": "e_c",
-                              "kind": "textarea",
-                              "placeholder": "Schreibe deine Lösung hier."
-                      },
-                      {
-                              "label": "4. Diagramm Q-U: Bestimme die Kapazität aus den Messwerten U in V: 50, 100, 150, 200 und Q in nC: 11, 21, 29, 41.",
-                              "key": "diagramm_c",
-                              "kind": "textarea",
-                              "placeholder": "Schreibe deine Lösung hier."
-                      },
-                      {
-                              "label": "6. Formel prüfen: Du weißt nicht mehr, ob C = ε₀ · A / d oder C = ε₀ · d / A gilt. Beschreibe ein Verfahren, um die richtige Formel zu klären.",
-                              "key": "formel_check",
-                              "kind": "textarea",
-                              "placeholder": "Schreibe deine Lösung hier."
-                      }
-              ]
+        "id": "ef_essay_kapazitaet",
+        "title": "Heftaufgaben: Kapazität untersuchen",
+        "hint": "Arbeite im Heft. Begründe mit Formeln und mit anschaulichen Argumenten.",
+        "tasks": [
+          {
+            "title": "2. Kapazität 100-fach erhöhen",
+            "prompt": "Beschreibe mehrere Möglichkeiten, die Kapazität eines Plattenkondensators stark zu erhöhen.",
+            "hint": "Unterstreiche in der Plattenkondensatorformel die drei veränderbaren Größen. Prüfe für jede, ob sie im Zähler oder Nenner steht."
+          },
+          {
+            "title": "3. Zusammenhang E und C",
+            "prompt": "Stelle eine Formel auf, die elektrische Feldstärke und Kapazität eines Plattenkondensators verknüpft.",
+            "hint": "Suche in E = U/d und C = ε₀εᵣA/d nach einer gemeinsamen Größe, die du durch Umstellen ersetzen kannst."
+          },
+          {
+            "title": "4. Diagramm Q-U",
+            "prompt": "Bestimme die Kapazität aus den Messwerten U in V: 50, 100, 150, 200 und Q in nC: 11, 21, 29, 41.",
+            "hint": "Trage U waagerecht und Q senkrecht auf. Die Steigung einer passenden Ursprungsgeraden hat die Einheit Ladung pro Spannung."
+          },
+          {
+            "title": "6. Formel prüfen",
+            "prompt": "Du weißt nicht mehr, ob C = ε₀ · A / d oder C = ε₀ · d / A gilt. Beschreibe ein Verfahren, um die richtige Formel zu klären.",
+            "hint": "Prüfe beide Terme mit [ε₀] = F/m. Vergleiche zusätzlich ihre Vorhersage für eine Verdopplung der Fläche."
+          }
+        ]
       }
       </script>
     </div>
@@ -737,21 +729,18 @@
     </div>
     <div class="wb-section-break"></div>
 
-    <div data-wb-type="essay">
+    <div data-wb-type="heftaufgabe">
       <script class="wb-config" type="application/json">
       {
-              "id": "ef2_essay_grosse_kapazitaet",
-              "title": "Aufgabe: Große Kapazität und Plattenkombinationen",
-              "hint": "Nutze die Bilder a, b und c. Skizziere Ersatzschaltungen, bevor du rechnest.",
-              "storagePrefix": "ef2_",
-              "fields": [
-                      {
-                              "label": "a) Gib an, wie man A, d und Dielektrikum wählen muss, damit die Kapazität möglichst groß wird. b) Bestimme zu Bild a die Kapazität mit zwei zusätzlich eingesetzten, leitend verbundenen Metallplatten und den Fall a = 0 cm. c) Berechne zu Bild b die Kapazität bei einem Zwischenraum mit εᵣ = 3,4 und einem luftgefüllten Zwischenraum mit εᵣ = 1,0. d) Gib zu Bild c den Zusammenhang zwischen Kapazität und Füllhöhe h an und berechne C für h = 30 cm.",
-                              "key": "grosse_kapazitaet_plattenkombinationen",
-                              "kind": "textarea",
-                              "placeholder": "Schreibe deine Lösung hier."
-                      }
-              ]
+        "id": "ef2_essay_grosse_kapazitaet",
+        "title": "Heftaufgabe: Große Kapazität und Plattenkombinationen",
+        "hint": "Arbeite im Heft. Nutze die Bilder a, b und c. Skizziere Ersatzschaltungen, bevor du rechnest.",
+        "tasks": [
+          {
+            "prompt": "a) Gib an, wie man A, d und Dielektrikum wählen muss, damit die Kapazität möglichst groß wird. b) Bestimme zu Bild a die Kapazität mit zwei zusätzlich eingesetzten, leitend verbundenen Metallplatten und den Fall a = 0 cm. c) Berechne zu Bild b die Kapazität bei einem Zwischenraum mit εᵣ = 3,4 und einem luftgefüllten Zwischenraum mit εᵣ = 1,0. d) Gib zu Bild c den Zusammenhang zwischen Kapazität und Füllhöhe h an und berechne C für h = 30 cm.",
+            "hint": "Markiere leitend verbundene Flächen als einen Knoten. Zeichne für jeden isolierenden Zwischenraum einen Teilkondensator. Prüfe in Bild c, welche Teilflächen dieselbe Spannung haben."
+          }
+        ]
       }
       </script>
     </div>
@@ -792,39 +781,34 @@
     </div>
     <div class="wb-section-break"></div>
 
-    <div data-wb-type="essay">
+    <div data-wb-type="heftaufgabe">
       <script class="wb-config" type="application/json">
       {
-              "id": "ef_essay_dielektrikum_schaltungen",
-              "title": "Aufgaben: Dielektrikum und Schaltungen",
-              "hint": "Bearbeite die Aufgaben so weit wie möglich mit Formeln und Begründung.",
-              "storagePrefix": "ef_",
-              "fields": [
-                      {
-                              "label": "5. Vergleich mit Widerständen: Vergleiche Reihen- und Parallelschaltung von Kondensatoren mit den entsprechenden Formeln für Widerstände in Tabellenform.",
-                              "key": "vergleich_r",
-                              "kind": "textarea",
-                              "placeholder": "Schreibe deine Lösung hier."
-                      },
-                      {
-                              "label": "8a. Ersatzkapazitäten: Berechne die Ersatzkapazität für C₁ = 5 µF, C₂ = 200 nF und C₃ = 10 mF in Reihe und parallel.",
-                              "key": "ersatz",
-                              "kind": "textarea",
-                              "placeholder": "Schreibe deine Lösung hier."
-                      },
-                      {
-                              "label": "8b. Füllstand im Metallfass: Erkläre, warum ein Zylinderkondensator mit Dielektrikum Öl zur Füllstandsmessung genutzt werden kann, und berechne den Faktor a für 90 % Füllstand.",
-                              "key": "fuellstand",
-                              "kind": "textarea",
-                              "placeholder": "Schreibe deine Lösung hier."
-                      },
-                      {
-                              "label": "Elektrometer-Kapazität: Bearbeite die Aufgabe: U₀ = 3,0 kV, nach Zuschalten eines Kondensators sinkt U um 2,0 kV, A = 100 cm², d = 1,0 mm. Berechne die Kapazität des Elektrometers.",
-                              "key": "elektrometer_c",
-                              "kind": "textarea",
-                              "placeholder": "Schreibe deine Lösung hier."
-                      }
-              ]
+        "id": "ef_essay_dielektrikum_schaltungen",
+        "title": "Heftaufgaben: Dielektrikum und Schaltungen",
+        "hint": "Arbeite im Heft. Bearbeite die Aufgaben so weit wie möglich mit Formeln und Begründung.",
+        "tasks": [
+          {
+            "title": "5. Vergleich mit Widerständen",
+            "prompt": "Vergleiche Reihen- und Parallelschaltung von Kondensatoren mit den entsprechenden Formeln für Widerstände in Tabellenform.",
+            "hint": "Vergleiche in einer Tabelle auch, was bei jeder Schaltungsart an den Bauteilen gleich ist."
+          },
+          {
+            "title": "8a. Ersatzkapazitäten",
+            "prompt": "Berechne die Ersatzkapazität für C₁ = 5 µF, C₂ = 200 nF und C₃ = 10 mF in Reihe und parallel.",
+            "hint": "Schreibe alle drei Kapazitäten in derselben Einheit auf. Prüfe am Ende, ob die Reihenkapazität kleiner als der kleinste Einzelwert ist."
+          },
+          {
+            "title": "8b. Füllstand im Metallfass",
+            "prompt": "Erkläre, warum ein Zylinderkondensator mit Dielektrikum Öl zur Füllstandsmessung genutzt werden kann, und berechne den Faktor a für 90 % Füllstand.",
+            "hint": "Skizziere einen öl- und einen luftgefüllten Teil. Prüfe, welche Spannung jeweils zwischen Innenstab und Fasswand liegt."
+          },
+          {
+            "title": "Elektrometer-Kapazität",
+            "prompt": "Bearbeite die Aufgabe: U₀ = 3,0 kV, nach Zuschalten eines Kondensators sinkt U um 2,0 kV, A = 100 cm², d = 1,0 mm. Berechne die Kapazität des Elektrometers.",
+            "hint": "Berechne erst die zugeschaltete Kapazität. Setze dann die Gesamtladung vor und nach dem Zuschalten gleich."
+          }
+        ]
       }
       </script>
     </div>
@@ -875,16 +859,21 @@
       <li>In einem Kondensator mit Plattenabstand \(d=0{,}5\,\mathrm{cm}\) schwebt bei \(U=250\,\mathrm V\) ein Öltröpfchen der Masse \(m=2{,}4\cdot10^{-12}\,\mathrm g\). Die obere Platte ist negativ geladen. a) Gib das Vorzeichen der Tröpfchenladung an. b) Berechne Betrag der Ladung und Zahl der Elementarladungen. c) Bestimme mit dem zugehörigen Diagramm aus dem Bild die Sinkgeschwindigkeit bei \(0\,\mathrm V\). d) Vergleiche für \(1\,\mathrm{mm}\) Sinkstrecke die Änderung der Höhenenergie mit der Änderung der potenziellen elektrischen Energie.</li>
       <li>Die Metallfolie des „Flying Sticks“ wird vorher am Stab geladen. Beschreibe ein Experiment analog zum Millikan-Versuch, mit dem du die Ladungsmenge auf der Folie bestimmen könntest.</li>
     </ol>
-    <div data-wb-type="essay">
+    <div data-wb-type="heftaufgabe">
       <script class="wb-config" type="application/json">
       {
-        "id":"ef2_essay_millikan",
-        "title":"Lösungsfeld: Millikan",
-        "hint":"Schreibe deine Rechnung und Begründung hier. Die Aufgabenstellung bleibt oben sichtbar.",
-        "storagePrefix":"ef2_",
-        "fields":[
-          {"label":"Deine Lösung zu Aufgabe 1a-d","key":"millikan_1","kind":"textarea","placeholder":"Rechnung und Begründung"},
-          {"label":"Deine Beschreibung zu Aufgabe 2","key":"millikan_2","kind":"textarea","placeholder":"Experimentidee"}
+        "id": "ef2_essay_millikan",
+        "title": "Heftaufgaben: Millikan",
+        "hint": "Arbeite im Heft. Notiere Rechnung und Begründung.",
+        "tasks": [
+          {
+            "title": "1a-d: Ladung und Energie",
+            "hint": "Zeichne beim Schweben beide Kraftpfeile und die Feldrichtung ein. Beginne den Energievergleich mit den beiden Kräften entlang des betrachteten Weges."
+          },
+          {
+            "title": "2: Experiment mit der Folie",
+            "hint": "Überlege, welche zwei Größen du für einen Vergleich der elektrischen Kraft mit der Gewichtskraft der Folie messen müsstest."
+          }
         ]
       }
       </script>
@@ -938,16 +927,28 @@
     <p>Jetzt hast du gelernt: Im homogenen Längsfeld bleibt die Beschleunigung konstant, aber die Geschwindigkeit nicht. Ein negatives \(a_x\) bedeutet nicht automatisch Abbremsen: Bewegt sich das Teilchen ebenfalls nach links, wird es schneller.</p>
     <p>Quelle &amp; Weiterforschen: Vergleiche deine Beobachtung mit <a href="https://www.leifiphysik.de/elektrizitaetslehre/bewegte-ladungen-feldern/grundwissen/geladene-teilchen-im-elektrischen-laengsfeld" target="_blank" rel="noopener">LEIFIphysik: Geladene Teilchen im elektrischen Längsfeld</a>.</p>
     <div class="wb-section-break"></div>
-    <div data-wb-type="essay">
+    <div data-wb-type="heftaufgabe">
       <script class="wb-config" type="application/json">
       {
-        "id":"ef2_essay_laengsfeld",
-        "title":"Untersuche: Beschleunigen, Bremsen und Umkehren",
-        "hint":"Ändere jeweils nur einen Parameter. Nutze Pfeile, Spurpunkte und Zeitdiagramme als Belege.",
-        "fields":[
-          {"label":"Elektronenkanone","key":"kanone","kind":"textarea","prompt":"Starte mit der Voreinstellung Elektronenkanone. Begründe die Richtungen von E, F und a. Berechne die Geschwindigkeit nach 10 cm und vergleiche mit dem Messwert. Erkläre, wie sich Kraft und Beschleunigung bei doppelter Masse bzw. doppeltem Ladungsbetrag ändern."},
-          {"label":"Gegenfeld","key":"gegenfeld","kind":"textarea","prompt":"Wähle Gegenfeld und untersuche den Umkehrpunkt mit dem Zeitregler. Berechne mit v₀ = 4,0 · 10⁶ m/s und Eₓ = +1000 V/m die Umkehrzeit und die Strecke bis zur Umkehr. Ist dort nur die Geschwindigkeit null oder auch die Beschleunigung? Begründe."},
-          {"label":"Vorzeichen und Grenzfälle","key":"vergleich","kind":"textarea","prompt":"Vergleiche positive und negative Ladung bei gleicher Masse und gleichen übrigen Einstellungen. Was ändert sich, wenn du stattdessen nur E umkehrst, beide Vorzeichen umkehrst oder q = 0 bzw. E = 0 setzt? Erkläre auch: Kann ein Teilchen bei v = 0 eine Beschleunigung besitzen?"}
+        "id": "ef2_essay_laengsfeld",
+        "title": "Heftaufgaben: Untersuche: Beschleunigen, Bremsen und Umkehren",
+        "hint": "Arbeite im Heft. Ändere jeweils nur einen Parameter. Nutze Pfeile, Spurpunkte und Zeitdiagramme als Belege.",
+        "tasks": [
+          {
+            "title": "Elektronenkanone",
+            "prompt": "Starte mit der Voreinstellung Elektronenkanone. Begründe die Richtungen von E, F und a. Berechne die Geschwindigkeit nach 10 cm und vergleiche mit dem Messwert. Erkläre, wie sich Kraft und Beschleunigung bei doppelter Masse bzw. doppeltem Ladungsbetrag ändern.",
+            "hint": "Bestimme erst die Kraft aus q und E. Verbinde dann die elektrische Arbeit über 10 cm mit der Änderung der Bewegungsenergie."
+          },
+          {
+            "title": "Gegenfeld",
+            "prompt": "Wähle Gegenfeld und untersuche den Umkehrpunkt mit dem Zeitregler. Berechne mit v₀ = 4,0 · 10⁶ m/s und Eₓ = +1000 V/m die Umkehrzeit und die Strecke bis zur Umkehr. Ist dort nur die Geschwindigkeit null oder auch die Beschleunigung? Begründe.",
+            "hint": "Berechne die konstante Beschleunigung mit Vorzeichen. Setze für den Umkehrpunkt vₓ(t) = 0, nicht aₓ = 0."
+          },
+          {
+            "title": "Vorzeichen und Grenzfälle",
+            "prompt": "Vergleiche positive und negative Ladung bei gleicher Masse und gleichen übrigen Einstellungen. Was ändert sich, wenn du stattdessen nur E umkehrst, beide Vorzeichen umkehrst oder q = 0 bzw. E = 0 setzt? Erkläre auch: Kann ein Teilchen bei v = 0 eine Beschleunigung besitzen?",
+            "hint": "Schreibe für jede Vorzeichenwahl das Produkt qEₓ auf. Trenne die momentane Geschwindigkeit von ihrer Änderungsrate."
+          }
         ]
       }
       </script>
@@ -1122,17 +1123,26 @@
       <li>Eine Elektronenkanone arbeitet mit \(U=240\,\mathrm V\). Bei Ablenkspannung \(U_y=45\,\mathrm V\) beträgt die Ablenkung \(y=1{,}5\,\mathrm{cm}\). a) Berechne \(U_y\) für \(y=5\,\mathrm{cm}\). b) Wird \(U\) auf \(200\,\mathrm V\) reduziert, berechne \(y\) für \(U_y=45\,\mathrm V\) und die zu \(y=5\,\mathrm{cm}\) passende Ablenkspannung.</li>
       <li>Geladene Teilchen treten senkrecht in ein homogenes Feld ein. Alle haben gleiche Einschussgeschwindigkeit und erleben gleiche Feldstärke und Feldausdehnung; die negative Kondensatorplatte liegt oben. a) Ordne Elektron, Proton, Neutron und Positron den Diagrammen im Bild zu. b) Skizziere qualitativ \(v(t)\) parallel und senkrecht zu den Feldlinien. c) Beschreibe die passenden \(a(t)\)-Diagramme.</li>
     </ol>
-    <div data-wb-type="essay">
+    <div data-wb-type="heftaufgabe">
       <script class="wb-config" type="application/json">
       {
-        "id":"ef2_essay_teilchenbahnen",
-        "title":"Lösungsfeld: Teilchenbahnen",
-        "hint":"Die Aufgaben stehen oberhalb. Schreibe hier deine Rechnungen und Begründungen.",
-        "storagePrefix":"ef2_",
-        "fields":[
-          {"label":"Aufgabe 1: Spannungsfaktoren","key":"teilchen_1","kind":"textarea","placeholder":"Rechnung"},
-          {"label":"Aufgabe 2: Ablenkspannung und geänderte Beschleunigungsspannung","key":"teilchen_2","kind":"textarea","placeholder":"Rechnung"},
-          {"label":"Aufgabe 3: Diagrammzuordnung, v-t und a-t","key":"teilchen_3","kind":"textarea","placeholder":"Begründung und Skizzenbeschreibung"}
+        "id": "ef2_essay_teilchenbahnen",
+        "title": "Heftaufgaben: Teilchenbahnen",
+        "hint": "Arbeite im Heft. Notiere deine Rechnungen und Begründungen.",
+        "tasks": [
+          {
+            "title": "1: Spannungsfaktoren",
+            "hint": "Trenne die Spannung, die die Eintrittsgeschwindigkeit bestimmt, von der Spannung, die die Ablenkung bestimmt."
+          },
+          {
+            "title": "2: Ablenkung bei anderer Beschleunigungsspannung",
+            "hint": "Beginne mit der Flugzeit durch die bekannte Kondensatorlänge. Vergleiche diese Zeiten für beide Beschleunigungsspannungen."
+          },
+          {
+            "title": "3: Diagramme zur Teilchenbewegung",
+            "prompt": "Begründung und Skizzenbeschreibung",
+            "hint": "Zeichne x- und y-Richtung getrennt. Markiere im a-t-Diagramm den Zeitpunkt, an dem das Teilchen das Feld verlässt."
+          }
         ]
       }
       </script>
@@ -1192,16 +1202,22 @@
       <li>a) Die Erde hat \(M=5{,}97\cdot10^{24}\,\mathrm{kg}\) und \(r=6371\,\mathrm{km}\). Berechne den Ortsfaktor an der Erdoberfläche. b) Die ISS fliegt etwa \(408\,\mathrm{km}\) über dem Erdboden. Bestimme dort den Ortsfaktor. c) Beschreibe, wie man aus Erdmasse, Abstand Erde-Sonne und Umlaufdauer der Erde die Sonnenmasse berechnen kann.</li>
       <li>Vergleiche Gravitationsfeld und elektrisches Feld in einer Tabelle. Sammle möglichst viele Gemeinsamkeiten und Unterschiede.</li>
     </ol>
-    <div data-wb-type="essay">
+    <div data-wb-type="heftaufgabe">
       <script class="wb-config" type="application/json">
       {
-        "id":"ef2_essay_feldvergleich",
-        "title":"Lösungsfeld: Feldvergleich",
-        "hint":"Nutze Fachbegriffe: Probemasse, Probeladung, Ortsfaktor, Feldstärke, Radialfeld.",
-        "storagePrefix":"ef2_",
-        "fields":[
-          {"label":"Aufgabe 1: Ortsfaktor und Sonnenmasse-Idee","key":"grav_1","kind":"textarea","placeholder":"Rechnung und Beschreibung"},
-          {"label":"Aufgabe 2: Vergleichstabelle","key":"grav_2","kind":"textarea","placeholder":"Tabelle oder Stichpunkte"}
+        "id": "ef2_essay_feldvergleich",
+        "title": "Heftaufgaben: Feldvergleich",
+        "hint": "Arbeite im Heft. Nutze Fachbegriffe: Probemasse, Probeladung, Ortsfaktor, Feldstärke, Radialfeld.",
+        "tasks": [
+          {
+            "title": "Aufgabe 1: Ortsfaktor und Sonnenmasse-Idee",
+            "prompt": "Rechnung und Beschreibung",
+            "hint": "Verwende den Abstand zum Erdmittelpunkt. Für die Sonne kannst du die Gravitationskraft mit der Zentripetalkraft der Erde vergleichen."
+          },
+          {
+            "title": "Aufgabe 2: Vergleichstabelle",
+            "hint": "Wähle Tabellenzeilen für Quelle, Probekörper, Richtung, Abstandsabhängigkeit und Möglichkeit der Abschirmung."
+          }
         ]
       }
       </script>
@@ -1258,16 +1274,21 @@
     </div>
     <div class="wb-section-break"></div>
 
-    <div data-wb-type="essay">
+    <div data-wb-type="heftaufgabe">
       <script class="wb-config" type="application/json">
       {
-        "id":"ef2_essay_zwischencheck",
-        "title":"Lösungsfeld: Zwischencheck",
-        "hint":"Die Aufgaben stehen oberhalb. Beginne mit den Modellen, die du bereits sicher beherrschst, und arbeite dich zu den mehrschrittigen Aufgaben vor.",
-        "storagePrefix":"ef2_",
-        "fields":[
-          {"label":"Aufgaben 1 und 4: Schweben und Kondensatorschaltung","key":"zwischen_bf","kind":"textarea","placeholder":"Rechnung und Begründung"},
-          {"label":"Aufgaben 2, 3, 5 und 6: Vertiefungsrechnungen zu Coulomb-Gesetz und Teilchenbewegung","key":"zwischen_lf","kind":"textarea","placeholder":"Rechnung und Begründung"}
+        "id": "ef2_essay_zwischencheck",
+        "title": "Heftaufgaben: Zwischencheck",
+        "hint": "Arbeite im Heft. Beginne mit den Modellen, die du bereits sicher beherrschst, und arbeite dich zu den mehrschrittigen Aufgaben vor.",
+        "tasks": [
+          {
+            "title": "Aufgaben 1 und 4: Schweben und Kondensatorschaltung",
+            "hint": "Zeichne beim Schweben entgegengesetzte Kraftpfeile. Markiere bei der Schaltung, welche Kondensatoren dieselben zwei Anschlussknoten haben."
+          },
+          {
+            "title": "Aufgaben 2, 3, 5 und 6: Vertiefungsrechnungen zu Coulomb-Gesetz und Teilchenbewegung",
+            "hint": "Wähle für jede Teilaufgabe zuerst das passende Modell: Punktladungen, paralleles Feld oder Bewegung mit zwei unabhängigen Komponenten."
+          }
         ]
       }
       </script>
@@ -1279,82 +1300,69 @@
     <p>Zum Abschluss formulierst du die wichtigsten Begründungen zusammenhängend. Das hilft dir, die Aufgaben nicht nur rechnerisch, sondern auch sprachlich sicher zu beherrschen.</p>
     <div class="wb-section-break"></div>
 
-    <div data-wb-type="essay">
+    <div data-wb-type="heftaufgabe">
       <script class="wb-config" type="application/json">
       {
-              "id": "ef2_essay_abschluss",
-              "title": "Abgabe: Potenzial und Kondensator",
-              "hint": "Schreibe jeweils 3-6 Sätze. Nutze Fachbegriffe präzise.",
-              "storagePrefix": "ef2_",
-              "exportName": "elektrische-felder2-ergebnisse.txt",
-              "fields": [
-                      {
-                              "label": "1. Potenzial und Spannung: Erkläre den Unterschied zwischen elektrischem Potenzial und Spannung. Nutze die Analogie zur Höhe und die Formel U = Δφ.",
-                              "key": "potential_spannung",
-                              "kind": "textarea",
-                              "placeholder": "Schreibe deine Lösung hier."
-                      },
-                      {
-                              "label": "2. Äquipotenziallinien: Beschreibe, warum Äquipotenziallinien senkrecht auf Feldlinien stehen und warum entlang dieser Linien keine Energieänderung nötig ist.",
-                              "key": "aequipotential",
-                              "kind": "textarea",
-                              "placeholder": "Schreibe deine Lösung hier."
-                      },
-                      {
-                              "label": "3. Feldstärke im Kondensator: Erkläre mit E = U / d, wie sich die Feldstärke verändert, wenn U größer oder d kleiner wird.",
-                              "key": "feldstaerke_kondensator",
-                              "kind": "textarea",
-                              "placeholder": "Schreibe deine Lösung hier."
-                      },
-                      {
-                              "label": "4. Flächenladungsdichte: Erkläre σ = Q / A und den Zusammenhang σ = ε₀ · E in eigenen Worten.",
-                              "key": "sigma",
-                              "kind": "textarea",
-                              "placeholder": "Schreibe deine Lösung hier."
-                      },
-                      {
-                              "label": "5. Kapazität: Erkläre, was C = Q / U bedeutet und warum beim Plattenkondensator C = ε₀ · A / d gilt.",
-                              "key": "kapazitaet",
-                              "kind": "textarea",
-                              "placeholder": "Schreibe deine Lösung hier."
-                      },
-                      {
-                              "label": "6. Dielektrikum: Vergleiche den Fall angeschlossene Spannungsquelle mit dem Fall getrennte Spannungsquelle. Was bleibt jeweils konstant?",
-                              "key": "dielektrikum",
-                              "kind": "textarea",
-                              "placeholder": "Schreibe deine Lösung hier."
-                      },
-                      {
-                              "label": "7. Schaltungen: Erkläre den Unterschied zwischen Reihen- und Parallelschaltung von Kondensatoren mit den passenden Formeln.",
-                              "key": "schaltungen",
-                              "kind": "textarea",
-                              "placeholder": "Schreibe deine Lösung hier."
-                      },
-                      {
-                              "label": "8. Simulation auswerten: Beschreibe eine Beobachtung aus der Simulation: Welche Regler verändern die Feldliniendichte, welche vor allem die gespeicherte Ladung?",
-                              "key": "simulation",
-                              "kind": "textarea",
-                              "placeholder": "Schreibe deine Lösung hier."
-                      },
-                      {
-                              "label": "9. Elementarladung: Erkläre, wie der Millikan-Versuch zeigt, dass freie Ladungen nur als Vielfache von e auftreten.",
-                              "key": "elementarladung",
-                              "kind": "textarea",
-                              "placeholder": "Schreibe deine Lösung hier."
-                      },
-                      {
-                              "label": "10. Teilchenbahnen: Erkläre, warum ein Elektron im homogenen elektrischen Querfeld eine Parabelbahn beschreibt.",
-                              "key": "teilchenbahnen_abschluss",
-                              "kind": "textarea",
-                              "placeholder": "Schreibe deine Lösung hier."
-                      },
-                      {
-                              "label": "11. Feldvergleich: Vergleiche elektrisches Feld und Gravitationsfeld mit mindestens drei Gemeinsamkeiten und zwei Unterschieden.",
-                              "key": "feldvergleich_abschluss",
-                              "kind": "textarea",
-                              "placeholder": "Schreibe deine Lösung hier."
-                      }
-              ]
+        "id": "ef2_essay_abschluss",
+        "title": "Heftaufgaben: Potenzial und Kondensator",
+        "hint": "Arbeite im Heft. Schreibe jeweils 3-6 Sätze. Nutze Fachbegriffe präzise.",
+        "tasks": [
+          {
+            "title": "1. Potenzial und Spannung",
+            "prompt": "Erkläre den Unterschied zwischen elektrischem Potenzial und Spannung. Nutze die Analogie zur Höhe und die Formel U = Δφ.",
+            "hint": "Vergleiche bei der Höhenanalogie eine einzelne Höhenangabe mit einer Höhendifferenz zwischen zwei Orten."
+          },
+          {
+            "title": "2. Äquipotenziallinien",
+            "prompt": "Beschreibe, warum Äquipotenziallinien senkrecht auf Feldlinien stehen und warum entlang dieser Linien keine Energieänderung nötig ist.",
+            "hint": "Skizziere an einem Punkt der Linie eine kleine Verschiebung entlang der Linie und prüfe die Kraftkomponente in dieser Richtung."
+          },
+          {
+            "title": "3. Feldstärke im Kondensator",
+            "prompt": "Erkläre mit E = U / d, wie sich die Feldstärke verändert, wenn U größer oder d kleiner wird.",
+            "hint": "Halte für jeden Vergleich eine Größe fest: einmal d, dann U."
+          },
+          {
+            "title": "4. Flächenladungsdichte",
+            "prompt": "Erkläre σ = Q / A und den Zusammenhang σ = ε₀ · E in eigenen Worten.",
+            "hint": "Vergleiche zwei gleich große Plattenstücke. Welches trägt bei gleicher Fläche mehr Ladung?"
+          },
+          {
+            "title": "5. Kapazität",
+            "prompt": "Erkläre, was C = Q / U bedeutet und warum beim Plattenkondensator C = ε₀ · A / d gilt.",
+            "hint": "Deute C als Ladungszuwachs pro Volt. Verbinde für die Geometrie die Feldformeln mit der Spannungsdefinition."
+          },
+          {
+            "title": "6. Dielektrikum",
+            "prompt": "Vergleiche den Fall angeschlossene Spannungsquelle mit dem Fall getrennte Spannungsquelle. Was bleibt jeweils konstant?",
+            "hint": "Zeichne in beiden Fällen die Verbindung zur Quelle. Kann Ladung abfließen, und kann die Quelle eine Spannung vorgeben?"
+          },
+          {
+            "title": "7. Schaltungen",
+            "prompt": "Erkläre den Unterschied zwischen Reihen- und Parallelschaltung von Kondensatoren mit den passenden Formeln.",
+            "hint": "Prüfe für jede Schaltung zuerst, ob dieselbe Spannung oder derselbe Ladungsbetrag vorliegt."
+          },
+          {
+            "title": "8. Simulation auswerten",
+            "prompt": "Beschreibe eine Beobachtung aus der Simulation: Welche Regler verändern die Feldliniendichte, welche vor allem die gespeicherte Ladung?",
+            "hint": "Ändere jeweils nur einen Regler und notiere E und Q in getrennten Spalten."
+          },
+          {
+            "title": "9. Elementarladung",
+            "prompt": "Erkläre, wie der Millikan-Versuch zeigt, dass freie Ladungen nur als Vielfache von e auftreten.",
+            "hint": "Unterscheide die Streuung einzelner Messwerte von den Abständen der Messwertgruppen."
+          },
+          {
+            "title": "10. Teilchenbahnen",
+            "prompt": "Erkläre, warum ein Elektron im homogenen elektrischen Querfeld eine Parabelbahn beschreibt.",
+            "hint": "Schreibe die Bewegungsgesetze in x und y getrennt. Eliminiere dann die gemeinsame Zeit."
+          },
+          {
+            "title": "11. Feldvergleich",
+            "prompt": "Vergleiche elektrisches Feld und Gravitationsfeld mit mindestens drei Gemeinsamkeiten und zwei Unterschieden.",
+            "hint": "Vergleiche zuerst Quelle, Probekörper und Abstandsabhängigkeit. Prüfe danach die möglichen Kraftrichtungen."
+          }
+        ]
       }
       </script>
     </div>
