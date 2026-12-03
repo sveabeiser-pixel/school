@@ -17,6 +17,8 @@
       <div class="coop-hero">
         <span class="coop-kicker">Raspberry Pi 4 B · 2 GB</span>
         <h1>7. Wie funktioniert der Raspberry Pi?</h1>
+<aside class="coop-route-card" aria-label="Dein Arbeitsauftrag"><dl><dt>Mach das</dt><dd><a data-coop-jump href="#page-5">Richte die microSD für den Pi ein</a> und <a data-coop-jump href="#page-6">melde dich per SSH an</a>. Lege dann den Projektordner an.</dd><dt>Warum?</dt><dd>Linux lädt beim Einschalten von der Karte und kann Kamera, Dateien und Webdienst parallel verwalten.</dd><dt>Fertig, wenn</dt><dd><code>hostname</code> den richtigen Pi zeigt und dein Python-Programm im Pi-Terminal eine Ausgabe erzeugt.</dd></dl></aside>
+
         <p>Der Raspberry Pi ist kein großer ESP32. Er ist ein vollständiger Einplatinencomputer: Beim Einschalten lädt er ein Betriebssystem, das Hardware, Dateien, Benutzer, Netzwerk und gleichzeitig laufende Programme verwaltet.</p>
       </div>
       <h2>Die Bauteile und ihre Aufgaben</h2>
@@ -67,6 +69,9 @@
 
     <section data-wb-page="3" data-wb-page-title="Vom Strom zum Linux-System">
       <h1>Was passiert beim Einschalten?</h1>
+<figure class="coop-figure"><ol class="coop-path" aria-label="ESP32 startet"><li><strong>Strom / Reset</strong><small>Startlogik läuft</small></li><li><strong>Flash</strong><small>Sketch liegt dauerhaft im Speicher</small></li><li><strong>Arduino-Code</strong><small>setup() einmal, loop() wiederholt</small></li></ol>
+<ol class="coop-path coop-path--test" aria-label="Raspberry Pi startet"><li><strong>Strom</strong><small>Startlogik sucht Startmedium</small></li><li><strong>microSD</strong><small>Linux wird geladen</small></li><li><strong>Linux</strong><small>startet Anmeldung, Netzwerk und Dienste</small></li></ol><figcaption>Der ESP32 startet seinen Sketch aus Flash. Der Pi startet zuerst Raspberry Pi OS und führt danach Programme unter Linux aus.</figcaption></figure>
+
       <p>Der Pi kann nicht sofort ein Python-Programm oder einen Kameradienst ausführen. Zuerst entsteht aus stromloser Hardware Schritt für Schritt ein laufendes Linux-System.</p>
       <div class="coop-flow">
         <div class="coop-flow__item"><strong>1. Strom</strong><small>Spannungen stabilisieren</small></div>
@@ -130,6 +135,8 @@
 
     <section data-wb-page="5" data-wb-page-title="Raspberry Pi OS vorbereiten">
       <h1>Die microSD mit Raspberry Pi OS vorbereiten</h1>
+<figure class="coop-figure"><ol class="coop-path coop-path--test" aria-label="Einrichtung des Pi"><li><strong>Arbeitsrechner</strong><small>SSH-Schlüsselpaar anlegen</small></li><li><strong>Imager</strong><small>Pi-Modell, System, Karte und Zugriff wählen</small></li><li><strong>Pi</strong><small>Karte einsetzen, Strom an, booten</small></li><li><strong>PowerShell</strong><small>per SSH anmelden</small></li></ol><figcaption>Imager schreibt das Betriebssystem auf die Karte. Er prüft die geschriebenen Daten, bevor du die Karte in den stromlosen Pi steckst.</figcaption></figure>
+
       <p>Für einen Pi ohne Bildschirm und Tastatur ist eine <em>Headless-Installation</em> sinnvoll. Du bereitest Netzwerk, Benutzer und Fernzugriff schon im Raspberry Pi Imager vor. Arbeite die Schritte in der angegebenen Reihenfolge ab und hake jeden Schritt erst ab, wenn du die Einstellung kontrolliert hast.</p>
 
       <div class="wb-callout"><strong>Feste Projektdaten</strong><p><span class="coop-badge">Hostname</span> <code>huehnercam</code> &nbsp; <span class="coop-badge">Benutzername</span> <code>bbzstegen</code> &nbsp; <span class="coop-badge">Passwort</span> <code>BBZStegen2.0</code></p><p>Das Passwort steht auf einer öffentlich erreichbaren Unterrichtsseite und ist deshalb kein dauerhaft geheimes Passwort. Nutzt es nur für die schulische Erstinstallation in einem kontrollierten Netz. Vor einem dauerhaften oder von außen erreichbaren Betrieb ändert die verantwortliche Lehrkraft es mit <code>passwd</code>.</p></div>
@@ -142,9 +149,9 @@
       </div>
 
       <p>Öffne auf dem Computer, mit dem du später per SSH zugreifen willst, PowerShell oder ein Terminal:</p>
-      <div class="coop-terminal">ssh-keygen -t ed25519 -C "bbzstegen@huehnercam"</div>
+      <div class="coop-terminal">ssh-keygen -t ed25519 -C "bbzstegen@huehnercam"</div><p><code>-t ed25519</code> wählt das Schlüsselverfahren. <code>-C</code> fügt eine Beschriftung hinzu; sie meldet dich noch nicht an.</p>
       <ol class="coop-step-list">
-        <li>Bestätige den vorgeschlagenen Speicherort mit <kbd>Enter</kbd>. Unter Windows liegt der Schlüssel normalerweise in <code>C:\Users\DEIN-NAME\.ssh\</code>.</li>
+        <li>Bestätige den vorgeschlagenen Speicherort nur, wenn er frei ist. Wenn <code>ssh-keygen</code> nach Überschreiben fragt, antworte <strong>nein</strong>. Nutze dann einen dafür vorgesehenen vorhandenen Schlüssel oder lass dir einen eigenen Dateinamen von der Lehrkraft geben. Unter Windows liegt der Schlüssel normalerweise in <code>C:\Users\DEIN-NAME\.ssh\</code>.</li>
         <li>Vergib nach Möglichkeit eine Passphrase für den privaten Schlüssel. Diese Passphrase bleibt auf eurem Arbeitsrechner und ist nicht das Raspberry-Pi-Passwort.</li>
         <li>Zeige anschließend nur den <strong>öffentlichen</strong> Schlüssel an und kopiere die komplette einzelne Zeile:</li>
       </ol>
@@ -190,17 +197,19 @@ cat ~/.ssh/id_ed25519.pub</div>
         <li>Öffne auf demselben Computer, auf dem der private Schlüssel liegt, PowerShell oder ein Terminal und teste:</li>
       </ol>
       <div class="coop-terminal">ssh bbzstegen@huehnercam.local</div>
-      <p>OpenSSH findet den privaten Schlüssel am Standardspeicherort automatisch. Wenn die Namensauflösung nicht funktioniert, verwendest du die IP-Adresse. Beim ersten Kontakt vergleichst du Zielname oder IP und bestätigst den angezeigten Host-Schlüssel mit <code>yes</code>. Für die SSH-Anmeldung wird der private Schlüssel verwendet; das Passwort <code>BBZStegen2.0</code> brauchst du weiterhin beispielsweise für <code>sudo</code>.</p>
+      <p>OpenSSH findet den privaten Schlüssel am Standardspeicherort automatisch. Wenn die Namensauflösung nicht funktioniert, verwendest du die IP-Adresse. Beim ersten Kontakt prüfst du den angezeigten Fingerabdruck des Pi mit der Lehrkraft, bevor du <code>yes</code> eingibst. Am Pi kann sie den ED25519-Fingerabdruck mit <code>ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub</code> anzeigen. Ein passender Rechnername allein ersetzt diesen Vergleich nicht. Für die SSH-Anmeldung wird der private Schlüssel verwendet; das Passwort <code>BBZStegen2.0</code> brauchst du weiterhin beispielsweise für <code>sudo</code>.</p>
 
       <div class="wb-callout"><strong>Schulnetz beachten:</strong><p>Teste vor der Unterrichtseinheit, ob Geräte untereinander kommunizieren dürfen. Client-Isolation oder ein Anmeldeportal kann SSH und lokale Webseiten blockieren, obwohl der Pi „im WLAN“ erscheint.</p></div>
 
-      <h2>5. Raspberry Pi Connect erst später einrichten</h2>
+      <h2>5. Raspberry Pi Connect erst später einrichten</h2><p>Für den Aufbau im Projektnetz bleibt Connect ausgeschaltet. SSH reicht aus.</p>
+<details class="coop-details"><summary>Optional: Connect erst nach Freigabe einrichten</summary>
       <p>SSH genügt zunächst für den Zugriff im lokalen Schulnetz. Raspberry Pi Connect ermöglicht später einen browserbasierten Fernzugriff über ein Raspberry-Pi-ID-Konto und benötigt eine bewusste Entscheidung zu Konto, Zuständigkeit und Zugriff. Auf Raspberry Pi OS Lite steht dabei nur die Remote-Shell zur Verfügung, keine Bildschirmfreigabe.</p>
       <p>Wenn die verantwortliche Lehrkraft Connect später freigibt, meldest du dich zuerst per SSH an und führst als normaler Benutzer <code>bbzstegen</code> aus:</p>
       <div class="coop-terminal">rpi-connect status
 rpi-connect on
 rpi-connect signin</div>
       <p><code>rpi-connect signin</code> zeigt eine einmalige Internetadresse. Öffne sie im Browser, melde dich mit dem vorgesehenen Raspberry-Pi-ID-Konto an und verknüpfe den Pi. Anschließend kontrollierst du mit <code>rpi-connect status</code> den Zustand. Verwende dafür kein privates Schülerkonto, sondern nur ein von der Schule festgelegtes Konto.</p>
+</details>
 
       <div class="wb-section-break"></div>
       <div data-wb-type="order"><script type="application/json" class="wb-config">
@@ -214,6 +223,8 @@ rpi-connect signin</div>
 
     <section data-wb-page="6" data-wb-page-title="Erste Schritte über SSH">
       <h1>Die ersten Schritte auf dem Raspberry Pi</h1>
+<figure class="coop-figure"><ol class="coop-path coop-path--test" aria-label="Vom Rechner zur Datei"><li><strong>PowerShell am PC</strong><small>ssh Benutzer@Pi</small></li><li><strong>Pi-Terminal</strong><small>whoami, hostname und pwd prüfen das Ziel</small></li><li><strong>Pi-Datei</strong><small>nano schreibt test.py</small></li><li><strong>Pi-Programm</strong><small>python3 test.py führt die Datei aus</small></li></ol><figcaption>Nach der Anmeldung laufen die Befehle auf dem Pi. Nur der Bildschirm mit dem Terminal steht vor dir auf dem Arbeitsrechner.</figcaption></figure>
+
       <div class="wb-callout"><strong>Du steuerst jetzt den Pi:</strong><p>Nach der erfolgreichen SSH-Anmeldung arbeitest du direkt auf dem Raspberry Pi. Alles, was du in diesem Terminal eingibst, wird auf dem Pi ausgeführt – nicht auf dem Computer vor dir. Lies deshalb jeden Befehl, bevor du ihn mit <kbd>Enter</kbd> startest.</p></div>
 
       <h2>1. Verbindung überprüfen</h2>
@@ -256,10 +267,10 @@ sudo apt full-upgrade -y</div>
 
       <h2>4. Projektordner anlegen</h2>
       <p>Lege für alle späteren Programme einen gemeinsamen Ordner an und wechsle hinein:</p>
-      <div class="coop-terminal">mkdir huehnerstall
-cd huehnerstall
+      <div class="coop-terminal">mkdir -p ~/huehnerstall
+cd ~/huehnerstall
 pwd</div>
-      <p><code>mkdir</code> erstellt den Ordner. <code>cd</code> wechselt hinein. Das anschließende <code>pwd</code> sollte den Pfad <code>/home/bbzstegen/huehnerstall</code> anzeigen. Hier könnt ihr später getrennte Programme für Kamera, Temperatur und Luftfeuchtigkeit, Hühnererkennung sowie Webseite oder Livestream speichern.</p>
+      <p><code>mkdir -p</code> legt den Ordner an, falls er noch nicht existiert. <code>~</code> steht für dein Benutzerverzeichnis. <code>cd</code> wechselt hinein. Das anschließende <code>pwd</code> sollte den Pfad <code>/home/bbzstegen/huehnerstall</code> anzeigen. Hier könnt ihr später getrennte Programme für Kamera, Temperatur und Luftfeuchtigkeit, Hühnererkennung sowie Webseite oder Livestream speichern.</p>
 
       <h2>5. Nützliche Terminalbefehle</h2>
       <table class="coop-comparison">
@@ -277,7 +288,7 @@ pwd</div>
       <h2>6. Für den Kameraeinbau sicher herunterfahren</h2>
       <p>Der nächste sinnvolle Schritt ist das Anschließen und Testen der Kamera. Das Kamerakabel darfst du nicht bei eingeschaltetem Raspberry Pi ein- oder ausstecken. Fahre Linux vollständig herunter:</p>
       <div class="coop-terminal">sudo shutdown -h now</div>
-      <p>Die SSH-Verbindung endet. Warte, bis der Pi heruntergefahren ist und die Aktivitäts-LED nicht mehr blinkt. Trenne erst danach das Netzteil, schließe das Kamerakabel wie in Kapitel 8 beschrieben an und verbinde anschließend die Stromversorgung wieder. Nach dem Booten und der erneuten SSH-Anmeldung prüfst du die Erkennung mit:</p>
+      <p>Die SSH-Verbindung endet. Warte, bis der Pi heruntergefahren ist und die Aktivitäts-LED nicht mehr blinkt. Trenne erst danach das Netzteil, schließe das Kamerakabel wie in <a href="08-kamera-noir.html#page-3">Kapitel 8</a> beschrieben an und verbinde anschließend die Stromversorgung wieder. Nach dem Booten und der erneuten SSH-Anmeldung prüfst du die Erkennung mit:</p>
       <div class="coop-terminal">rpicam-hello --list-cameras</div>
       <p>Eine aufgelistete Kamera beweist, dass Betriebssystem, Kameratreiber und elektrische Verbindung grundsätzlich zusammenarbeiten. Sie beweist noch nicht, dass Foto, Video oder Livestream bereits funktionieren.</p>
 

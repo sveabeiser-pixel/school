@@ -17,6 +17,10 @@
         <h1>1. Vom Hühnerstall zum technischen System</h1>
         <p class="wb-muted">Einstieg: Ein Messwert auf einer Webseite entsteht nicht an einem einzigen Gerät.</p>
       </div>
+
+<aside class="coop-route-card" aria-label="Dein Arbeitsauftrag"><dl><dt>Mach das</dt><dd>Lies in der Grafik die Aufgabe deiner Gruppe ab. Skizziere im Heft den Übergang, an dem ihr zusammenarbeitet.</dd><dt>Warum?</dt><dd>Ihr könnt beide Wege getrennt testen und verbindet sie erst am gemeinsamen Pi.</dd><dt>Fertig, wenn</dt><dd>du erklären kannst, wo Zahlen und Bilder entstehen und in welchem Programm sie ankommen.</dd></dl></aside>
+<figure class="coop-figure"><ol class="coop-path" aria-label="Messdaten im Projektnetz"><li><strong>DHT11 + LDR</strong><small>Temperatur, Feuchte, Lichtsignal</small></li><li><strong>ESP32 · Gruppe A</strong><small>liest Sensoren, sendet Messwerte</small></li><li><strong>Pi · Gruppe B</strong><small>empfängt sie per WLAN und speichert CSV</small></li><li><strong>Anzeige</strong><small>Browser liest den letzten Wert</small></li></ol>
+<ol class="coop-path coop-path--video" aria-label="Video"><li><strong>NoIR-Kamera</strong><small>nimmt Bilder auf</small></li><li><strong>Pi · Gruppe B</strong><small>erhält Bilder über CSI</small></li><li><strong>Verteilung</strong><small>erst lokal; Twitch nur nach Freigabe</small></li><li><strong>Anzeige</strong><small>Browser zeigt das Video getrennt</small></li></ol><figcaption>Oben: Zahlen. Unten: Bilder. Der Raspberry Pi verarbeitet beide, aber in getrennten Programmen.</figcaption></figure>
       <h2>Die Situation</h2>
       <p>Die Schule möchte beobachten, ob sich Temperatur, Luftfeuchtigkeit und Helligkeit im Stall verändern. Gleichzeitig soll eine Kamera Bilder liefern. Das System muss also messen, rechnen, übertragen und anzeigen.</p>
       <div class="wb-soft-callout">
@@ -35,13 +39,8 @@
         <div class="coop-card"><span class="coop-card__icon">📡</span><strong>ESP32</strong><p>Ein kleines eingebettetes Programm, 3,3-V-GPIO, ADC, WLAN und Bluetooth – ideal als Sensorknoten.</p></div>
         <div class="coop-card"><span class="coop-card__icon">🐧</span><strong>Raspberry Pi</strong><p>Linux, Prozesse, Dateien, Benutzer, Kamera- und Netzwerkdienste – ideal für Video und Integration.</p></div>
       </div>
-      <div class="coop-flow" aria-label="Datenweg des Gesamtsystems">
-        <div class="coop-flow__item"><strong>Stall</strong><small>Licht, Temperatur, Bild</small></div>
-        <div class="coop-flow__item"><strong>Sensoren</strong><small>Signale erzeugen</small></div>
-        <div class="coop-flow__item"><strong>ESP32 + Pi</strong><small>verarbeiten</small></div>
-        <div class="coop-flow__item"><strong>Netzwerk</strong><small>übertragen</small></div>
-        <div class="coop-flow__item"><strong>Homepage</strong><small>verständlich anzeigen</small></div>
-      </div>
+
+
       <div class="wb-section-break"></div>
       <div data-wb-type="mcq"><script type="application/json" class="wb-config">{"id":"system_architecture_mcq","title":"Check: Welches Gerät passt?","hint":"Begründe deine Wahl mit der typischen Aufgabe des Geräts.","questions":[{"text":"Warum ist der ESP32 für die zyklische Sensorabfrage geeignet?","choices":[{"id":"a","label":"Er führt ein vollständiges Desktop-Betriebssystem mit vielen Programmen aus."},{"id":"b","label":"Er ist für direkte Ein-/Ausgaben und wiederholte Steuerungsaufgaben ausgelegt."},{"id":"c","label":"Er ersetzt automatisch einen Streamingdienst im Internet."}],"correct":["b"],"explain":"Der ESP32 ist ein Mikrocontroller. Seine Stärke liegt in direkter Hardwareanbindung, geringer Leistungsaufnahme und wiederholten Abläufen."}]}</script></div>
     </section>
@@ -57,20 +56,18 @@
       </ul>
       <h2>Datenschutz als Systementscheidung</h2>
       <p>Datenschutz beginnt bei der Montage: Die Kamera wird so ausgerichtet, dass möglichst nur der Hühnerbereich sichtbar ist. Audio bleibt deaktiviert. Außerdem werden Zugriff, Speicherort und Löschfrist vor der Installation geklärt.</p>
-      <div class="wb-callout"><strong>Merke:</strong><p>Technische Sicherheit schützt Hardware und Menschen. Datenschutz schützt Menschen vor unnötiger Erfassung und Veröffentlichung. Beides muss in der Planung berücksichtigt werden.</p></div>
+      <div class="wb-callout"><strong>Vor dem Aufbau:</strong><p>Technische Sicherheit schützt Hardware und Menschen. Datenschutz schützt Menschen vor unnötiger Erfassung und Veröffentlichung. Beides muss in der Planung berücksichtigt werden.</p></div>
       <div class="wb-section-break"></div>
-      <div data-wb-type="categorize"><script type="application/json" class="wb-config">{"id":"system_safety_categories","title":"Sortiere die Maßnahmen","hint":"Ordne jede Maßnahme dem passenden Bereich zu.","categories":[{"id":"hardware","title":"Hardware-/Betriebssicherheit"},{"id":"privacy","title":"Datenschutz"},{"id":"both","title":"Beides berücksichtigen"}],"items":[{"label":"Keine Netzspannung im Schüleraufbau","category":"hardware"},{"label":"Kamera auf den Hühnerbereich ausrichten","category":"privacy"},{"label":"Zugriffsrechte vor dem Betrieb festlegen","category":"privacy"},{"label":"Konkrete Versorgungsspannung des Sensors prüfen","category":"both"}]}</script></div>
+      <div data-wb-type="categorize"><script type="application/json" class="wb-config">{"id":"system_safety_categories","title":"Sortiere die Maßnahmen","hint":"Ordne jede Maßnahme dem passenden Bereich zu.","categories":[{"id":"hardware","title":"Hardware-/Betriebssicherheit"},{"id":"privacy","title":"Datenschutz"},{"id":"both","title":"Beides berücksichtigen"}],"items":[{"label":"Keine Netzspannung im Schüleraufbau","category":"hardware"},{"label":"Kamera auf den Hühnerbereich ausrichten","category":"privacy"},{"label":"Zugriffsrechte vor dem Betrieb festlegen","category":"privacy"},{"label":"Kamera geschützt montieren und so ausrichten, dass keine Personen im Bild sind","category":"both"}]}</script></div>
     </section>
 
     <section data-wb-page="3" data-wb-page-title="Datenweg">
       <h1>Der Datenweg</h1>
-      <p>Das folgende Modell trennt die reale Messung von der technischen Übertragung:</p>
-      <div class="wb-soft-callout">
-        <p><strong>KY-015 / KY-018</strong> → elektrische Signale → <strong>ESP32</strong> → WLAN → <strong>lokale Webseite</strong></p>
-        <p><strong>Kamera</strong> → Bilddaten → <strong>Raspberry Pi</strong> → Videodaten → <strong>freigegebene Darstellung</strong></p>
-      </div>
+
+<figure class="coop-figure"><ol class="coop-path coop-path--test" aria-label="Gemeinsamer Test"><li><strong>A: Sensor testen</strong><small>Zahl im seriellen Monitor</small></li><li><strong>B: Pi testen</strong><small>Testwert kommt in der CSV an</small></li><li><strong>Gemeinsam senden</strong><small>ESP32 erhält HTTP 201</small></li><li><strong>Vergleichen</strong><small>gleicher Wert in CSV und Browser</small></li></ol><figcaption>Von links nach rechts prüfst du jeden Übergang. Der Testwert aus Windows ersetzt beim ersten Pi-Test den ESP32.</figcaption></figure>
+
       <h2>Gemeinsame Schnittstelle</h2>
-      <p>Die Gruppen müssen später nicht denselben Rechner verwenden. Sie müssen aber festlegen, welche Informationen übergeben werden: Messwert, Einheit, Zeitstempel, Status und mögliche Fehlermeldung.</p>
+      <p>Eine <strong>Schnittstelle</strong> ist die vereinbarte Übergabestelle. Gruppe B nennt Gruppe A die Pi-Adresse, den Port und den Pfad. Beide verwenden dieselben Feldnamen und Einheiten. Was genau in die Anfrage kommt, steht in <a href="06-netzwerk-http.html#page-7">Kapitel 6</a>.</p>
       <div class="wb-section-break"></div>
       <div data-p2 class="p2" data-p2-title="Gerät und typische Aufgabe" data-p2-hint="Ordne die technischen Rollen zu.">
         <div class="p2-hint">Ziehe ein linkes Teil auf die passende Beschreibung.</div>
@@ -80,7 +77,7 @@
           <div class="p2-piece p2-left" data-side="L" data-pair="3">Webseite</div>
           <div class="p2-piece p2-left" data-side="L" data-pair="4">Arduino Uno</div>
         </div></div><div><div class="p2-col-title">Aufgabe</div><div class="p2-bank" data-right-bank>
-          <div class="p2-piece p2-right" data-side="R" data-pair="1">Sensorwerte lesen und kleinen Dienst anbieten</div>
+          <div class="p2-piece p2-right" data-side="R" data-pair="1">Sensorwerte lesen und an den Pi senden</div>
           <div class="p2-piece p2-right" data-side="R" data-pair="2">Kamera, Linux-Prozesse und Videodateien verwalten</div>
           <div class="p2-piece p2-right" data-side="R" data-pair="3">Informationen für Menschen darstellen</div>
           <div class="p2-piece p2-right" data-side="R" data-pair="4">Einfaches Mikrocontroller-Board ohne eingebautes WLAN</div>
@@ -95,7 +92,7 @@
       <h2>Was passiert, wenn …?</h2>
       <p>Die Kamera funktioniert lokal, aber die Homepage zeigt kein Bild. Begründe, an welcher Stelle der Kette du zuerst prüfst und warum.</p>
       <div class="wb-section-break"></div>
-      <div data-wb-type="essay"><script type="application/json" class="wb-config">{"id":"system_transfer_essay","title":"Begründe deinen Diagnoseweg","hint":"Antworte in 4–8 Sätzen. Verwende mindestens die Begriffe lokaler Test, Netzwerk, Zugriff und Datenweg.","fields":[{"label":"Deine Begründung","key":"answer","kind":"textarea","placeholder":"Ich prüfe zuerst ..."}]}</script></div>
+      <div data-wb-type="essay"><script type="application/json" class="wb-config">{"id":"system_transfer_essay","title":"Begründe deinen Diagnoseweg","hint":"Antworte in 4–8 Sätzen. Verwende mindestens die Begriffe lokaler Test, Netzwerk, Zugriff und Datenweg.","fields":[{"label":"Deine Begründung","key":"answer","kind":"textarea","prompt":"Die Kamera funktioniert lokal, aber die Homepage zeigt kein Bild. Welchen Übergang prüfst du zuerst? Begründe deinen nächsten Schritt.","placeholder":"Schreibe hier …"}]}</script></div>
       <div class="wb-callout"><strong>Jetzt hast du das gelernt:</strong><p>Das Smart-Chicken-Coop-System besteht aus mehreren Teilsystemen. Eine gute technische Lösung beschreibt den Datenweg, prüft die Sicherheit vor dem Betrieb und minimiert unnötige Bild- und Netzwerkdaten.</p></div>
       <h2>Quellen &amp; Weiterforschen</h2>
       <ul><li><a href="https://docs.espressif.com/projects/arduino-esp32/en/latest/" target="_blank" rel="noopener">Espressif: Arduino-ESP32-Dokumentation</a></li><li><a href="https://www.raspberrypi.com/documentation/computers/camera_software.html" target="_blank" rel="noopener">Raspberry Pi: Camera software</a></li><li><a href="https://www.bfdi.bund.de/DE/Buerger/Inhalte/Allgemein/Datenschutz/Videoueberwachung.html" target="_blank" rel="noopener">BfDI: Videoüberwachung und Datenschutz</a></li></ul>

@@ -37,6 +37,8 @@
 
     <section data-wb-page="1" data-wb-page-title="Was ist der ESP32?">
       <h1>2. Der ESP32 konkret vorgestellt</h1>
+<aside class="coop-route-card" aria-label="Dein Arbeitsauftrag"><dl><dt>Mach das</dt><dd><a data-coop-jump href="#page-5">Projektpins merken</a> → <a data-coop-jump href="#page-6">Arduino IDE vorbereiten</a> → <a data-coop-jump href="#page-7">Testsketch hochladen</a>.</dd><dt>Warum?</dt><dd>Mit einem Test ohne Sensor weißt du, ob USB, Boardauswahl und Upload stimmen.</dd><dt>Fertig, wenn</dt><dd>der serielle Monitor bei 115200 Baud regelmäßig „ESP32 laeuft“ anzeigt.</dd></dl></aside>
+
       <p class="wb-muted">In diesem Kapitel lernst du das konkrete Entwicklungsboard kennen, das als Mess- und Netzwerkzentrale des Hühnerstalls arbeitet.</p>
 
       <h2>Unser Bezugspunkt: ESP32-DevKitC V4</h2>
@@ -196,7 +198,7 @@
       <p>Bei Eingängen ist wichtig: <code>INPUT</code> allein kann einen undefinierten Pegel liefern, wenn nichts angeschlossen ist. Mit <code>INPUT_PULLUP</code> oder <code>INPUT_PULLDOWN</code> nutzt du interne Widerstände. An GPIO34 bis GPIO39 stehen diese internen Widerstände nicht zur Verfügung.</p>
 
       <h2>Analoge Messwerte</h2>
-      <p>Der klassische ESP32 besitzt zwei 12-Bit-ADCs. Ein 12-Bit-Wert reicht theoretisch von 0 bis 4095. Für eine grobe Umrechnung bei 3,3 V kannst du rechnen:</p>
+      <p>Der klassische ESP32 besitzt zwei 12-Bit-ADCs. Ein 12-Bit-Wert reicht theoretisch von 0 bis 4095. Nur in einem idealisierten Modell, in dem der ADC den Bereich von 0 bis 3,3 V vollständig und linear abbildet, gilt:</p>
       <p class="formula">U [V] ≈ 3,3 · analogRead(pin) / 4095</p>
       <p>In der Praxis sind ESP32-ADC-Werte verrauscht und nicht perfekt linear. Für den LDR im Hühnerstall ist das meistens beherrschbar, weil du keine Laborpräzision brauchst. Trotzdem solltest du mehrere Messwerte mitteln und bei stark schwankenden Signalen einen kleinen Kondensator am Eingang prüfen.</p>
 
@@ -231,6 +233,8 @@
 
     <section data-wb-page="5" data-wb-page-title="Projektpins und Sicherung">
       <h1>Unsere Projektpins</h1>
+<figure class="coop-figure"><ol class="coop-path coop-path--test" aria-label="Späterer Sensorweg"><li><strong>KY-015</strong><small>digitales Signal an GPIO4</small></li><li><strong>KY-018</strong><small>Analogsignal an GPIO34</small></li><li><strong>ESP32</strong><small>liest beide; 3V3 und gemeinsame Masse</small></li></ol><figcaption>Die Pin-Nummer im Sketch muss mit der Beschriftung am Board übereinstimmen.</figcaption></figure>
+
       <p>Für den Hühnerstall verwenden wir zunächst eine einfache und nachvollziehbare Auswahl. Die konkrete Verdrahtung wird vor dem Aufbau mit dem tatsächlichen Board verglichen.</p>
       <table class="pin-table">
         <thead><tr><th>Aufgabe</th><th>Vorgeschlagener Pin</th><th>Warum?</th></tr></thead>
@@ -260,6 +264,8 @@
 
     <section data-wb-page="6" data-wb-page-title="Arduino IDE vorbereiten">
       <h1>Arduino IDE für den ESP32 vorbereiten</h1>
+<figure class="coop-figure"><ol class="coop-path coop-path--test" aria-label="IDE vorbereiten"><li><strong>Voreinstellungen</strong><small>stabile Espressif-URL eintragen</small></li><li><strong>Boardverwalter</strong><small>esp32 by Espressif Systems installieren</small></li><li><strong>Werkzeuge</strong><small>passendes Board und USB-Port wählen</small></li></ol><figcaption>Erst das Boardpaket installieren, dann kannst du passend zum angeschlossenen Board kompilieren.</figcaption></figure>
+
       <p>Die Arduino IDE kann klassische Arduino-Boards direkt programmieren. Für den ESP32 musst du zuerst das Boardpaket von Espressif nachinstallieren. Dieses Paket bringt die Boarddefinitionen, Compiler-Werkzeuge und Upload-Einstellungen mit.</p>
       <div class="wb-callout"><strong>Wichtig zur URL:</strong><p>In älteren Anleitungen steht oft <code>https://dl.espressif.com/dl/package_esp32_index.json</code>. Die aktuelle stabile URL in der offiziellen Espressif-Dokumentation lautet <code>https://espressif.github.io/arduino-esp32/package_esp32_index.json</code>.</p></div>
 
@@ -301,7 +307,19 @@
       <h1>Wie du den ESP32 steuerst</h1>
       <p>Du steuerst den ESP32, indem du ein Programm schreibst, es kompilierst und per USB in den Flash-Speicher des Boards hochlädst. Danach läuft das Programm eigenständig auf dem Mikrocontroller. Die Arduino IDE übernimmt dabei drei Aufgaben: Code prüfen, Maschinencode erzeugen und den Upload starten.</p>
 
-      <h2>Das Grundmodell eines Arduino-Programms</h2>
+      <h2>Erster Test: Lebenszeichen ohne Sensor</h2>
+      <p>Schließe nur das Board per USB-Datenkabel an. Kopiere den Sketch, wähle den richtigen Port und klicke auf „Hochladen“. Öffne den seriellen Monitor und stelle <strong>115200 Baud</strong> ein.</p>
+      <pre><code>void setup() {
+  Serial.begin(115200);
+}
+
+void loop() {
+  Serial.println("ESP32 laeuft");
+  delay(1000);
+}</code></pre>
+      <p><code>Serial.begin</code> stellt das Übertragungstempo ein. <code>Serial.println</code> schreibt eine Zeile in den Monitor. <code>delay(1000)</code> wartet 1000 ms, also etwa eine Sekunde.</p>
+<figure class="coop-figure"><ol class="coop-path coop-path--test" aria-label="Vom Code zur Ausgabe"><li><strong>Schulrechner</strong><small>IDE übersetzt den Sketch</small></li><li><strong>USB</strong><small>überträgt ihn in den Flash-Speicher</small></li><li><strong>ESP32</strong><small>setup einmal, loop wiederholt</small></li><li><strong>Monitor</strong><small>zeigt die Ausgaben von Serial</small></li></ol><figcaption>Nach dem Upload läuft der Sketch auf dem ESP32. Die IDE muss dafür nicht geöffnet bleiben; das Board braucht weiterhin Strom.</figcaption></figure>
+<h2>Optional: Digitalen Ausgang im Blinkbeispiel verstehen</h2><p>Der folgende Code ist zum Lesen. Ob eine eingebaute LED blinkt, hängt vom Board ab. Stecke für deinen ersten Test nichts an GPIO2.</p>
       <pre><code>void setup() {
   Serial.begin(115200);
   pinMode(2, OUTPUT);
@@ -369,7 +387,7 @@ void loop() {
     </section>
 
     <section data-wb-page="8" data-wb-page-title="UART, I2C und SPI">
-      <h1>Schnittstellen: Wie der ESP32 mit Modulen spricht</h1>
+      <h1>Schnittstellen: Wie der ESP32 mit Modulen spricht</h1><p><strong>Vertiefung:</strong> Für den ersten Sensortest genügen USB und die GPIOs aus der Projektseite. UART, I²C und SPI sind ein Nachschlagewerk für weitere Module.</p>
       <p>GPIOs können mehr als HIGH und LOW. Viele Sensoren, Displays und Funkmodule sprechen über standardisierte Schnittstellen. Für den Hühnerstall brauchst du vor allem das Prinzip: Jede Schnittstelle hat typische Leitungen, typische Pins und typische Fehlerquellen.</p>
 
       <h2>UART / Serial</h2>
@@ -419,7 +437,7 @@ void loop() {
     </section>
 
     <section data-wb-page="9" data-wb-page-title="Touch, Interrupts, Sleep und Boardwahl">
-      <h1>Spezialfunktionen und Board-Auswahl</h1>
+      <h1>Spezialfunktionen und Board-Auswahl</h1><p><strong>Vertiefung:</strong> Touch, Interrupts und Schlafmodi brauchst du für den Aufbau der Messstation nicht.</p>
       <p>Nicht jede ESP32-Funktion brauchst du sofort. Einige sind aber gute Beispiele dafür, warum der ESP32 für technische Projekte stärker ist als ein einfacher Mikrocontroller ohne Funk und Sleep-Modi.</p>
 
       <h2>Touch Pins</h2>

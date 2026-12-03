@@ -32,6 +32,8 @@
 
     <section data-wb-page="1" data-wb-page-title="Messprinzip">
       <h1>3. Temperatur und relative Luftfeuchtigkeit</h1>
+<aside class="coop-route-card" aria-label="Dein Arbeitsauftrag"><dl><dt>Mach das</dt><dd><a data-coop-jump href="#page-2">Verdrahte den KY-015</a> und <a data-coop-jump href="#page-3">lade den Testsketch hoch</a>. Prüfe danach auch die Feuchte.</dd><dt>Warum?</dt><dd>Ein Sensortest ohne WLAN trennt Verdrahtungs- und Programmfehler von Netzwerkproblemen.</dd><dt>Fertig, wenn</dt><dd>alle zwei Sekunden plausible Werte in °C und % relativer Feuchte erscheinen.</dd></dl></aside>
+
       <p class="wb-muted">Der KY-015 liefert digitale Messwerte - aber kein vollständiges Stallklima.</p>
 
       <h2>Was wird gemessen?</h2>
@@ -68,15 +70,19 @@
       <h1>KY-015 / DHT11 an den ESP32 anschließen</h1>
       <p>Beim Joy-it X40 verwendest du den KY-015. Das ist ein fertiges DHT11-Modul mit drei Anschlüssen. Das ist einfacher als ein nackter 4-Pin-DHT11, weil die Zusatzbeschaltung auf dem Modul bereits vorbereitet ist.</p>
 
-      <h2>Verdrahtung am Joy-it NodeMCU ESP32</h2>
-      <table class="sensor-table">
+      <h2>Verdrahtung am Joy-it NodeMCU ESP32</h2><p><strong>Vor jedem Umstecken:</strong> USB bzw. Versorgung abziehen. Lies am Sensor die Anschlüsse ab. Die Zeichnung zeigt, welche Anschlüsse zusammengehören, nicht ihre Lage auf der Platine.</p>
+<figure class="coop-figure"><img src="bilder/ky015-verdrahtung.svg" width="510" height="246" alt="KY-015: Plus an 3V3, S an GPIO4, Minus an GND des ESP32."><figcaption>Drei Leitungen: Versorgung, Daten und gemeinsame Masse.</figcaption></figure>
+
+
+<details class="coop-details"><summary>Warum genau diese drei Leitungen?</summary><table class="sensor-table">
         <thead><tr><th>KY-015 / DHT11-Modul</th><th>ESP32</th><th>Begründung</th></tr></thead>
         <tbody>
           <tr><td>S / Signal</td><td>GPIO 4</td><td>Datenleitung; im Programm steht später dieselbe Pin-Nummer.</td></tr>
           <tr><td>+ / VCC</td><td>3V3</td><td>Das Modul wird mit 3,3 V betrieben, damit auch das Datensignal ESP32-tauglich bleibt.</td></tr>
           <tr><td>- / GND</td><td>GND</td><td>Gemeinsame Masse ist nötig, damit Signalpegel eindeutig sind.</td></tr>
         </tbody>
-      </table>
+      </table></details>
+
       <p>GPIO 4 ist nicht zwingend. Du kannst viele andere geeignete GPIOs verwenden. Entscheidend ist: Der Pin im Aufbau und die Pin-Nummer im Programm müssen übereinstimmen.</p>
       <div class="wb-callout"><strong>Stopp vor dem Upload:</strong><p>Betreibe das Modul am ESP32 mit 3,3 V, nicht mit 5 V. Ein 5-V-Datensignal kann einen 3,3-V-GPIO beschädigen oder zumindest unzuverlässig machen.</p></div>
 
@@ -232,7 +238,9 @@ void loop() {
       <h1>Was passiert im Programm?</h1>
       <p>Der Sketch besteht aus wenigen wichtigen Bausteinen. Wenn du diese Bausteine verstehst, kannst du später selbst entscheiden, wann der Stall zu warm oder zu feucht ist.</p>
 
-      <h2>Die wichtigsten Zeilen</h2>
+
+<figure class="coop-figure"><ol class="coop-path coop-path--test" aria-label="DHT11 auslesen"><li><strong>Beim Start</strong><small>dht.begin() richtet den Sensor ein</small></li><li><strong>Im loop</strong><small>readTemperature() und readHumidity() lesen</small></li><li><strong>Prüfen und anzeigen</strong><small>isnan() erkennt ungültige Werte; Serial zeigt das Ergebnis</small></li></ol><figcaption>Die Bibliothek übernimmt das Timing auf der Datenleitung. Das Programm filtert ungültige Werte, bevor es daraus Entscheidungen ableitet.</figcaption></figure>
+<h2>Die wichtigsten Zeilen</h2>
       <table class="sensor-table">
         <thead><tr><th>Codezeile</th><th>Bedeutung</th></tr></thead>
         <tbody>
@@ -281,7 +289,7 @@ void loop() {
     </section>
 
     <section data-wb-page="5" data-wb-page-title="Fehlerprüfung">
-      <h1>Sinnvolle Fehlerprüfung</h1>
+      <h1>Sinnvolle Fehlerprüfung</h1><p>Keine Zahl im Monitor? Prüfe zuerst Port und Baudrate. Steht dort ein DHT-Lesefehler, läuft der Sketch bereits: Prüfe dann Versorgung, Masse, Signalleitung und ob die Pin-Nummer zum Aufbau passt. Einen fehlenden Messwert ersetzt du nicht durch 0 °C.</p>
       <p>Ein Sensor liefert nicht immer einen gültigen Wert. Kabel können locker sein, der Pin kann falsch sein oder die Abfrage kann fehlschlagen. Für ein Projektprogramm prüfst du deshalb, ob die Werte gültig sind.</p>
 
       <pre><code>#include &lt;DHT.h&gt;

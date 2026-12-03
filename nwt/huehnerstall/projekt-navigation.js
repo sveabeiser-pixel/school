@@ -20,6 +20,18 @@
   const root = document.querySelector("[data-wb-book]");
   if (!root || document.querySelector(".coop-project-nav")) return;
 
+  // Links in the project route should switch the mounted Book page.
+  root.addEventListener("click", event => {
+    if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+    const link = event.target.closest("a[data-coop-jump]");
+    if (!link || !/^#page-\d+$/.test(link.hash)) return;
+    const target = document.querySelector(`.wb-page-list a[href="${link.hash}"]`);
+    if (target) {
+      event.preventDefault();
+      target.click();
+    }
+  });
+
   const nav = document.createElement("nav");
   nav.className = "coop-project-nav";
   nav.setAttribute("aria-label", "Navigation im Projekt Smart Chicken Coop");

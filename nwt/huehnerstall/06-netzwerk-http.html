@@ -36,12 +36,13 @@
 
   <section data-wb-page="1" data-wb-page-title="Netzwerk: Grundlagen">
     <h1>6. WLAN, IP-Adresse und HTTP</h1>
+<aside class="coop-route-card" aria-label="Dein Arbeitsauftrag"><dl><dt>Mach das</dt><dd>Kläre das Projektnetz. Teste den Pi erst lokal, dann mit einem fiktiven Wert von Windows. Schalte erst danach das Senden am ESP32 ein.</dd><dt>Warum?</dt><dd>So erkennst du, ob WLAN, Server oder Datenformat die Ursache eines Fehlers sind.</dd><dt>Fertig, wenn</dt><dd>der ESP32 <code>HTTP 201</code> meldet und dieselben echten Werte in CSV und Browser stehen.</dd></dl></aside>
+
     <p>Der ESP32 zeigt im seriellen Monitor „WLAN verbunden“, aber der Raspberry Pi bekommt keine Messwerte. Wo ist die Verbindung unterbrochen? Um das herauszufinden, prüfst du Funkverbindung, Adresse, Port und HTTP einzeln.</p>
-    <div class="coop-network-flow" aria-label="Datenweg: ALKS ESP32 über das Projekt-WLAN zum Raspberry Pi">
-      <div><strong>ALKS ESP32</strong><small>sendet als HTTP-Client</small></div>
-      <div><strong>Projekt-WLAN</strong><small>verbindet die Geräte über den Access Point</small></div>
-      <div><strong>Raspberry Pi</strong><small>empfängt als Flask-Server</small></div>
-    </div>
+
+<figure class="coop-figure"><ol class="coop-path" aria-label="Schreibweg"><li><strong>ESP32</strong><small>sendet JSON per POST</small></li><li><strong>Projekt-WLAN</strong><small>leitet zur IP des Pi</small></li><li><strong>Flask am Pi</strong><small>prüft und speichert in CSV</small></li></ol>
+<ol class="coop-path coop-path--test" aria-label="Leseweg"><li><strong>Browser</strong><small>fragt per GET nach dem letzten Wert</small></li><li><strong>Pi</strong><small>liest die letzte CSV-Zeile</small></li><li><strong>Browser</strong><small>zeigt die Antwort in der lokalen Anzeige</small></li></ol><figcaption>Ein Netzbeitritt ist noch kein gespeicherter Messwert. Entscheidend ist die Antwort auf den richtigen POST.</figcaption></figure>
+
     <div class="wb-soft-callout coop-network-route"><strong>Dein Weg zum ersten echten Messwert</strong>
       <ol class="coop-network-step">
         <li><a href="#page-2">Projektnetz klären</a> und <a href="#page-3">ESP32 verbinden</a>: Der serielle Monitor zeigt die IP des ESP32.</li>
@@ -52,12 +53,14 @@
       <p>Willst du zuerst verstehen, was ein POST tut? Lies <a href="#page-7">Seite 7</a> oder probiere das <a href="#page-9">API-Labor ohne Hardware</a>. Die Schlüsselübung auf <a href="#page-8">Seite 8</a> ist ein eigener Test auf dem Pi. Der erste Gerätetest läuft ohne Schreibschlüssel, nur im freigegebenen, abgeschotteten Projektnetz.</p>
     </div>
     <h2>Vier Ebenen: Vom Funksignal bis zum Messwert</h2>
-    <dl>
+
+<details class="coop-details"><summary>Zum Nachschlagen: WLAN, IP, Port und HTTP kurz erklärt</summary><dl>
       <dt><strong>WLAN: Wo melde ich mich an?</strong></dt><dd>Der Access Point stellt das Funknetz bereit. Die SSID ist sein Netzname. Der ESP32 meldet sich als Station (<code>WIFI_STA</code>) an; er eröffnet für diesen Versuch kein eigenes WLAN.</dd>
       <dt><strong>IP: Welches Gerät ist gemeint?</strong></dt><dd>Meist weist DHCP dem ESP32 und dem Pi automatisch je eine IP-Adresse zu. Auch Netzmaske und weitere Einstellungen können dabei vergeben werden. Die Adressen können sich ändern. Für den späteren HTTP-Aufruf brauchst du die <strong>Adresse des Pi im Projektnetz</strong>, nicht die eigene ESP32-Adresse.</dd>
       <dt><strong>TCP und Port: Welcher Dienst ist gemeint?</strong></dt><dd>TCP transportiert bei diesem Versuch die Daten geordnet und zuverlässig. Der Port bezeichnet einen Dienst auf dem Zielgerät. Hier hört Flask für den Test auf <code>5000</code>. Dass die IP erreichbar ist, heißt noch nicht, dass an diesem Port ein Dienst antwortet.</dd>
       <dt><strong>HTTP: Was wird angefragt?</strong></dt><dd>HTTP legt Anfrage und Antwort fest. Mit <code>GET</code> liest der Client etwa <code>/api/health</code>. Mit <code>POST</code> sendet der ESP32 Messwerte an <code>/api/messwerte</code>. Der Server antwortet mit einem Statuscode und gegebenenfalls JSON-Daten.</dd>
-    </dl>
+    </dl></details>
+
     <div class="wb-section-break"></div>
     <div data-wb-type="cloze"><script type="application/json" class="wb-config">
     {"id":"wlan_ebenen_cloze","title":"Sicherung: Netzname, Adresse und Anwendung","hint":"Setze die vier Fachbegriffe ein.","bank":["HTTP","Port","DHCP","SSID"],"segments":[{"t":"text","v":"Der Netzname heißt "},{"t":"gap","a":"SSID"},{"t":"text","v":". Die IP-Adresse kann automatisch per "},{"t":"gap","a":"DHCP"},{"t":"text","v":" vergeben werden. Der Testdienst auf dem Pi lauscht an einem bestimmten "},{"t":"gap","a":"Port"},{"t":"text","v":". Anfrage und Antwort folgen "},{"t":"gap","a":"HTTP"},{"t":"text","v":"."}]}
@@ -166,6 +169,8 @@ flask --app sensor_api run</code></pre>
 
   <section data-wb-page="5" data-wb-page-title="7–8 · Verbindung und Messwerte testen">
     <h1>Vom Windows-Test zur ersten ESP32-Messung</h1>
+<figure class="coop-figure"><ol class="coop-path coop-path--test" aria-label="Tests in Reihenfolge"><li><strong>Pi · localhost</strong><small>GET health → 200</small></li><li><strong>Windows · Pi-IP</strong><small>GET health → 200</small></li><li><strong>Windows · Testwert</strong><small>POST → 201, getrennte Test-CSV</small></li><li><strong>ESP32 · Realwert</strong><small>POST → 201, echte Mess-CSV</small></li></ol><figcaption>Lass das Flask-Terminal am Pi offen. Tippe die PowerShell-Befehle in ein zweites Windows-Fenster ohne SSH.</figcaption></figure>
+
     <h2>7. Vom Arbeitsrechner aus prüfen</h2>
     <p>Öffne PowerShell <strong>auf dem Windows-Rechner</strong>, nicht innerhalb der SSH-Sitzung. Ersetze die Beispieladresse <code>192.0.2.42</code> durch die tatsächliche Pi-IP. Einen erfolgreichen GET-Test erkennst du an HTTP <code>200</code> und der JSON-Antwort <code>status: ok</code>.</p>
     <pre class="coop-network-code"><code>$piIp = '192.0.2.42'
@@ -251,6 +256,8 @@ flask --app sensor_api run --host PI_IP</code></pre>
     <p>Ein zweiter, unabhängiger Vorgang ist das Lesen: <strong>Browser → GET <code>/api/aktuell</code> → Pi → JSON-Antwort an den Browser</strong>. <code>aktuell.json</code> ist nur ein optionaler Export. Der laufende Dienst erzeugt seine GET-Antwort aus der CSV, statt zwei Dateien parallel zu pflegen.</p>
     <div class="wb-section-break"></div>
     <h2>1. Der ESP32 wählt eine Route</h2>
+<figure class="coop-figure"><ol class="coop-path coop-path--test" aria-label="Adresse zerlegen"><li><strong><code>http://</code></strong><small>Protokoll</small></li><li><strong><code>PI_IP</code></strong><small>Adresse des Raspberry Pi</small></li><li><strong><code>:5000</code></strong><small>Port des Flask-Dienstes</small></li><li><strong><code>/api/messwerte</code></strong><small>Pfad für POST</small></li></ol><figcaption>Die IP ist das Zielgerät, der Port der Dienst und der Pfad die Aufgabe. Mit POST oder GET sagst du dem Dienst, was du tun willst.</figcaption></figure>
+
     <p>In <code>http://huehnercam.local:5000/api/messwerte</code> stehen das Protokoll <code>http</code>, der Name des Pi, der Port <code>5000</code> und der Pfad <code>/api/messwerte</code>. Verwende die tatsächliche Pi-IP, falls der lokale Name nicht aufgelöst wird. Für die Route zählt auch die <strong>HTTP-Methode</strong>: <code>GET /api/messwerte</code> ist nicht dasselbe wie <code>POST /api/messwerte</code>.</p>
     <ul>
       <li><strong>GET:</strong> Daten lesen. <code>/api/health</code> prüft, ob der Dienst antwortet; <code>/api/aktuell</code> liefert den letzten gespeicherten Messwert, sobald einer vorliegt.</li>

@@ -1,4 +1,60 @@
 /* Gemeinsame Ergänzungen für das Unterrichtsprojekt Smart Chicken Coop. */
+.wb-book:has(.coop-route-card) section[data-wb-page] { overflow-wrap: anywhere; }
+.wb-book:has(.coop-route-card) section[data-wb-page] pre { max-width: 100%; overflow-x: auto; }
+.coop-route-card {
+  margin: 1.15rem 0;
+  padding: .8rem 1rem;
+  border: 1px solid var(--wb-line);
+  border-inline-start: .3rem solid var(--wb-accent, #2d6a4f);
+  border-radius: .75rem;
+  background: var(--wb-block-bg);
+  color: var(--wb-text);
+}
+.coop-route-card dl { margin: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .45rem .8rem; }
+.coop-route-card dt { font-weight: 750; }
+.coop-route-card dd { margin: 0; }
+.coop-figure { margin: 1rem 0 1.25rem; color: var(--wb-text); }
+.coop-figure figcaption { margin-top: .55rem; font-size: .9rem; line-height: 1.45; color: var(--wb-muted); }
+.coop-figure img { display: block; max-width: 100%; height: auto; margin-inline: auto; border-radius: .75rem; }
+.coop-path {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 1.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.coop-path + .coop-path { margin-top: .7rem; }
+.coop-path li {
+  position: relative; min-width: 0; margin: 0; padding: .65rem .7rem;
+  border: 1px solid var(--wb-line); border-top: 3px solid #5b9370; border-radius: .65rem;
+  background: var(--wb-block-bg); color: var(--wb-text);
+}
+.coop-path--video li { border-top-color: #b680c9; }
+.coop-path--test li { border-top-color: #648ac0; }
+.coop-path li:not(:last-child)::after {
+  content: "→"; position: absolute; inset-inline-end: -1.11rem; top: 50%; transform: translateY(-50%);
+  font-weight: 850; color: var(--wb-text);
+}
+.coop-path li small { display: block; margin-top: .15rem; font-size: .86rem; line-height: 1.35; color: var(--wb-muted); }
+.coop-details {
+  padding: .55rem .8rem;
+  margin: .85rem 0;
+  border: 1px solid var(--wb-line);
+  border-radius: .65rem;
+}
+.coop-details summary { font-weight: 700; cursor: pointer; }
+.coop-details[open] summary { margin-bottom: .45rem; }
+@media (max-width: 660px) {
+  .coop-path { grid-auto-flow: row; grid-auto-columns: auto; gap: 1.35rem; }
+  .coop-path li:not(:last-child)::after { content: "↓"; top: auto; bottom: -1.34rem; inset-inline-end: auto; inset-inline-start: 1rem; transform: none; }
+}
+@media (max-width: 390px) {
+  .coop-route-card dl { grid-template-columns: minmax(0, 1fr); gap: .14rem; }
+  .coop-route-card dd:not(:last-child) { margin-bottom: .45rem; }
+}
+
 .coop-project-nav {
   margin: 0 auto 1.2rem;
   padding: .8rem 1rem;
