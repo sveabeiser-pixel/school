@@ -7,6 +7,7 @@ const esc = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt
 const table = (headers, rows) => `<div class="table-scroll" tabindex="0" role="region" aria-label="Lösungstabelle"><table><thead><tr>${headers.map(x => `<th scope="col">${esc(x)}</th>`).join('')}</tr></thead><tbody>${rows.map(row => `<tr>${row.map(x => `<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 const css = `
 @import url('../../assets/musterloesungen.css');
+.wb-book [data-wb-page]{overflow-wrap:anywhere}
 .wb-book .wb-side-footer{display:none}
 .wb-book [data-wb-page] .wb-reveal-item-pending,.wb-book [data-wb-page] .wb-reveal-item-done{opacity:1;transform:none;animation:none}
 .sample-answer{min-width:0;margin:18px 0;color:var(--wb-text)}
@@ -52,7 +53,10 @@ function closed(block) {
   const browser = await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe', headless:true});
   try {
     const page = await browser.newPage();
+    const sources = process.argv.slice(2);
+    for (const source of sources) if (!Object.hasOwn(answers.files, source)) throw new Error(`Unbekannte Lernseite: ${source}`);
     for (const [source, entry] of Object.entries(answers.files)) {
+      if (sources.length && !sources.includes(source)) continue;
       const bytes = fs.readFileSync(path.join(__dirname, source));
       const document = await page.evaluate(html => {
         const doc = new DOMParser().parseFromString(html, 'text/html');

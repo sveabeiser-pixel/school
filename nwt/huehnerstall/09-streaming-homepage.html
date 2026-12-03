@@ -3,49 +3,87 @@
 <p>Der LDR-Wert bleibt ein ADC-Rohwert, sofern du keine eigene Skala dokumentiert hast. <code>received_at_utc</code> ist der Zeitpunkt, zu dem der Pi den Messwert empfangen hat. Der Kamerastatus ist <strong>nicht</strong> Teil dieses JSON: Die Seite zeigt das Video getrennt über den Player des freigegebenen Anbieters an. Dessen Stream-Schlüssel bleibt am Sender und gehört nie in den Player-Code oder in öffentliches JavaScript. Zum Nachbauen: <a href="gruppe-b.html#page-5">lokale Messwertanzeige</a> und danach <a href="gruppe-a.html#page-7">freigegebene öffentliche Anzeige</a>.</p><div class="wb-section-break"></div><div data-wb-type="essay"><script type="application/json" class="wb-config">{"id":"stream_homepage_essay","title":"Designentscheidung begründen","hint":"Entwirf in 5–8 Sätzen eine verantwortungsvolle Anzeige. Nenne Daten, Statusanzeige, Zugriff und einen Fallback bei Ausfall.","storagePrefix":"smart_coop_homepage_","fields":[{"label":"Antwort","key":"answer","kind":"textarea","prompt":"Welche Felder liest die Seite aus der Messwert-API? Erkläre, wie du Messwerte und Video getrennt anzeigst, und was sichtbar bleibt, wenn einer der beiden Wege ausfällt.","placeholder":"Schreibe hier …"}]}</script></div><div class="wb-section-break"></div><div class="wb-callout"><strong>Jetzt hast du das gelernt:</strong><p>Video ist eine komprimierte Folge von Bildern. Eine Homepage braucht neben Inhalten auch Status, Zugriffsschutz und einen verständlichen Umgang mit Ausfällen.</p></div><h2>Streaming-Plattform</h2><p>Die Anleitung „Twitch als Alternative zu YouTube“ findest du auf Seite 3.</p><h2>Quellen &amp; Weiterforschen</h2><ul><li><a href="https://www.raspberrypi.com/documentation/computers/camera_software.html" target="_blank" rel="noopener">Raspberry Pi: Camera software</a></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview" target="_blank" rel="noopener">MDN: HTTP overview</a></li></ul></section>
 <section data-wb-page="3" data-wb-page-title="Twitch als Alternative">
   <h1>Twitch als Alternative zu YouTube</h1>
-  <p>Der Pi sendet das Kameravideo ausgehend an Twitch. Die Messwerte behalten ihren eigenen Weg. Der Pi braucht keine öffentliche Portfreigabe.</p>
+  <p><strong>Kamera → Pi → Twitch → Browser.</strong> Der Pi ist der Sender. Er baut selbst eine verschlüsselte Verbindung (RTMPS) zum Twitch-Eingangsserver auf. Twitch empfängt das Video und verteilt es an Zuschauer. Der Browser greift auf Twitch zu, nicht auf den Pi. Die Messwerte behalten ihren eigenen Weg; weder an der Schul-Firewall noch am Router öffnest du einen Port.</p>
+  <p>Beginne erst, wenn du <a href="08-kamera-noir.html#page-4">ein lokales Foto und Video geöffnet</a> hast. Beende die lokale Vorschau: Ein zweites Kameraprogramm kann die Kamera nicht gleichzeitig übernehmen.</p>
   <h2>1. Kanal und Bildausschnitt freigeben</h2>
   <p>Nutzt nur einen von der Schule freigegebenen Kanal. Ein Twitch-Livestream ist grundsätzlich öffentlich sichtbar; ein Link nur im Klassenraum macht ihn nicht privat. Prüft deshalb vor dem Start, dass ausschließlich der Stallbereich ohne Personen zu sehen ist und kein Mikrofon aufgenommen wird. Klärt zusätzlich mit der Schule, ob und wie externe Inhalte eingebettet werden dürfen. Ohne Freigabe bleibt es beim <a href="gruppe-b.html#page-7">lokalen MJPEG-Test</a>.</p>
   <h2>2. Stream-Schlüssel erhalten</h2>
   <p>Im <a href="https://help.twitch.tv/s/article/twitch-stream-key-faq">Twitch Creator Dashboard</a> unter <strong>Einstellungen → Stream</strong> findet die verantwortliche Person den primären Stream-Schlüssel. Er funktioniert wie ein YouTube-Stream-Schlüssel: Er berechtigt den Encoder, auf dem Kanal zu senden. Er ist kein Link für Zuschauer. Veröffentlicht den Schlüssel weder in HTML noch in Git, Arbeitsblättern, Screenshots oder Logs. Setzt einen versehentlich veröffentlichten Schlüssel im Dashboard zurück.</p>
   <div class="wb-section-break"></div>
   <h2>3. Raspberry Pi konfigurieren</h2>
-  <pre class="coop-stream-command"><code>sudo apt install rpicam-apps ffmpeg</code></pre>
-  <p>Beendet den lokalen Kameratest, bevor <code>rpicam-vid</code> die Kamera übernimmt. Für ein vorhandenes Streaming-Skript ändern sich vor allem die Zieladresse und der Schlüssel. Die Werte bedeuten beispielsweise:</p>
-  <pre class="coop-stream-command"><code>STREAM_URL="rtmps://ingest.global-contribute.live-video.net/app"
-STREAM_KEY="EUER_TWITCH_STREAM_KEY"</code></pre>
+  <p><strong>Am Pi:</strong> <code>rpicam-apps</code> liefert das Kameraprogramm, <code>ffmpeg</code> bereitet Bild und stumme Audiospur vor, <code>python3-av</code> übernimmt den RTMPS-Upload. <code>ca-certificates</code> liefert die Vertrauensbasis für TLS. Installiere die Pakete aus den freigegebenen Raspberry-Pi-OS-Paketquellen:</p>
+  <pre class="coop-stream-command"><code>sudo apt update
+sudo apt install rpicam-apps ffmpeg python3-av ca-certificates
+ffmpeg -version
+ffmpeg -hide_banner -protocols | grep -w rtmps
+/usr/bin/python3 -c 'import av; print(av.__version__)'</code></pre>
+  <p>Die Prüfbefehle sollen <code>rtmps</code> und die installierte PyAV-Version anzeigen. Fehlt RTMPS, kläre die Paketversion mit der Schul-IT. Bei <code>No module named av</code> prüfe das Paket <code>python3-av</code> und verwende <code>/usr/bin/python3</code> statt der Flask-Umgebung.</p>
+  <pre class="coop-stream-command"><code>cd ~/huehnerstall
+rpicam-vid -n -t 5000 --codec libav --libav-format mpegts \
+  --width 1280 --height 720 --framerate 30 -o twitch-probe.ts
+ffprobe -v error -select_streams v:0 -show_entries stream=codec_name twitch-probe.ts</code></pre>
+  <p>Der Test schreibt fünf Sekunden nur auf den Pi. <code>codec_name=h264</code> bestätigt, dass die Kamerasoftware einen H.264-Videostrom erzeugt. Wenn <code>libav</code> fehlt oder der Clip nicht entsteht, behebe das vor dem Twitch-Test.</p>
+  <details><summary>Was macht die Pipe im Streaming-Skript?</summary>
+    <p><code>rpicam-vid</code> codiert 1280 × 720 Bildpunkte bei 30 Bildern pro Sekunde. <code>-t 0</code> lässt es bis zum Stoppen laufen. <code>-o -</code> schickt die Daten über <code>|</code> an FFmpeg statt in eine Datei. FFmpeg behält das fertige Video (<code>-c:v copy</code>) und ergänzt künstliche Stille (<code>anullsrc</code>). Das Python-Skript erhält beides, liest den Schlüssel aus der geschützten Datei und sendet per RTMPS. Es wird kein Mikrofon geöffnet.</p>
+  </details>
+  <div class="wb-section-break"></div>
+  <div data-wb-type="mcq"><script class="wb-config" type="application/json">
+  {"id":"stream_twitch_lokal_mcq","title":"Stopp & check: Was zeigt der lokale Test?","hint":"Du hast noch keinen Stream-Schlüssel eingegeben.","questions":[{"text":"ffprobe meldet bei der lokalen Probe codec_name=h264. Was ist damit gezeigt?","choices":[{"id":"a","label":"Das Kameraprogramm hat einen lokalen H.264-Videostrom erzeugt."},{"id":"b","label":"Der öffentliche Twitch-Kanal ist schon live."},{"id":"c","label":"Die Schulhomepage hat den Twitch-Player geladen."}],"correct":["a"],"explain":"Die Datei wurde lokal geschrieben. Twitch, Schlüssel und Homepage werden getrennt geprüft."}]}
+  </script></div>
+  <div class="wb-section-break"></div>
+</section>
+<section data-wb-page="4" data-wb-page-title="Twitch starten und prüfen">
+  <h1>Den ersten Twitch-Stream senden und wieder stoppen</h1>
+  <h2>1. Skript und Dienstdatei übertragen</h2>
+  <p>Lade unter Windows <a href="material/gruppe-b/twitch-stream.sh" download>twitch-stream.sh</a>, <a href="material/gruppe-b/twitch_upload.py" download>twitch_upload.py</a>, <a href="material/gruppe-b/huehnerstall-twitch.service" download>huehnerstall-twitch.service</a> und <a href="material/gruppe-b/huehnerstall-twitch.env.example" download>die Konfigurationsvorlage</a> in denselben Ordner. Öffne dort PowerShell (nicht in der SSH-Sitzung) und kopiere die Dateien in den schon angelegten Pi-Projektordner:</p>
+  <pre class="coop-stream-command"><code>scp twitch-stream.sh twitch_upload.py huehnerstall-twitch.service huehnerstall-twitch.env.example bbzstegen@huehnercam.local:huehnerstall/</code></pre>
+  <p>Falls <code>huehnercam.local</code> nicht aufgelöst wird, ersetze den Namen durch die bestätigte Pi-IP.</p>
+  <h2>2. Zieladresse und Schlüssel getrennt ablegen</h2>
   <p>Wählt in den <a href="https://stream.twitch.tv/ingests/">offiziellen Twitch-Ingest-Servern</a> einen passenden Server. In der <a href="https://ingest.twitch.tv/ingests">aktuellen Twitch-Serverliste als JSON</a> steht die verschlüsselte Adresse unter <code>url_template_secure</code>. Lasst für <code>STREAM_URL</code> den Teil <code>/{stream_key}</code> weg. Verwendet im Schulbetrieb RTMPS mit Zertifikatsprüfung und fallt bei Verbindungsfehlern nicht auf unverschlüsseltes RTMP zurück.</p>
-  <p>Wenn ihr noch kein Skript habt, nutzt <a href="material/gruppe-b/twitch-stream.sh" download>twitch-stream.sh</a> und <a href="material/gruppe-b/huehnerstall-twitch.env.example" download>die Konfigurationsvorlage</a>. Das Beispiel leitet H.264 von der Kamera an FFmpeg weiter und ergänzt eine stumme Audiospur, ohne Ton aufzunehmen. Es benötigt ein FFmpeg mit RTMPS und der <a href="https://ffmpeg.org/ffmpeg.html#Options">Option zum Lesen von Werten aus einer Datei</a> (<code>-/rtmp_playpath</code>). Erkennt euer Paket die Schreibweise nicht, klärt ein Update mit der Schul-IT.</p>
-  <p>Legt das Skript in den Pi-Projektordner und übernehmt die <code>STREAM_URL</code> in <code>/etc/huehnerstall-twitch.env</code>. Der Schlüssel steht in der Projektvorlage <strong>nicht</strong> in der Env-Datei. Nur die verantwortliche Person hinterlegt ihn separat mit Leserechten für Root:</p>
-  <pre class="coop-stream-command"><code>sudoedit /etc/huehnerstall-twitch.env
-sudo bash -c 'umask 077; read -rsp "Twitch-Key: " key
+  <p><strong>Am Pi mit der verantwortlichen Person:</strong> Übernimm diese Zeile aus der Vorlage in <code>sudoedit /etc/huehnerstall-twitch.env</code>. Das Beispiel ist der globale Twitch-Eingang. <code>STREAM_URL</code> ist eine Serveradresse, kein Zuschauerlink. Wenn der Editor Nano ist, speichere mit <kbd>Strg</kbd> + <kbd>O</kbd>, <kbd>Enter</kbd>, <kbd>Strg</kbd> + <kbd>X</kbd>.</p>
+  <pre class="coop-stream-command"><code>STREAM_URL="rtmps://ingest.global-contribute.live-video.net/app"</code></pre>
+  <p>Nur die verantwortliche Person hinterlegt den Stream-Schlüssel getrennt mit Leserechten für Root. Führe diesen Block aus und füge den Schlüssel erst bei der verdeckten Eingabeaufforderung ein:</p>
+  <pre class="coop-stream-command"><code>sudo bash -c 'umask 077; read -rsp "Twitch-Key: " key
 test -n "$key" || exit 1
 printf "%s" "$key" &gt; /etc/huehnerstall-twitch.key
 chmod 600 /etc/huehnerstall-twitch.key
 printf "\n"'</code></pre>
   <p>Die Eingabe wird nicht angezeigt. <code>systemd</code> stellt dem Dienst den Schlüssel als Datei bereit; im Browser und in den Startargumenten steht nur der Pfad, nicht der Schlüssel selbst.</p>
   <div class="wb-section-break"></div>
-  <h2>4. Automatischen Neustart einrichten</h2>
-  <p>Laut <a href="https://help.twitch.tv/s/article/broadcasting-guidelines?language=en_US">Twitch-Sendevorgaben</a> ist eine einzelne Übertragung auf <strong>48 Stunden</strong> begrenzt. Übernehmt <a href="material/gruppe-b/huehnerstall-twitch.service" download>huehnerstall-twitch.service</a> nach <code>/etc/systemd/system/</code> und prüft Benutzername und Skriptpfad. Bei einem bereits vorhandenen <em>Videodienst</em> gehören diese Einstellungen in dessen <code>[Service]</code>-Abschnitt, nicht in den Sensor-Dienst:</p>
+  <h2>3. Dienst einrichten, starten und überprüfen</h2>
+  <p>Übernimm die Vorlage mit <code>sudoedit /etc/systemd/system/huehnerstall-twitch.service</code>. Prüfe darin <code>User</code> und <code>ExecStart</code>: Standard sind <code>bbzstegen</code> und das Skript unter <code>/home/bbzstegen/huehnerstall/</code>. Ändere bei Bedarf beides. <code>systemd</code> startet das Skript; es ist ein eigener Dienst neben der Messwert-API. Die Vorlage enthält diese Neustartregeln:</p>
   <pre class="coop-stream-command"><code>[Service]
 RuntimeMaxSec=47h
 Restart=always
 RestartSec=15s</code></pre>
-  <p>Der Dienst wird nach 47 Stunden Laufzeit beendet und nach 15 Sekunden erneut gestartet. Beim Aufbau der neuen Verbindung entsteht eine kurze Unterbrechung; die Messwerte bleiben davon unabhängig. Ein bewusstes <code>systemctl stop</code> beendet den Dienst ohne automatischen Neustart.</p>
+  <p>Die 47 Stunden sind eine Vorgabe der Projektvorlage: Danach startet nur der Videodienst neu, mit 15 Sekunden Pause plus Verbindungsaufbau. Ein bewusstes <code>systemctl stop</code> startet ihn nicht erneut. Für einen kurzen Test brauchst du keinen Autostart.</p>
   <pre class="coop-stream-command"><code>sudo systemctl daemon-reload
 sudo systemctl start huehnerstall-twitch.service
-systemctl is-active huehnerstall-twitch.service</code></pre>
-  <p>Startet den echten Stream erst nach Freigabe. Prüft im Twitch-Stream-Manager, ob das Bild tatsächlich ankommt; <code>active</code> allein beweist das nicht. Testet einen geplanten Neustart zunächst mit einem kürzeren Intervall unter Aufsicht und stellt anschließend wieder 47 Stunden ein. Aktiviert den Start beim Booten erst nach erfolgreichem Test mit <code>sudo systemctl enable huehnerstall-twitch.service</code>.</p>
-  <div class="wb-section-break"></div>
-  <h2>5. Auf der Schulhomepage anzeigen</h2>
-  <p>Beginnt mit einem Link auf <code>https://www.twitch.tv/EUER_KANAL</code>. Für eine freigegebene <a href="https://dev.twitch.tv/docs/embed/video-and-clips/">Einbettung</a> verwendet ihr den öffentlichen Kanalnamen und bei <code>parent</code> den tatsächlichen Hostnamen der Schulhomepage ohne Protokoll oder Pfad. Die HTTPS-Seite muss Platz für mindestens 400 × 300 Pixel bieten. Nutzt auf schmalen Bildschirmen den Kanallink. Auf dieser Lernseite wird kein Twitch-Player automatisch geladen.</p>
-  <pre class="coop-stream-command"><code>&lt;iframe title="Hühnerstall-Livestream"
-  src="https://player.twitch.tv/?channel=EUER_KANAL&amp;amp;parent=SCHULHOSTNAME&amp;amp;autoplay=false"
-  width="400" height="300" allowfullscreen&gt;&lt;/iframe&gt;</code></pre>
+systemctl is-active huehnerstall-twitch.service
+sudo journalctl -u huehnerstall-twitch.service -n 25 --no-pager</code></pre>
+  <p>Starte erst nach Freigabe: Der Befehl kann den Kanal öffentlich live schalten. Öffne als verantwortliche Person den Stream-Manager und prüfe das bewegte Bild. <code>active</code> allein sagt nur, dass der Prozess läuft. Kein Bild? Prüfe zuerst, ob der lokale Kameratest beendet ist. Wenn das Testvideo funktioniert, prüfe Zieladresse, Stream-Schlüssel und freigegebenen Internetzugang mit der Schul-IT. Gib bei TLS-Fehlern die Prüfungen nicht auf: Prüfe Uhrzeit, Zertifikate und FFmpeg-Paket. Zeige keine Schlüssel in Logs oder Screenshots.</p>
+  <p><strong>Test beenden:</strong> <code>sudo systemctl stop huehnerstall-twitch.service</code>. Kontrolliere, dass der öffentliche Kanal wieder offline ist. Autostart erst für den freigegebenen Dauerbetrieb nach erfolgreichem Test: <code>sudo systemctl enable huehnerstall-twitch.service</code>.</p>
   <div class="wb-section-break"></div>
   <div data-wb-type="verify"><script type="application/json" class="wb-config">
   {"id":"stream_twitch_restart","title":"Check: Was startet neu?","hint":"Unterscheide Messwertdienst und Videodienst.","statement":"Mit RuntimeMaxSec=47h im Twitch-Videodienst wird nach 47 Stunden der ganze Raspberry Pi neu gestartet.","answer":false,"explain":"Nur der Twitch-Videodienst wird beendet und nach 15 Sekunden erneut gestartet. Der Pi selbst und die getrennte Messwert-API laufen weiter."}
   </script></div>
   <div class="wb-section-break"></div>
+</section>
+<section data-wb-page="5" data-wb-page-title="Player auf der Schulhomepage">
+  <h1>Das Twitch-Video auf der Schulhomepage anzeigen</h1>
+  <p>Wenn der Dienst noch vom letzten Test gestoppt ist, starte ihn erst nach erneuter Freigabe. Öffne zuerst <code>https://www.twitch.tv/EUER_KANAL</code> in einem Browser ohne Dashboard-Anmeldung. Erst wenn das Video dort zu sehen ist, teste die freigegebene <a href="https://dev.twitch.tv/docs/embed/video-and-clips/">Einbettung</a>. Verwende den öffentlichen Kanalnamen. <code>parent</code> ist der Hostname der <strong>veröffentlichten HTTPS-Schulhomepage</strong> ohne <code>https://</code> oder Pfad, nicht die Pi-Adresse. Die Seite muss Platz für mindestens 400 × 300 Pixel bieten; auf schmalen Bildschirmen nutze den Kanallink.</p>
+  <pre class="coop-stream-command"><code>&lt;iframe title="Hühnerstall-Livestream"
+  src="https://player.twitch.tv/?channel=EUER_KANAL&amp;amp;parent=SCHULHOSTNAME&amp;amp;autoplay=false"
+  width="400" height="300" allowfullscreen&gt;&lt;/iframe&gt;</code></pre>
+  <div class="wb-section-break"></div>
+  <p><strong>Teste veröffentlicht, nicht per Doppelklick:</strong> Läuft der Kanal direkt, aber der Player auf der Homepage nicht, prüfe <code>parent</code>, HTTPS, Playergröße und die Freigabe für externe Inhalte. Ein falscher Stream-Schlüssel wäre ein Fehler beim Senden, nicht beim Einbetten.</p>
+  <div class="wb-section-break"></div>
+  <div data-wb-type="categorize"><script class="wb-config" type="application/json">
+  {"id":"stream_twitch_wege","title":"Sicherung: Was gehört wohin?","hint":"Ordne Einstellungen fürs Senden oder fürs Anschauen zu.","categories":[{"id":"send","title":"Pi sendet zu Twitch"},{"id":"read","title":"Homepage zeigt den Stream"}],"items":[{"label":"RTMPS-Adresse des Twitch-Eingangsservers","category":"send"},{"label":"Geheimer Stream-Schlüssel","category":"send"},{"label":"Öffentlicher Kanalname im Player","category":"read"},{"label":"Hostname der Schulhomepage als parent","category":"read"}]}
+  </script></div>
+  <div class="wb-section-break"></div>
+  <p><strong>Jetzt hast du gelernt:</strong> Ein erzeugter Clip, ein empfangener Twitch-Stream und ein eingebetteter Player sind drei getrennte Tests.</p>
+  <h2>Quellen &amp; Weiterforschen</h2>
+  <p><a href="https://dev.twitch.tv/docs/video-broadcast/">Twitch: Video an den Dienst senden</a> · <a href="https://dev.twitch.tv/docs/embed/video-and-clips/">Twitch: Video einbetten</a> · <a href="https://ffmpeg.org/ffmpeg-protocols.html">FFmpeg: RTMPS und TLS</a>. Warum kann der Pi weiterhin Messwerte speichern, wenn nur der öffentliche Player ausfällt?</p>
 </section>
 </div><script src="projekt-navigation.js"></script><script src="../../assets/allgemeines_format.js"></script><script>SBBook.autoMount();SBBlocks.autoMount();SBLibrary.autoMountAll();</script></body></html>
