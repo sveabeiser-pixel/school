@@ -1,0 +1,26 @@
+{
+  "source": "nwt/huehnerstall/06-netzwerk-http.html",
+  "output": "nwt/huehnerstall/06-netzwerk-http-bogen75.html",
+  "bookTitle": "WLAN, HTTP und API · Musterlösung",
+  "answers": {
+    "wlan_diagnose_essay": "<p>Der ESP32 hat eine gültige Adresse und ist dem Projektnetz beigetreten. HTTP 200 an 127.0.0.1 belegt, dass Flask und /api/health am Pi lokal laufen. Der Timeout zeigt aber nicht, ob die Anfrage vom Arbeitsrechner den Pi erreicht; der ESP32-POST wurde ebenfalls noch nicht nachgewiesen. Zuerst gleiche ich die angefragte Pi-IP mit der IPv4-Adresse der Projektschnittstelle ab und kontrolliere, ob Flask dort an Port 5000 lauscht, nicht nur auf 127.0.0.1. Dann prüfe ich, ob der Arbeitsrechner am freigegebenen Projektnetz hängt und zwischen den Geräten laut Schul-IT eine Verbindung erlaubt ist. Erst nach einem erfolgreichen GET vom Rechner und einem Test-POST ändere ich den Sketch.</p>",
+    "api_labor_essay": "<p>Mit falschem Schlüssel lautet die Antwort <code>401</code>; die API bricht vor der Prüfung der Temperatur ab. Mit gültigem Schlüssel kommt die API bis zur Datenprüfung: 999 °C liegt außerhalb des erlaubten Bereichs, also lautet die Antwort <code>400</code>. In beiden Fällen wird kein Datensatz hinzugefügt. Ein schon gespeicherter letzter Wert bleibt erhalten.</p>"
+  },
+  "extras": {
+    "3": [
+      {"id":"text-wlan-testsketch","title":"WLAN-Test auswerten","html":"<p>Im seriellen Monitor bei 115200 Baud sind nach dem Reset ein Starttext und gegebenenfalls Wartepunkte sichtbar. Ein mögliches fiktives Ergebnis ist <code>WLAN verbunden, ESP32-IP: 192.0.2.21</code>. Das ist nur die Adresse des ESP32. Keine Ausgabe führt zunächst zur USB-/Portdiagnose; endet der Versuch nach rund 20 s ohne Erfolg, kontrolliere ich SSID, Kennwort, 2,4 GHz und das Anmeldeverfahren. Reale Protokolle enthalten nie das Kennwort.</p>"}
+    ],
+    "5": [
+      {"id":"text-wlan-http-nachweis","title":"Nachweis: Erst Testdaten, dann echte Messung","html":"<p>GET /api/health liefert vom Arbeitsrechner aus HTTP 200 und <code>{\"status\":\"ok\"}</code>. Der fiktive POST liefert HTTP 201; die Test-CSV erhält eine Zeile mit 21,5 °C, 53 % und ADC 1470 plus aktueller UTC-Empfangszeit. Danach verwende ich eine getrennte Datei und sende mit dem ESP32. Sein HTTP 201 allein ist noch kein Vergleich: Der neueste echte CSV-Eintrag muss dieselben Messwerte enthalten. Ein DHT-Lesefehler kann den POST verhindern, obwohl das WLAN funktioniert.</p>"}
+    ],
+    "6": [
+      {"id":"text-http-diagnose","title":"Erwartete Antworten bei der Fehlersuche","html":"<p>GET /api/health: HTTP 200 und kein neuer Datensatz. Gültiger POST: HTTP 201 und neue Zeile. GET auf einem nicht vorhandenen Pfad: HTTP 404; der Server hat geantwortet, die Route fehlt. GET /api/messwerte: HTTP 405; der Pfad erwartet POST. Ein POST ohne JSON-Inhaltstyp ergibt 415 und ein fachlich ungültiger JSON-Wert 400. Bei einem Timeout prüfe ich zuerst Zieladresse, Port, Bindung und erlaubte Gerätekommunikation, nicht den JSON-Inhalt. Für die echte Dokumentation verwende ich eigene Ausgaben statt fiktiver Logs.</p>"}
+    ],
+    "8": [
+      {"id":"text-api-key-test","title":"Schreibschutz am Pi nachweisen","html":"<p>Die Test-CSV beginnt leer. Der POST ohne Schlüssel ergibt <code>401</code> und erzeugt keinen Eintrag. Derselbe POST mit richtigem Schlüssel ergibt <code>201</code> und erzeugt einen Datensatz. <code>GET /api/aktuell</code> gibt den Eintrag mit <code>200</code> zurück; es ist kein Schreibschlüssel nötig. Ins Protokoll gehören die Codes und die Zahl der Datensätze, nicht der Schlüssel.</p>"}
+    ],
+    "9": [
+      {"id":"text-api-verlauf-entwurf","title":"Weiterforschen: Lese-Route für die letzten Messungen","html":"<p>Eine mögliche Erweiterung ist <code>GET /api/verlauf?limit=5</code>. Die Antwort <code>200 OK</code> enthält ein JSON-Array mit bis zu fünf Datensätzen, neuester zuerst. Sind noch keine Datensätze vorhanden, ist das Array leer: <code>[]</code>. Der GET verändert die CSV nicht.</p>"}
+    ]
+  }
+}

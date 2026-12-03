@@ -1,0 +1,18 @@
+[Unit]
+Description=Huehnerstall Video zu Twitch
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=bbzstegen
+EnvironmentFile=/etc/huehnerstall-twitch.env
+LoadCredential=twitch-key:/etc/huehnerstall-twitch.key
+ExecStart=/bin/bash /home/bbzstegen/huehnerstall/twitch-stream.sh
+RuntimeMaxSec=47h
+Restart=always
+RestartSec=15s
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

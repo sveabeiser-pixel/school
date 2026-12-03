@@ -1,0 +1,28 @@
+{
+  "source": "nwt/huehnerstall/gruppe-a.html",
+  "output": "nwt/huehnerstall/gruppe-a-anker64.html",
+  "bookTitle": "Gruppe A · Musterlösung",
+  "answers": {
+    "groupa_serial": "<p>Fiktive Beispielzeilen (durch eigene Messungen ersetzen): <code>5000 ms | 21.0 Grad C | 52.0 %RH | ADC 1470</code> und <code>10000 ms | 21.0 Grad C | 52.0 %RH | ADC 680</code>. In dieser Anordnung sinkt der LDR-Rohwert beim Abdunkeln. Je nach Spannungsteiler kann sich die Richtung umkehren; sie muss am Aufbau bestimmt werden. Bei DHT-Fehler zeigt der Sketch <code>DHT-Lesefehler; LDR-Rohwert: …; kein POST</code>. Eine Ersatztemperatur 0 °C wäre eine erfundene Messung und könnte als Frost fehlinterpretiert werden.</p>",
+    "groupa_first_route": "<pre><code>@app.get(\"/api/version\")\ndef version():\n    return {\"version\": 1}</code></pre><p><code>curl -i http://127.0.0.1:5000/api/version</code> liefert HTTP 200 und ein JSON-Objekt mit <code>version: 1</code>; <code>/api/falsch</code> liefert HTTP 404. Ein erfolgreicher Test prüft sowohl Status als auch Inhalt.</p>",
+    "groupa_publish": "<p>Am Pi den Einzelaufruf <code>python veroeffentlichen.py</code> testen. Anschließend öffentliches <code>GET /api/aktuell</code> getrennt vom Browser prüfen und dessen Empfangszeit mit der lokalen Pi-API vergleichen. HTTP 401 bedeutet hier, dass der Server den Upload nicht autorisiert hat; ein Netz- oder TLS-Fehler wird getrennt geprüft. Der Pi ist beim Upload der Client und baut die HTTPS-Verbindung selbst auf, deshalb braucht er keine von außen erreichbare Portfreigabe. Öffentlich sind nur die freigegebenen drei Messwerte und der UTC-Empfangszeitpunkt des letzten Datensatzes. CSV-Historie, Schulnetz-Adressen und Token bleiben privat; der Token liegt nur in der geschützten Dienstumgebung von Pi und Host, niemals in der Browserseite.</p>"
+  },
+  "extras": {
+    "1": [
+      {"id":"text-groupa-musterprojekt","title":"Referenzsketch und Verdrahtung","html":"<p>KY-015 Signal → GPIO4, KY-018 Analogsignal → GPIO34 (ADC1), gemeinsame Masse und geeignete 3,3-V-Versorgung nach Modulbeschriftung. <a href=\"material/gruppe-a/messstation/messstation.ino\">Referenzsketch</a>: Start rein seriell mit 115200 Baud; erst WLAN, dann POST einzeln einschalten. Im Muster misst der ESP32 alle fünf Sekunden. Temperaturfehler werden nicht als Zahlenwerte weitergegeben.</p>"}
+    ],
+    "4": [
+      {"id":"text-groupa-pi-api","title":"Referenz-API und gespeicherter Datensatz","html":"<p><a href=\"material/gruppe-a/sensor_api.py\">Flask-Routen</a> und <a href=\"material/gruppe-a/messwerte.py\">Validierung und Speicherung</a>. Das Beispiel <code>21.5,53.0,1470</code> wird zusammen mit der tatsächlichen UTC-Empfangszeit des Pi abgelegt; ein zweiter gültiger POST fügt eine Zeile hinzu, aber keine zweite Kopfzeile. Eine Feuchte von 130 % wird mit HTTP 400 abgelehnt und verändert die Datei nicht.</p>"}
+    ],
+    "5": [
+      {"id":"text-groupa-musterdiagramm","title":"Auswertung der fiktiven Beispielreihe","html":"<p>Die fünf Punkte liegen im Fünfsekundenabstand zwischen 08:00:00 und 08:00:20 UTC. Die Temperatur steigt von 20,0 °C auf ihr Maximum von 21,2 °C um 08:00:15 UTC und endet bei 21,1 °C. Die Ursache des Anstiegs lässt sich aus den Werten allein nicht ermitteln. Das PNG erzeugt <a href=\"material/gruppe-a/diagramm.py\">diagramm.py</a> aus der CSV. Eigene Messwerte und Beobachtungen müssen im Projektprotokoll dokumentiert werden.</p>"}
+    ],
+    "6": [
+      {"id":"text-groupa-import","title":"Kontrolle eines SQLite-Imports","html":"<p>Die fiktive CSV-Probe ergibt fünf Datenbankzeilen und als letzten Wert 21,1 °C. <a href=\"material/gruppe-a/csv_nach_sqlite.py\">Der Import</a> verweigert eine schon vorhandene Zieldatei. Nach Einsatz der importierten Datenbank führt ein gültiger POST zu sechs Zeilen; die ursprüngliche CSV bleibt unverändert. Empfänger und Sender behalten die bisherige JSON-Schnittstelle.</p>"}
+    ],
+    "8": [
+      {"id":"text-groupa-uebergabe","title":"Technische Notiz an Gruppe B","html":"<p>Übergeben wird <code>GET /api/aktuell</code> am freigegebenen Host. <code>temperature_c</code> ist in °C, <code>humidity_pct</code> in %, <code>light_raw</code> ist ein 12-Bit-Rohwert und <code>received_at_utc</code> die Empfangszeit am Pi. Nach mehr als zwei Minuten ohne neueren Datensatz markiert der Browser die Werte als veraltet; der Kamerastatus bleibt davon unabhängig. Beispiel eines belegten Meilensteins: serieller Wert und POST 201 stimmen mit der CSV-Zeile überein; die Veröffentlichung steht bis zur Freigabe noch aus. Ein kaputtes WLAN wird getrennt von einem HTTP-Fehler getestet.</p>"},
+      {"id":"text-groupa-nachliefern","title":"Weiterforschen: Messlücken nachliefern","html":"<p>Der ESP32 könnte Messungen vorübergehend in einem begrenzten Puffer halten. Jeder Datensatz braucht einen Messzeitbezug und eine vom Neustart unabhängige Kennung. Nach Wiederverbindung sendet er bestätigte Datensätze nicht erneut; die API erkennt dieselbe Kennung und speichert sie höchstens einmal. Für einen langen Ausfall muss festgelegt werden, wann Daten verworfen werden und wie die Lücke in der Anzeige erkennbar bleibt.</p>"}
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+[Unit]
+Description=Huehnerstall Sensor-API
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+User=bbzstegen
+WorkingDirectory=/home/bbzstegen/huehnerstall
+EnvironmentFile=/etc/huehnerstall.env
+ExecStart=/home/bbzstegen/huehnerstall/.venv/bin/gunicorn --workers 1 --bind ${COOP_BIND} sensor_api:create_app()
+Restart=on-failure
+RestartSec=5s
+NoNewPrivileges=true
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

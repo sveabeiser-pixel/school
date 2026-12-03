@@ -1,0 +1,28 @@
+{
+  "source": "nwt/huehnerstall/gruppe-b.html",
+  "output": "nwt/huehnerstall/gruppe-b-laterne97.html",
+  "bookTitle": "Gruppe B · Musterlösung",
+  "answers": {
+    "groupb_api": "<p><code>POST /api/messwerte</code> erwartet <code>Content-Type: application/json</code> und liest das JSON-Objekt. Es prüft <code>temperature_c</code>, <code>humidity_pct</code> und <code>light_raw</code> auf zulässige Werte. Danach ergänzt der Pi <code>received_at_utc</code> und hängt den Datensatz als CSV-Zeile an. Erst dann antwortet die API mit HTTP 201. Eine Feuchte von 130 % liegt außerhalb von 0 bis 100 %: HTTP 400, kein Eintrag, der bisher jüngste Datensatz bleibt unverändert.</p>"
+  },
+  "extras": {
+    "1": [
+      {"id":"text-groupb-meilensteine","title":"Nachweise zu den 14 Projektpunkten","html":"<ol><li>Pi bootet, Hostname ist huehnercam.</li><li>Jeder berechtigte Rechner kann sich mit seinem eigenen SSH-Schlüssel anmelden.</li><li>Der Pi hat die bestätigte Projekt-WLAN-IP.</li><li>Nur ein berechtigter Rechner im freigegebenen Tailnet verbindet sich per SSH.</li><li>Python im venv importiert Flask.</li><li>Projekt- und Datenordner sind getrennt.</li><li>GET /api/health liefert HTTP 200.</li><li>Fiktiver POST liefert HTTP 201; Fehlersatz HTTP 400.</li><li>Serieller ESP32-Log und gespeicherter Eintrag stimmen überein.</li><li>CSV hat genau eine Kopfzeile und bleibt beim Neustart erhalten.</li><li>GET / zeigt die passenden Testwerte mit Empfangszeit.</li><li>Systemd startet den Gunicorn-Dienst nach Neustart; eine neue Messung wird gespeichert.</li><li>Kamera wird erkannt; Foto und lokaler Stream sind sichtbar.</li><li>Nach Freigabe stimmen lokaler und öffentlicher Zeitstempel überein; Video wird getrennt geprüft.</li></ol><p>Diese Nachweise sind Zielkriterien und keine bereits durchgeführten Hardwaretests.</p>"}
+    ],
+    "4": [
+      {"id":"text-groupb-testdaten","title":"Beispiel für den API-Test vor dem ESP32","html":"<p>Der fiktive Wert 21,5 °C, 64 % und ADC 1470 ergibt HTTP 201. GET /api/aktuell liefert genau diese Felder mit dem tatsächlichen UTC-Empfangszeitpunkt. Ein POST mit 130 % ergibt HTTP 400 und fügt keine Zeile an. Das Skript läuft anschließend mit einer separaten Echtdatei; die Beispielmessung wird nicht öffentlich angezeigt.</p>"}
+    ],
+    "5": [
+      {"id":"text-groupb-auswertung","title":"Beispielreihe und Datenmenge","html":"<p>Bei einem Datensatz pro Minute: 60 pro Stunde, 1.440 pro Tag, 10.080 in sieben Tagen, 525.600 in 365 Tagen. Im <a href=\"material/gruppe-a/beispielmessung.csv\">fiktiven Beispieldatensatz</a> steigt die Temperatur in 15 s von 20,0 °C auf 21,2 °C und fällt nach weiteren 5 s auf 21,1 °C. Der Verlauf allein erklärt die Ursache nicht. Die lokale Anzeige fragt JSON über die API ab; die exportierte Datei aktuell.json enthält nur den Zustand beim Export.</p>"}
+    ],
+    "6": [
+      {"id":"text-groupb-dienst","title":"Autostart und Neustart prüfen","html":"<p>Die <a href=\"material/gruppe-b/huehnerstall.service\">Muster-Unit</a> startet Gunicorn als Projektbenutzer mit einem Worker. Die Bindung kommt aus <code>/etc/huehnerstall.env</code>. Nach dem Neustart kontrolliert ihr <code>systemctl status</code> und das Journal, ruft <code>/api/health</code> von der erlaubten Adresse auf und vergleicht den nächsten frischen POST mit der CSV. Bei Bindefehlern prüft ihr Adresse und Portbelegung; bei Speicherfehlern den konfigurierten Pfad und die Rechte.</p>"}
+    ],
+    "7": [
+      {"id":"text-groupb-musterprojekt","title":"Musterprojekt: Kamera und lokaler Livestream","html":"<p>Kamera stromlos anschließen. rpicam-hello --list-cameras erkennt das Modul, die Testdateien werden geöffnet und <a href=\"material/gruppe-b/kamera_mjpeg.py\">kamera_mjpeg.py</a> liefert im Muster 640 × 480 bei 10 Bildern pro Sekunde. Der lokale Test nutzt einen eigenen Prozess und keine öffentliche Portfreigabe. Die tatsächliche Datenrate muss gemessen werden. Für ein späteres Video mit 2 Mbit/s wären es 15 MB pro Minute ohne Protokollzuschlag.</p>"}
+    ],
+    "9": [
+      {"id":"text-groupb-uebergabe","title":"Technischer Übergabenachweis","html":"<p>Datenvertrag: POST /api/messwerte am Pi, GET /api/aktuell auf Pi und freigegebenem Host; Temperatur in °C, relative Feuchte in %, Licht als ADC-Rohwert und UTC-Empfangszeit. Die Messwertanzeige bleibt bei Kameraausfall erreichbar. Als Kamerafallback dient ein eindeutiger Ausfallhinweis; ein Bild darf nur nach Freigabe und mit Aufnahmezeit gezeigt werden. Beispiel für einen offenen Fehler: Wird ein Foto lokal angezeigt, aber der lokale MJPEG-Stream bleibt schwarz, prüfen wir zuerst, ob ein zweiter Prozess die Kamera belegt. Der reale Nachweis enthält Terminalausgaben, die gespeicherte Zeile und das Diagramm der eigenen Messreihe.</p>"}
+    ]
+  }
+}

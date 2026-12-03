@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hühnerstall: aktuelle Messwerte</title>
+  <style>
+    body{margin:0;padding:24px;color:#172526;background:#f5f8f8;font:1rem/1.55 system-ui,sans-serif}
+    main{max-width:650px;margin:auto} h1{line-height:1.2}
+    dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr));gap:12px}
+    dl div{border:1px solid #b8cccd;border-top:3px solid #246970;border-radius:6px;background:#fff;padding:12px}
+    dt{font-size:.88rem} dd{margin:4px 0 0;font-size:1.25rem;font-weight:700;font-variant-numeric:tabular-nums}
+    #status{color:#394f50}
+  </style>
+</head>
+<body>
+<main>
+  <h1>Hühnerstall: aktuelle Messwerte</h1>
+  <dl>
+    <div><dt>Temperatur</dt><dd id="temperature">–</dd></div>
+    <div><dt>Relative Luftfeuchte</dt><dd id="humidity">–</dd></div>
+    <div><dt>Licht (ADC-Rohwert)</dt><dd id="light">–</dd></div>
+  </dl>
+  <p id="status" role="status">Messwerte werden geladen.</p>
+</main>
+<script>
+  const status = document.getElementById('status');
+  const format = new Intl.NumberFormat('de-DE', {maximumFractionDigits:1});
+  let last = null;
+  const show = (id, value, unit = '') => {
+    document.getElementById(id).textContent = Number.isFinite(value) ? format.format(value) + unit : '–';
+  };
+  async function update() {
+    let connected = true;
+    try {
+      const response = await fetch('./api/aktuell', {cache:'no-store', signal:AbortSignal.timeout(5000)});
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      last = await response.json();
+    } catch {
+      connected = false;
+    }
+    const received = Date.parse(last?.received_at_utc);
+    show('temperature', last?.temperature_c, ' °C');
+    show('humidity', last?.humidity_pct, ' %');
+    show('light', last?.light_raw);
+    const age = Math.round((Date.now() - received) / 1000);
+    const time = Number.isFinite(received) ? ' Letzter Empfang: ' + new Date(received).toLocaleString('de-DE') + ' (deine Ortszeit).' : '';
+    const label = !connected ? 'Abruf fehlgeschlagen.' : !last ? 'Noch keine Messdaten verfügbar.' :
+      !Number.isFinite(age) || age < -60 ? 'Zeitstempel prüfen.' : age > 120 ? 'Messwerte veraltet.' : 'Messwerte aktuell.';
+    const message = label + time;
+    if (status.textContent !== message) status.textContent = message;
+    setTimeout(update, 15000);
+  }
+  update();
+</script>
+</body>
+</html>
