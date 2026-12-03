@@ -19,12 +19,13 @@
     @media(max-width:600px){.coop-api-grid{grid-template-columns:minmax(0,1fr)}}
     .coop-network-step li{margin-block:8px}
     .coop-network-flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:1rem 0}
-    .coop-network-flow div{border-top:3px solid var(--wb-blue);border-bottom:1px solid var(--wb-line);padding:8px 4px}
+    .coop-network-flow div,.coop-network-flow li{border-top:3px solid var(--wb-blue);border-bottom:1px solid var(--wb-line);padding:8px 4px}
+    ol.coop-network-flow{list-style:none;padding-inline-start:0}
     .coop-network-flow strong,.coop-network-flow small{display:block}
     .coop-network-flow small{margin-top:4px;color:var(--wb-muted)}
     .wb-book [data-p2-id="p2_0"] .p2-piece{min-width:0}
     .wb-book [data-p2-id="p2_0"] .p2-joined{max-width:100%}
-    @media(max-width:680px){.wb-book .wb-content{padding-inline:6px}.wb-book .wb-paper{padding-inline:14px}}
+    @media(max-width:680px){.wb-book .wb-content{padding-inline:6px}.wb-book .wb-paper{padding-inline:14px}.coop-network-flow{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
@@ -40,6 +41,15 @@
       <div><strong>ALKS ESP32</strong><small>sendet als HTTP-Client</small></div>
       <div><strong>Projekt-WLAN</strong><small>verbindet die Geräte über den Access Point</small></div>
       <div><strong>Raspberry Pi</strong><small>empfängt als Flask-Server</small></div>
+    </div>
+    <div class="wb-soft-callout coop-network-route"><strong>Dein Weg zum ersten echten Messwert</strong>
+      <ol class="coop-network-step">
+        <li><a href="#page-2">Projektnetz klären</a> und <a href="#page-3">ESP32 verbinden</a>: Der serielle Monitor zeigt die IP des ESP32.</li>
+        <li><a href="gruppe-b.html#page-3">Python-Dateien auf den Pi kopieren</a> und <a href="#page-4">Flask am Pi testen</a>: <code>GET /api/health</code> liefert <code>200</code>.</li>
+        <li><a href="#page-5">Von Windows lesen und einen Testwert schreiben</a>: <code>201</code> und danach derselbe Wert im Browser.</li>
+        <li>Erst danach den ESP32 senden lassen: <code>HTTP 201</code> im Monitor und eine neue Zeile in der echten CSV.</li>
+      </ol>
+      <p>Willst du zuerst verstehen, was ein POST tut? Lies <a href="#page-7">Seite 7</a> oder probiere das <a href="#page-9">API-Labor ohne Hardware</a>. Die Schlüsselübung auf <a href="#page-8">Seite 8</a> ist ein eigener Test auf dem Pi. Der erste Gerätetest läuft ohne Schreibschlüssel, nur im freigegebenen, abgeschotteten Projektnetz.</p>
     </div>
     <h2>Vier Ebenen: Vom Funksignal bis zum Messwert</h2>
     <dl>
@@ -143,9 +153,9 @@ ip -4 addr show dev wlan0</code></pre>
     <p>Öffne euren Projektordner mit <code>sensor_api.py</code>, <code>messwerte.py</code> und der eingerichteten Python-Umgebung, wie bei <a href="gruppe-b.html#page-3">Gruppe B</a> beschrieben. Nutze für die Verbindungsprobe eine eigene CSV-Datei. Beispiel auf dem Pi:</p>
     <pre class="coop-network-code"><code>cd ~/huehnerstall
 source .venv/bin/activate
-export COOP_DATA_FILE="$HOME/huehnerstall/daten/wlan-test.csv"
+export COOP_DATA_FILE="$HOME/huehnerstall/daten/test.csv"
 flask --app sensor_api run</code></pre>
-    <p>Öffne ein zweites Terminal <strong>auf dem Pi</strong> und rufe <code>curl -i http://127.0.0.1:5000/api/health</code> auf. Bei <code>200 OK</code> und <code>{"status":"ok"}</code> läuft die API lokal. <code>127.0.0.1</code> meint immer das Gerät selbst. Der ESP32 oder Windows kann damit nicht den Pi erreichen.</p>
+    <p>Lass dieses Terminal offen: Solange Flask läuft, wartet es auf Anfragen. Öffne ein zweites Terminal <strong>auf dem Pi</strong>. Wenn du von Windows aus arbeitest, öffnest du ein neues PowerShell-Fenster und meldest dich darin erneut per SSH am Pi an. Rufe dort <code>curl -i http://127.0.0.1:5000/api/health</code> auf. <code>-i</code> zeigt neben dem Inhalt auch die HTTP-Statuszeile. Bei <code>200 OK</code> und <code>{"status":"ok"}</code> läuft die API lokal. <code>127.0.0.1</code> meint immer das Gerät selbst: In PowerShell ohne SSH wäre das Windows, nicht der Pi.</p>
     <p>Zum erlaubten Test im Projektnetz beendest du Flask mit <kbd>Strg</kbd> + <kbd>C</kbd> und startest im selben Terminal <code>flask --app sensor_api run --host PI_IP</code>. Ersetze <code>PI_IP</code> durch die ermittelte IPv4-Adresse. Der Flask-Testserver bleibt ohne Debug-Modus und nur im freigegebenen Netz. Für Dauerbetrieb gilt die <a href="gruppe-b.html#page-6">Anleitung zu Gunicorn und systemd</a>. Öffne weder Routerports noch Schul-Firewalls selbst.</p>
     <div class="wb-section-break"></div>
     <div data-wb-type="mcq"><script type="application/json" class="wb-config">
@@ -169,9 +179,13 @@ $antwort = Invoke-WebRequest -UseBasicParsing -Uri "$basis/api/messwerte" `
   -Method Post -ContentType 'application/json' -Body $probe
 $antwort.StatusCode
 Invoke-RestMethod -Uri "$basis/api/aktuell"</code></pre>
-    <p>Erwartet: <code>201</code> für den gespeicherten POST. Kontrolliere bei Bedarf am Pi <code>tail -n 5 ~/huehnerstall/daten/wlan-test.csv</code>. Ein <code>200</code> bei <code>GET /api/health</code> bestätigt nur, dass diese Route erreichbar ist; erst der POST prüft auch die Speicherung.</p>
+    <p><code>$probe</code> enthält die Daten. <code>-Method Post</code> wählt den Schreibweg, <code>-ContentType</code> kündigt JSON an und <code>-Body</code> hängt die Daten an. <code>Invoke-RestMethod</code> ohne Methodenangabe macht hier einen GET und zeigt den letzten Datensatz an. Der Backtick am Ende der Zeile setzt den PowerShell-Befehl in der nächsten Zeile fort.</p>
+    <p>Erwartet: <code>201</code> für den gespeicherten POST. Öffne im Windows-Browser dieselbe Basisadresse ohne API-Pfad, also <code>http://PI_IP:5000/</code> mit eurer Pi-IP: Die Testanzeige sollte 21,5 °C zeigen. Kontrolliere am Pi mit <code>tail -n 5 ~/huehnerstall/daten/test.csv</code> die letzten fünf Zeilen. Ein <code>200</code> bei <code>GET /api/health</code> bestätigt nur, dass diese Route erreichbar ist; erst der POST prüft auch die Speicherung.</p>
     <h2>8. ESP32 senden lassen</h2>
-    <p>Wechsle auf eine getrennte Datei für reale Messwerte. Dazu beendest du den Testserver, setzt <code>COOP_DATA_FILE</code> auf den Pfad eurer echten CSV und startest Flask erneut mit der Projekt-IP. Im Projekt-Sketch muss <code>API_URL</code> auf <code>http://PI_IP:5000/api/messwerte</code> zeigen. Setze <code>WLAN_AKTIV</code> und <code>SENDEN</code> auf <code>true</code>, lade neu hoch und öffne wieder den seriellen Monitor bei 115200 Baud.</p>
+    <p>Beende Flask mit <kbd>Strg</kbd> + <kbd>C</kbd> im Server-Terminal und starte es mit einer getrennten Datei für echte Werte. Ersetze <code>PI_IP</code> im Befehl durch eure Adresse:</p>
+    <pre class="coop-network-code"><code>export COOP_DATA_FILE="$HOME/huehnerstall/daten/messwerte.csv"
+flask --app sensor_api run --host PI_IP</code></pre>
+    <p>Im Projekt-Sketch muss <code>API_URL</code> auf <code>http://PI_IP:5000/api/messwerte</code> zeigen. Setze <code>WLAN_AKTIV</code> und <code>SENDEN</code> auf <code>true</code>; <code>API_KEY</code> bleibt beim abgeschotteten Einstiegstest leer. Lade neu hoch und öffne den seriellen Monitor bei 115200 Baud.</p>
     <p><strong>Projekt-Nachweis:</strong> Im Monitor steht <code>HTTP 201</code>. Der jüngste Eintrag in der echten CSV enthält dieselben Werte mit Pi-Empfangszeit. Bei <code>DHT-Lesefehler</code> sendet der Sketch keinen POST. Das ist zunächst ein Sensorproblem, kein Beweis für einen WLAN-Ausfall.</p>
     <div class="wb-section-break"></div>
     <div data-wb-type="trace"><script type="application/json" class="wb-config">
@@ -229,6 +243,12 @@ Invoke-RestMethod -Uri "$basis/api/aktuell"</code></pre>
   <section data-wb-page="7" data-wb-page-title="API: Anfrage, Daten und Antwort">
     <h1>Wie kommt ein Messwert in die CSV?</h1>
     <p>Der ALKS ESP32 misst 21,5 °C, aber er darf nicht direkt in die Datei auf dem Pi schreiben. Stattdessen schickt er eine Anfrage an das Flask-Programm. Die <strong>API</strong> ist die vereinbarte Schnittstelle zwischen den Programmen: Sie legt fest, an welche Adresse der ESP32 sendet, wie er die Daten verpackt und welche Antwort er erwarten kann. Der <strong>API-Schlüssel</strong> ist dagegen nur ein optionaler Nachweis für den Schreibzugriff.</p>
+    <ol class="coop-network-flow" aria-label="Weg eines Messwerts">
+      <li><strong>ESP32 sendet</strong><small>POST mit JSON, bei aktivem Schreibschutz zusätzlich Schlüssel im Header</small></li>
+      <li><strong>Pi prüft</strong><small>Falls aktiv: Schlüssel prüfen. Danach Daten prüfen. Bei Fehler: Antwort, aber keine neue CSV-Zeile.</small></li>
+      <li><strong>Pi speichert</strong><small>Empfangszeit setzen, CSV-Zeile schreiben, <code>201</code> an den ESP32 zurückgeben.</small></li>
+    </ol>
+    <p>Ein zweiter, unabhängiger Vorgang ist das Lesen: <strong>Browser → GET <code>/api/aktuell</code> → Pi → JSON-Antwort an den Browser</strong>. <code>aktuell.json</code> ist nur ein optionaler Export. Der laufende Dienst erzeugt seine GET-Antwort aus der CSV, statt zwei Dateien parallel zu pflegen.</p>
     <div class="wb-section-break"></div>
     <h2>1. Der ESP32 wählt eine Route</h2>
     <p>In <code>http://huehnercam.local:5000/api/messwerte</code> stehen das Protokoll <code>http</code>, der Name des Pi, der Port <code>5000</code> und der Pfad <code>/api/messwerte</code>. Verwende die tatsächliche Pi-IP, falls der lokale Name nicht aufgelöst wird. Für die Route zählt auch die <strong>HTTP-Methode</strong>: <code>GET /api/messwerte</code> ist nicht dasselbe wie <code>POST /api/messwerte</code>.</p>
@@ -288,7 +308,11 @@ def receive():
     <p><code>@app.post</code> legt Methode und Pfad fest. <code>request.headers.get</code> liest den mitgesendeten Schlüssel; fehlt der Header, liefert es einen leeren Text. <code>compare_digest</code> vergleicht die Schlüssel. Das <code>return</code> beendet die Verarbeitung bei <code>401</code>. Nur wenn diese Prüfung passiert ist oder der Schutz beim Einstiegstest aus ist, liest der folgende Code mit <code>request.get_json()</code> die Messwerte, prüft sie und speichert sie.</p>
     <div class="wb-section-break"></div>
     <h2>3. Aktiviere den Schutz am Pi und teste ihn</h2>
-    <p>Verwende die aktualisierte <a href="material/gruppe-a/sensor_api.py">Datei <code>sensor_api.py</code></a>. Starte Flask mit gesetztem <code>COOP_API_KEY_FILE</code> und einer separaten Test-CSV neu. Für den ersten Test läuft Flask nur lokal: Betritt wie auf Seite 4 den Projektordner, aktiviere die Python-Umgebung und starte <code>flask --app sensor_api run</code> ohne <code>--host</code>. Ist die konfigurierte Schlüsseldatei nicht lesbar oder ungültig, bricht der Start ab, statt den Schutz still auszuschalten.</p>
+    <p>Verwende die <a href="material/gruppe-a/sensor_api.py">Datei <code>sensor_api.py</code></a> aus dem Projektpaket. Beende eure bisherige Test-API, bevor du Port 5000 neu belegst. Starte die Schlüsselprobe im <strong>selben Pi-Terminal, in dem du <code>COOP_API_KEY_FILE</code> gesetzt hast</strong>. <code>export</code> vererbt die Einstellung an Flask, nicht an andere Terminals. Ist die Schlüsseldatei nicht lesbar oder ungültig, bricht der Start ab.</p>
+    <pre class="coop-network-code"><code>cd ~/huehnerstall
+source .venv/bin/activate
+export COOP_DATA_FILE="$HOME/huehnerstall/daten/schluessel-test.csv"
+flask --app sensor_api run --host 127.0.0.1</code></pre>
     <p>Öffne ein zweites Pi-Terminal. Sende zuerst ohne Schlüssel; ergänze danach den Header aus der Datei. Erwarte zuerst <code>401</code>, dann <code>201</code> und insgesamt genau einen neuen Datensatz. Die Pipe übergibt den Schlüssel, ohne ihn in den Befehl einzutippen oder auszugeben.</p>
     <pre class="coop-network-code" tabindex="0" aria-label="Zwei lokale POST-Tests"><code>url='http://127.0.0.1:5000/api/messwerte'
 probe='{"temperature_c":21.5,"humidity_pct":64,"light_raw":1470}'
@@ -297,9 +321,10 @@ curl -i -H 'Content-Type: application/json' --data "$probe" "$url"
 key_file="$HOME/.config/huehnerstall/api.key"
 printf 'X-API-Key: %s\n' "$(cat "$key_file")" | \
   curl -i -H @- -H 'Content-Type: application/json' --data "$probe" "$url"</code></pre>
+    <p>Kontrolliere <code>tail -n 5 ~/huehnerstall/daten/schluessel-test.csv</code>. Vergleiche bei einer Wiederholung die Zeilenzahl vorher und nachher. Beende die Schlüsselprobe im Server-Terminal mit <kbd>Strg</kbd> + <kbd>C</kbd>. Wenn du danach zum abgeschotteten Einstiegstest zurückkehrst, entferne dort die Einstellung mit <code>unset COOP_API_KEY_FILE</code> und wähle wieder die passende CSV aus Seite 5.</p>
     <div class="wb-section-break"></div>
-    <h2>4. Setze denselben Schlüssel beim ESP32</h2>
-    <p>Trage den Schlüssel in die <strong>lokale Kopie</strong> des aktualisierten <a href="material/gruppe-a/messstation/messstation.ino">Messstations-Sketches</a> als Wert von <code>API_KEY</code> ein. Gib die Kopie mit eingetragenem Schlüssel nicht weiter. Beim Senden setzt der Sketch den Header vor dem POST. Ein leerer Wert sendet keinen Schlüssel und reicht deshalb nur für den Einstiegstest ohne Schreibschutz.</p>
+    <h2>4. Verstehe, wo der ESP32 den Schlüssel mitsenden würde</h2>
+    <p>Im <a href="material/gruppe-a/messstation/messstation.ino">Messstations-Sketch</a> bleibt <code>API_KEY</code> leer. Lies den Ausschnitt nur als Vorbereitung: Wäre ein Schlüssel eingetragen, würde der Sketch den Header vor dem POST setzen. <code>API_KEY[0]</code> prüft das erste Zeichen; <code>'\0'</code> an dieser Position bedeutet, dass der Text leer ist.</p>
     <pre class="coop-network-code" tabindex="0" aria-label="HTTP-Header im Arduino-Sketch"><code>http.addHeader("Content-Type", "application/json");
 if (API_KEY[0] != '\0') http.addHeader("X-API-Key", API_KEY);</code></pre>
     <p>Ein API-Schlüssel <strong>verschlüsselt nichts</strong>: Bei normalem HTTP ist er mitlesbar. Der Einstiegssketch verwendet noch einen unverschlüsselten Client. Für den Einsatz eines echten Schlüssels vom ESP32 aus braucht ihr eine freigegebene HTTPS-Projektadresse und einen TLS-fähigen Sketch, der das Serverzertifikat prüft. Ein Austausch der URL allein reicht nicht. Bis dahin bleibt der Schlüsseltest auf dem Pi. Der Flask-Entwicklungsserver ist nicht für den öffentlichen Betrieb gedacht.</p>
@@ -334,6 +359,7 @@ if (API_KEY[0] != '\0') http.addHeader("X-API-Key", API_KEY);</code></pre>
     </script></div>
     <div class="wb-section-break"></div>
     <h2>Welcher Schlüssel gehört wohin?</h2>
+    <p><strong>Schulcomputer → Pi per SSH:</strong> Du meldest dich zur Bedienung an; dein privater SSH-Schlüssel bleibt auf dem Computer. <strong>ESP32 → Pi per HTTP:</strong> Ein API-Schlüssel würde das Schreiben von Messwerten erlauben. <strong>Pi → Twitch oder YouTube:</strong> Ein Stream-Schlüssel ordnet die Videodaten dem richtigen Kanal zu. Keine dieser Berechtigungen ersetzt eine andere.</p>
     <ul>
       <li><strong>Messwert-API:</strong> Euer selbst erzeugter Schlüssel erlaubt dem ESP32, an den Pi zu schreiben. Der SSH-Zugang dient dagegen zur Anmeldung am Pi; ein etwaiger Upload-Token für die Schulhomepage ist wieder eine eigene Berechtigung.</li>
       <li><strong>Externe Daten-APIs:</strong> <a href="https://www.mathworks.com/help/thingspeak/channel-control.html">ThingSpeak</a> stellt im jeweiligen Kanal getrennte Lese- und Schreibschlüssel bereit. Für die <a href="https://developers.google.com/youtube/data/guides/authentication">YouTube Data API</a> richtest du Zugangsdaten in Google Cloud ein: je nach Zugriff einen API-Key oder OAuth 2.0. Für die <a href="https://dev.twitch.tv/docs/authentication/">Twitch-API</a> registrierst du eine App bei Twitch; sie arbeitet mit einer Client-ID und OAuth-Token.</li>
@@ -350,7 +376,16 @@ if (API_KEY[0] != '\0') http.addHeader("X-API-Key", API_KEY);</code></pre>
 </div>
 <script src="projekt-navigation.js"></script>
 <script src="../../assets/allgemeines_format.js"></script>
-<script>SBBook.autoMount(); SBBlocks.autoMount(); SBLibrary.autoMountAll();</script>
+<script>
+  SBBook.autoMount(); SBBlocks.autoMount(); SBLibrary.autoMountAll();
+  document.querySelectorAll('.coop-network-route a[href^="#page-"]').forEach(link => link.addEventListener('click', event => {
+    const target = document.querySelector('.wb-page-list a[href="' + link.hash + '"]');
+    if (target && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+      event.preventDefault();
+      target.click();
+    }
+  }));
+</script>
 <script src="material/api-uebung.js"></script>
 </body>
 </html>

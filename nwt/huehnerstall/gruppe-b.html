@@ -38,6 +38,7 @@
       <li><strong>Videobilder:</strong> NoIR-Kamera → CSI → Raspberry Pi → lokaler MJPEG-Test → bei Freigabe ein getrennter Streamingdienst → Schulhomepage.</li>
     </ul>
     <p>Du baust den gemeinsamen Messweg auch in Gruppe B selbst auf. Damit beide Gruppen zusammenarbeiten können, verwendet ihr dieselben Routen und Feldnamen wie <a href="gruppe-a.html">Gruppe A</a>. Auf demselben Pi startet ihr nur eine Sensor-API pro Port.</p>
+    <p><strong>Dein Übergabepunkt:</strong> Gib Gruppe A erst dann Pi-IP, Port 5000 und <code>/api/messwerte</code>, wenn du von Windows aus <strong>GET 200</strong> und <strong>POST 201</strong> nachweisen kannst. Gruppe A bringt den ESP32 mit funktionierender Messung und WLAN mit. Vergleicht gemeinsam den ersten echten Wert im Monitor, in der CSV und in der lokalen Anzeige. Für diesen Meilenstein brauchst du weder Tailscale noch einen Streamingdienst.</p>
     <div class="wb-section-break"></div>
     <h2>Projekt-Checkliste</h2>
     <div class="coop-checklist" id="groupb-checklist">
@@ -95,14 +96,18 @@ tailscale ip -4</code></pre>
 
   <section data-wb-page="3" data-wb-page-title="Python und Flask-API">
     <h1>Projektordner und Python-API anlegen</h1>
-    <pre class="coop-command"><code>sudo apt install python3 python3-pip python3-venv
+    <p><strong>Auf dem Pi</strong> (am Gerät oder nach der SSH-Anmeldung): Lege den Zielordner und eine Python-Umgebung nur für dieses Projekt an. Für die Paketinstallation braucht der Pi Zugang zu den zugelassenen Paketquellen.</p>
+    <pre class="coop-command"><code>sudo apt install python3 python3-pip python3-venv curl
 python3 --version
 mkdir -p ~/huehnerstall/daten
 cd ~/huehnerstall
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install Flask</code></pre>
-    <p>Die virtuelle Umgebung hält die Projektpakete getrennt vom Betriebssystem. In den Ordner kommen <a href="material/gruppe-a/sensor_api.py" download>sensor_api.py</a> (Routen), <a href="material/gruppe-a/messwerte.py" download>messwerte.py</a> (Prüfung und Speicherung) und <a href="material/gruppe-a/anzeige.html" download>anzeige.html</a> (Browserseite). Die beiden Python-Dateien und die HTML-Datei liegen nebeneinander. <code>daten/</code> bleibt für CSV und optionale Exporte reserviert.</p>
+    <p><code>mkdir -p</code> legt die Ordner an, falls sie fehlen. <code>venv</code> hält die Projektpakete vom Betriebssystem getrennt; <code>source</code> aktiviert die Umgebung nur für dieses Terminal. Beginne in jedem neuen Pi-Terminal für Python-Befehle mit <code>cd ~/huehnerstall</code> und <code>source .venv/bin/activate</code>.</p>
+    <p><strong>In Windows:</strong> Lade <a href="material/gruppe-a/sensor_api.py" download>sensor_api.py</a> (Routen), <a href="material/gruppe-a/messwerte.py" download>messwerte.py</a> (Prüfung und Speicherung) und <a href="material/gruppe-a/anzeige.html" download>anzeige.html</a> (Browserseite) in denselben Ordner herunter. Öffne diesen Ordner im Explorer, tippe <code>powershell</code> in die Adresszeile und drücke Enter. Führe den Kopierbefehl in diesem neuen Windows-Fenster aus, <strong>nicht in SSH</strong>:</p>
+    <pre class="coop-command"><code>scp sensor_api.py messwerte.py anzeige.html bbzstegen@huehnercam.local:huehnerstall/</code></pre>
+    <p><a href="https://man.openbsd.org/scp">scp</a> kopiert über SSH: Vor dem Ziel stehen die drei lokalen Dateinamen; hinter dem Doppelpunkt steht der Zielordner relativ zum Benutzerordner auf dem Pi. Falls der Name nicht aufgelöst wird, ersetze <code>huehnercam.local</code> durch eure bestätigte Pi-IP. Prüfe danach im <strong>Pi-Terminal</strong> mit <code>ls ~/huehnerstall</code>: Die drei Dateien müssen nebeneinander liegen. In <code>daten/</code> landen die CSV und optionale Exporte.</p>
     <h2>Eine Route selbst programmieren</h2>
     <p>Erstelle mit <code>nano api_uebung.py</code> eine erste Route. Speichere in Nano mit <kbd>Strg</kbd> + <kbd>O</kbd>, bestätige mit <kbd>Enter</kbd> und beende mit <kbd>Strg</kbd> + <kbd>X</kbd>:</p>
     <pre class="coop-command"><code>from flask import Flask
@@ -112,7 +117,15 @@ app = Flask(__name__)
 @app.get("/api/health")
 def health():
     return {"status": "ok"}</code></pre>
-    <p>Starte <code>flask --app api_uebung run</code> und prüfe vom Pi aus in einem zweiten Terminal <code>curl -i http://127.0.0.1:5000/api/health</code>. Der vollständige Dienst verwendet zusätzlich <code>POST /api/messwerte</code> zum Empfangen, <code>GET /api/aktuell</code> für den letzten Wert und <code>GET /</code> für die lokale Homepage. Lies den POST im Referenzcode und verfolge, an welcher Stelle ein unplausibler Wert zurückgewiesen wird.</p>
+    <p><code>@app.get</code> verknüpft den Pfad mit der Funktion darunter. Ruft ein Client den Pfad ab, führt Flask <code>health()</code> aus und verwandelt das zurückgegebene Wörterbuch in JSON.</p>
+    <p>Starte <code>flask --app api_uebung run</code> und lass das Terminal offen. Melde dich in einem zweiten Fenster erneut am Pi an und prüfe dort <code>curl -i http://127.0.0.1:5000/api/health</code>. Erwartet: <code>200 OK</code> und <code>{"status":"ok"}</code>. Der vollständige Dienst nutzt außerdem <code>POST /api/messwerte</code> zum Empfangen, <code>GET /api/aktuell</code> für den letzten Wert und <code>GET /</code> für die lokale Homepage.</p>
+    <details><summary>Den POST im Python-Programm Schritt für Schritt lesen</summary>
+      <ol>
+        <li><code>@app.post("/api/messwerte")</code> ruft <code>receive()</code> nur für einen POST auf diesen Pfad auf. Falls ein Schreibschlüssel konfiguriert ist, wird der Header zuerst geprüft.</li>
+        <li><code>request.is_json</code> prüft den angekündigten Inhaltstyp. <code>request.get_json()</code> liest den Body; <code>sensor_values()</code> prüft die Felder. Bei <code>415</code> oder <code>400</code> endet die Funktion vor dem Speichern.</li>
+        <li>Der Pi ergänzt seine UTC-Empfangszeit. <code>store.save(row)</code> schreibt danach die Zeile. Erst <code>return row, 201</code> bestätigt den gespeicherten Wert.</li>
+      </ol>
+    </details>
     <div class="wb-section-break"></div>
     <div data-wb-type="essay"><script type="application/json" class="wb-config">
     {"id":"groupb_api","title":"Vom JSON zur Speicherzeile","hint":"Beziehe dich auf sensor_api.py und messwerte.py.","fields":[{"key":"ablauf","label":"Ablauf des POST","kind":"textarea","prompt":"Erkläre, wie der Server JSON liest, Messwerte prüft, die Empfangszeit ergänzt und das Speichern bestätigt. Was passiert bei einer Luftfeuchte von 130 %?"}]}
@@ -122,18 +135,20 @@ def health():
 
   <section data-wb-page="4" data-wb-page-title="Testdaten und ESP32">
     <h1>API zuerst mit Testdaten, dann mit dem ESP32 prüfen</h1>
-    <p>Beende den Übungsserver mit <kbd>Strg</kbd> + <kbd>C</kbd>. Die folgenden Befehle laufen im Projektordner auf dem Pi mit aktiver Python-Umgebung. Ersetze <code>PI_IP</code> durch die freigegebene Adresse des Pi im Schulnetz; ohne Freigabe bleibt der Server nur auf <code>127.0.0.1</code> erreichbar.</p>
+    <p>Beende den Übungsserver mit <kbd>Strg</kbd> + <kbd>C</kbd>. Die folgenden Befehle laufen im Projektordner auf dem Pi mit aktiver Python-Umgebung. Ersetze <code>PI_IP</code> durch die freigegebene Projekt-IP des Pi. Nur im bereitgestellten, abgeschotteten Projektnetz testest du vom Windows-Rechner ohne API-Schlüssel. Wenn die Freigabe fehlt, starte Flask nur lokal mit <code>--host 127.0.0.1</code> und teste mit <a href="gruppe-a.html#page-4">curl im zweiten Pi-Terminal</a>.</p>
     <pre class="coop-command"><code>export COOP_DATA_FILE="$HOME/huehnerstall/daten/test.csv"
 flask --app sensor_api run --host PI_IP</code></pre>
     <h2>Test von Windows PowerShell</h2>
-    <pre class="coop-command"><code>$basis = 'http://huehnercam.local:5000'
-$antwort = Invoke-WebRequest `
+    <p>Öffne PowerShell auf Windows ohne SSH. Ersetze im folgenden Block <code>PI_IP</code> durch genau dieselbe Adresse wie beim Flask-Start. Führe zuerst den GET aus. Nur wenn er <code>status: ok</code> liefert, sende den fiktiven Datensatz:</p>
+    <pre class="coop-command"><code>$basis = 'http://PI_IP:5000'
+Invoke-RestMethod -Uri "$basis/api/health"
+$antwort = Invoke-WebRequest -UseBasicParsing `
   -Uri "$basis/api/messwerte" -Method Post `
   -ContentType 'application/json' `
   -Body '{"temperature_c":21.5,"humidity_pct":64,"light_raw":1470}'
 $antwort.StatusCode
 Invoke-RestMethod -Uri "$basis/api/aktuell"</code></pre>
-    <p>Ersetze den Hostnamen durch die Projekt-IP, falls <code>.local</code> nicht aufgelöst wird. Du erwartest <strong>HTTP 201</strong> und danach dieselben drei Testwerte mit <code>received_at_utc</code>. Eine Feuchte von 130 % ergibt HTTP 400; der zuletzt gespeicherte Datensatz ändert sich dadurch nicht. Testdaten kommen nicht in den späteren Echtbetrieb.</p>
+    <p>Du erwartest <strong>HTTP 201</strong> und danach dieselben drei Testwerte mit <code>received_at_utc</code>. Eine Feuchte von 130 % ergibt HTTP 400; der zuletzt gespeicherte Datensatz ändert sich dadurch nicht. Öffne danach die Basisadresse im Browser. Wenn der POST klappt, aber die Webseite fehlt, prüfe zuerst, ob <code>anzeige.html</code> neben <code>sensor_api.py</code> liegt.</p>
     <h2>ESP32 anschließen</h2>
     <p>Beende den Testserver und starte ihn mit <code>COOP_DATA_FILE="$HOME/huehnerstall/daten/messwerte.csv"</code> statt <code>test.csv</code>. Trage im gemeinsamen <a href="material/gruppe-a/messstation/messstation.ino" download>ESP32-Sketch</a> <code>http://PI_IP:5000/api/messwerte</code> ein. Aktiviere WLAN und Senden; Zugangsdaten bleiben lokal. Beginne für die Diagnose mit dem kurzen Standardintervall; für die Messreihe setzt du <code>MESSINTERVALL_MS = 60000</code>. Der Pi fragt den ESP32 nicht ab. Er wartet auf POST-Anfragen.</p>
     <div class="wb-section-break"></div>
@@ -155,6 +170,7 @@ cat daten/aktuell.json</code></pre>
     <p>Beende <code>tail -f</code> mit <kbd>Strg</kbd> + <kbd>C</kbd>. Bei einem Messwert pro Minute entstehen 60 pro Stunde, 1.440 pro Tag, 10.080 pro Woche und 525.600 in 365 Tagen. Beginne mit CSV und einer Sicherungskopie; prüfe später Dateigröße, Antwortzeit und Aufbewahrung. Für häufige Abfragen oder größere Reihen ist <a href="gruppe-a.html#page-6">SQLite optional</a>.</p>
     <h2>Lokale Homepage</h2>
     <p>Öffne die heruntergeladene <code>anzeige.html</code> mit <code>nano</code> und passe die Überschrift an. Die Seite liest über <code>fetch('./api/aktuell')</code> die aktuelle JSON-Antwort. Öffne im Schulnetz <code>http://huehnercam.local:5000/</code> oder die bestätigte Pi-IP. Nicht per Doppelklick auf die Datei öffnen: Der Browser braucht dieselbe Serveradresse für die API. Die Vorlage fragt die Daten etwa alle 15 Sekunden ab; das ist unabhängig vom 60-Sekunden-Messintervall.</p>
+    <p><code>fetch</code> stellt einen GET an denselben Server, von dem die Seite geladen wurde. Ist die Antwort <code>null</code>, läuft der Dienst, aber es gibt noch keinen gespeicherten Messwert. Bei einem Datensatz schreibt das Seitenprogramm die Felder mit Einheiten in die Anzeige; die Empfangszeit hilft dir, alte Werte zu erkennen. Aktualisieren im Browser löst keine Messung aus.</p>
     <figure class="coop-measure-preview">
       <figcaption><strong>Beispielansicht mit fiktiven Testdaten</strong></figcaption>
       <dl><div><dt>Temperatur</dt><dd>21,5 °C</dd></div><div><dt>Relative Luftfeuchte</dt><dd>64 %</dd></div><div><dt>Licht (ADC-Rohwert)</dt><dd>1470</dd></div></dl>

@@ -24,6 +24,7 @@
   <section data-wb-page="1" data-wb-page-title="1 · ESP32 und Sensoren">
     <h1>Gruppe A: Vom Sensor zur Homepage</h1>
     <p>Wie kannst du nachweisen, dass die Temperatur auf der Homepage wirklich vom Sensor stammt und nicht aus einem alten Test? Verfolge einen Messwert von Station zu Station. Teste erst lokal, bevor du Geräte oder Dienste verbindest.</p>
+    <p><strong>Absprachen mit Gruppe B:</strong> Du bringst den ESP32 bis zur seriell sichtbaren Messung und prüfst sein WLAN. Gruppe B bereitet den gemeinsamen Pi vor und gibt dir die getestete Pi-IP, den Port und den Pfad. Die Flask-Übung auf Seite 3 kannst du selbst am Pi machen; sprecht euch ab, damit nicht zwei Programme gleichzeitig Port 5000 belegen.</p>
     <ol class="coop-route">
       <li><a href="#page-1">Sensoren am ESP32 messen und seriell anzeigen</a></li>
       <li><a href="#page-2">ESP32 mit dem freigegebenen Schulnetz verbinden</a></li>
@@ -65,11 +66,12 @@
     <h1>Auf dem Raspberry Pi eine API programmieren</h1>
     <p>Der Pi ist der Server. Eine Route legt fest, was der Pi zu einer HTTP-Anfrage zurückgibt. <code>GET</code> fragt Daten ab; <code>POST</code> liefert hier einen neuen Datensatz. Programmiere und teste zuerst eine Route ohne Sensor und ohne Datei.</p>
     <h2>Erste Route: GET /api/health</h2>
-    <p>Kopiere den Ordner <code>material/gruppe-a</code> auf den Pi oder lade die Dateien über die Links der Kapitel herunter. Installiere die Pakete in einer virtuellen Umgebung. Starte den ersten Versuch nur auf dem Pi:</p>
-    <pre class="coop-command"><code>python3 -m venv .venv
+    <p>Richte <code>~/huehnerstall</code> ein und kopiere die Dateien wie in der <a href="gruppe-b.html#page-3">Anleitung mit Windows- und Pi-Befehlen</a>. Falls Gruppe B die Dateien und Flask bereits eingerichtet hat, nutzt ihr denselben Ordner und dieselbe Python-Umgebung. Für Diagramme und die weiteren Schritte brauchst du auch die <a href="material/gruppe-a/requirements.txt" download>requirements.txt</a>; kopiere sie mit demselben Verfahren in den Pi-Projektordner. Die folgenden Befehle laufen auf dem Pi:</p>
+    <pre class="coop-command"><code>cd ~/huehnerstall
+python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt</code></pre>
-    <p>Schreibe diesen Einstieg in <code>api_uebung.py</code>:</p>
+    <p>Öffne am Pi <code>nano api_uebung.py</code>. Trage diesen Code ein und speichere mit <kbd>Strg</kbd> + <kbd>O</kbd>, <kbd>Enter</kbd>, <kbd>Strg</kbd> + <kbd>X</kbd>:</p>
     <pre class="coop-command"><code>from flask import Flask
 
 app = Flask(__name__)
@@ -77,9 +79,10 @@ app = Flask(__name__)
 @app.get("/api/health")
 def health():
     return {"status": "ok"}</code></pre>
-    <p>Starte die Anwendung mit <code>flask --app api_uebung run</code> und rufe <code>curl -i http://127.0.0.1:5000/api/health</code> in einem zweiten Terminal auf. Ergänze danach selbst eine Route <code>/api/version</code>, die eine Versionsnummer als JSON ausgibt. Vergleiche beide Antworten mit einem absichtlich falschen Pfad.</p>
+    <p><code>Flask(__name__)</code> erzeugt die Anwendung. <code>@app.get("/api/health")</code> verbindet eine GET-Anfrage auf genau diesen Pfad mit der Funktion darunter. <code>return</code> gibt ein Python-Wörterbuch zurück; Flask macht daraus eine JSON-Antwort.</p>
+    <p>Starte am Pi <code>flask --app api_uebung run</code>. Lass das Terminal laufen und melde dich in einem zweiten Fenster erneut am Pi an. Rufe dort <code>curl -i http://127.0.0.1:5000/api/health</code> auf. Erwartet: <code>200 OK</code> und <code>{"status":"ok"}</code>. Ergänze selbst <code>/api/version</code> mit einer Versionsnummer als JSON. Starte Flask nach dem Speichern neu und vergleiche beide Antworten mit einem absichtlich falschen Pfad.</p>
     <h2>Vom Test zur Sensor-API</h2>
-    <p>Entwirf nun den Ablauf für einen POST: JSON lesen, Werte prüfen, Empfangszeit hinzufügen, speichern und antworten. Verwende anschließend <a href="material/gruppe-a/sensor_api.py" download>sensor_api.py</a> mit <a href="material/gruppe-a/messwerte.py" download>messwerte.py</a> als Referenz für deinen Entwurf. Das <a href="material/gruppe-a/requirements.txt" download>Abhängigkeitsverzeichnis</a> enthält die Python-Pakete für den gesamten Messweg.</p>
+    <p>Entwirf nun den Ablauf für einen POST: JSON lesen, Werte prüfen, Empfangszeit hinzufügen, speichern und antworten. Verwende anschließend <a href="material/gruppe-a/sensor_api.py" download>sensor_api.py</a> mit <a href="material/gruppe-a/messwerte.py" download>messwerte.py</a> als Referenz für deinen Entwurf.</p>
     <div class="wb-section-break"></div>
     <div data-wb-type="order"><script type="application/json" class="wb-config">
     {"id":"groupa_api_order","title":"Ordne den Ablauf eines gültigen POST","hint":"Was muss der Pi erledigen, bevor er das Speichern bestätigt?","items":["JSON aus der Anfrage lesen","Messwerte prüfen","Empfangszeit ergänzen","Datensatz speichern","HTTP 201 zurückgeben"],"shuffle":true}
@@ -95,15 +98,25 @@ def health():
     <h1>Messwerte senden und als CSV speichern</h1>
     <p>Der ESP32 sendet Temperatur in °C, relative Feuchte in Prozent und den ADC-Rohwert als Zahlen. Der Pi ergänzt <code>received_at_utc</code>: den Empfangszeitpunkt in UTC, nicht die Laufzeit seit dem ESP32-Start. Prüfe vorher die Uhr des Pi. Ungültige Messwerte kommen nicht in die Datei.</p>
     <h2>Zuerst mit Testdaten</h2>
-    <p>Beende den Übungsserver. Starte <code>flask --app sensor_api run</code> im Materialordner und sende vom Pi selbst einen ausdrücklich fiktiven Datensatz:</p>
+    <p>Beende den Übungsserver mit <kbd>Strg</kbd> + <kbd>C</kbd>. Starte die Sensor-API im Projektordner bei aktiver Python-Umgebung mit einer getrennten Datei für Testwerte:</p>
+    <pre class="coop-command"><code>export COOP_DATA_FILE="$HOME/huehnerstall/daten/test.csv"
+flask --app sensor_api run --host 127.0.0.1</code></pre>
+    <p>Sende aus dem zweiten Pi-Terminal einen fiktiven Datensatz:</p>
     <pre class="coop-command"><code>curl -i -X POST http://127.0.0.1:5000/api/messwerte \
   -H 'Content-Type: application/json' \
   -d '{"temperature_c":21.5,"humidity_pct":53.0,"light_raw":1470}'
 curl -i http://127.0.0.1:5000/api/aktuell</code></pre>
-    <p>Bei Erfolg liefert POST <code>201 Created</code>. <code>tail -n 5 ~/.smart-coop/messwerte.csv</code> zeigt die gespeicherte Zeile. Beim ersten Schreiben wird die Kopfzeile angelegt; danach wird jeweils eine Zeile angehängt. Teste einen falschen Wert und kontrolliere, dass die Datei unverändert bleibt. Trenne Test- und reale Daten: Starte für echte Messungen z. B. mit <code>export COOP_DATA_FILE="$HOME/.smart-coop/stall.csv"</code>.</p>
+    <p>Bei Erfolg liefert POST <code>201 Created</code>. <code>tail -n 5 ~/huehnerstall/daten/test.csv</code> zeigt die gespeicherte Zeile. Beim ersten Schreiben wird die Kopfzeile angelegt; danach wird jeweils eine Zeile angehängt. Teste mit 130 % Luftfeuchte: Bei <code>400</code> muss die Datei unverändert bleiben.</p>
     <h2>Dann mit dem ESP32</h2>
-    <p>Starte die API für den kurzen Labortest mit <code>flask --app sensor_api run --host PI_IP</code>; ersetze <code>PI_IP</code> durch die freigegebene Projekt-IP. Die unverschlüsselte lokale API ist nur für das abgeschottete Projektnetz gedacht. Dafür müssen ESP32 und Pi laut Schul-IT miteinander sprechen dürfen. Verwende weder Debug-Modus noch Portweiterleitung.</p>
-    <p>Setze im Sketch <code>API_URL</code> auf <code>http://PI_IP:5000/api/messwerte</code> und beide Schalter auf <code>true</code>. Kontrolliere im Monitor <code>HTTP 201</code> und suche genau diesen Messwert in der CSV-Datei. Bei Verbindungsfehlern speichert der ESP32 im Startcode keine Warteschlange; Lücken im Verlauf bleiben sichtbar.</p>
+    <p>Hat Gruppe B den Windows-Test noch nicht durchgeführt? Dann folgt gemeinsam <a href="06-netzwerk-http.html#page-4">dem Start an der freigegebenen Pi-IP</a> und danach <a href="06-netzwerk-http.html#page-5">dem Windows-Test</a>. Wechsle erst danach von <code>daten/test.csv</code> zur gemeinsamen Datei <code>daten/messwerte.csv</code>. Setze im Sketch <code>API_URL</code> auf <code>http://PI_IP:5000/api/messwerte</code> und beide Schalter auf <code>true</code>; im abgeschotteten Einstiegstest bleibt <code>API_KEY</code> leer. Nach dem Upload vergleicht ihr die serielle Ausgabe mit der gespeicherten Zeile.</p>
+    <details><summary>Was macht der Sketch zwischen Messung und HTTP-Antwort?</summary>
+      <ol class="coop-route">
+        <li><code>millis()</code> ist die Laufzeit des ESP32 in Millisekunden. Die Differenz zur letzten Messung sorgt dafür, dass der Sketch ungefähr alle fünf Sekunden misst.</li>
+        <li><code>analogRead</code> liefert die ADC-Rohwerte; der Sketch mittelt 16 davon. Bei ungültigem DHT-Wert (<code>isnan</code>) verlässt <code>return</code> diesen Schleifendurchlauf vor dem Senden.</li>
+        <li><code>snprintf</code> formt die drei Werte zu JSON mit den vereinbarten Feldnamen. <code>http.POST</code> schickt diesen Text als Body. <code>http.end()</code> gibt die verwendete HTTP-Verbindung frei.</li>
+        <li><code>HTTP 201</code> ist die Antwort des Servers auf erfolgreiches Speichern. Ein negativer Code kommt aus der Übertragungsbibliothek, nicht vom Server. Ohne WLAN wird nicht gesendet; der Sketch speichert keine Warteschlange für ausgefallene Übertragungen.</li>
+      </ol>
+    </details>
     <div class="wb-section-break"></div>
     <div data-wb-type="trace"><script type="application/json" class="wb-config">
     {"id":"groupa_post_trace","title":"Ablaufspur: Was landet in der CSV?","hint":"Die Datei enthält vor dem ersten Versuch zwei Datensätze. Arbeite die Zeilen der Reihe nach ab.","columns":[{"label":"Anfrage"},{"label":"HTTP-Status","hint":"Dreistelliger Code ohne Zusatz."},{"label":"Anzahl Datensätze danach","hint":"Ganze Zahl, ohne Kopfzeile."}],"rows":[{"cells":[{"given":"POST mit gültigen Werten"},{"answers":["201"]},{"answers":["3"]}]},{"cells":[{"given":"POST mit Feuchte = 130 %"},{"answers":["400"]},{"answers":["3"]}]},{"cells":[{"given":"GET /api/aktuell"},{"answers":["200"]},{"answers":["3"]}]}]}
@@ -116,7 +129,7 @@ curl -i http://127.0.0.1:5000/api/aktuell</code></pre>
     <p>Jede CSV-Zeile wird zu einem Punkt: Auf die x-Achse kommt die Empfangszeit, auf die y-Achse die Temperatur in °C. Verwende die Zeitstempel und nicht die Zeilennummer. Sonst wäre eine WLAN-Lücke im Diagramm genauso breit wie ein normaler Messabstand.</p>
     <p>Teste <a href="material/gruppe-a/diagramm.py" download>diagramm.py</a> mit der eindeutig fiktiven <a href="material/gruppe-a/beispielmessung.csv" download>Beispielmessung</a> aus fünf Messpunkten. Die Python-Datei speichert das Diagramm als PNG, auch am Pi ohne Bildschirm:</p>
     <pre class="coop-command"><code>python diagramm.py beispielmessung.csv --output temperatur.png</code></pre>
-    <p>Ersetze die Beispieldatei danach durch eine Kopie deiner echten Messreihe, etwa <code>stall.csv</code>. Nimm mindestens zehn Punkte auf. Prüfe beim Auswerten, ob ein scheinbarer Sprung von der Umgebung, einem Messfehler oder einer Übertragungslücke stammen könnte. Nutze auch <a href="05-messdaten.html">Messfehler und Datenqualität</a>.</p>
+    <p>Beim Befehl ist das erste Argument die Eingabe-CSV; nach <code>--output</code> steht der gewünschte Dateiname für das Bild. Ersetze die Eingabe danach durch eine Kopie von <code>daten/messwerte.csv</code>. Nimm mindestens zehn Punkte auf. Prüfe beim Auswerten, ob ein scheinbarer Sprung von der Umgebung, einem Messfehler oder einer Übertragungslücke stammen könnte. Nutze auch <a href="05-messdaten.html">Messfehler und Datenqualität</a>.</p>
     <div class="wb-section-break"></div>
     <div data-wb-type="mcq"><script type="application/json" class="wb-config">
     {"id":"groupa_plot","title":"Check: Lücke im Temperaturdiagramm","hint":"Wähle die Aussage, die durch die Daten gestützt wird.","questions":[{"text":"Zwischen 08:00 und 08:03 wurden keine Daten gespeichert. Was darfst du daraus schließen?","choices":[{"id":"a","label":"Die Temperatur fiel in dieser Zeit auf 0 °C."},{"id":"b","label":"Es fehlen Nachweise für die Temperatur in diesem Zeitraum."},{"id":"c","label":"Die Temperatur blieb drei Minuten konstant."}],"correct":["b"],"explain":"Die Lücke bedeutet nicht, dass der Messwert null, konstant oder linear verändert war."}]}
@@ -128,8 +141,9 @@ curl -i http://127.0.0.1:5000/api/aktuell</code></pre>
     <h1>Optional: Von CSV zu SQLite wechseln</h1>
     <p>Bleib bei CSV, solange eine kleine Messreihe ausreicht. SQLite lohnt sich, wenn du öfter nach Zeiträumen filtern oder viele Werte gezielt auswerten willst. Die API-Routen und das Datenformat für ESP32 und Homepage bleiben gleich; nur der Pi speichert anders.</p>
     <p>Beende die Sensor-API vor dem Import, damit während der Umstellung keine neuen Zeilen geschrieben werden. Behalte die CSV als Sicherung. <a href="material/gruppe-a/csv_nach_sqlite.py" download>csv_nach_sqlite.py</a> importiert nur in eine neue Zieldatei und meldet die Zahl der übernommenen Messungen.</p>
-    <pre class="coop-command"><code>python csv_nach_sqlite.py "$HOME/.smart-coop/stall.csv" "$HOME/.smart-coop/stall.sqlite3"
-export COOP_DATA_FILE="$HOME/.smart-coop/stall.sqlite3"</code></pre>
+    <pre class="coop-command"><code>cd ~/huehnerstall
+python csv_nach_sqlite.py daten/messwerte.csv daten/messwerte.sqlite3
+export COOP_DATA_FILE="$HOME/huehnerstall/daten/messwerte.sqlite3"</code></pre>
     <p>Vergleiche die Anzahl mit der CSV <em>ohne</em> Kopfzeile. Starte die API wieder mit denselben Netzwerkeinstellungen. Prüfe zuerst <code>GET /api/aktuell</code> und sende dann einen neuen Messwert. Die bisherigen Reihen kannst du weiterhin mit dem CSV-Diagrammskript auswerten. Für neue SQLite-Daten braucht das Skript einen CSV-Export oder eine SQLite-Abfrage statt <code>read_csv()</code>.</p>
     <div class="wb-section-break"></div>
     <div data-wb-type="reveal"><script type="application/json" class="wb-config">
@@ -140,6 +154,7 @@ export COOP_DATA_FILE="$HOME/.smart-coop/stall.sqlite3"</code></pre>
 
   <section data-wb-page="7" data-wb-page-title="8 · Öffentliche Homepage">
     <h1>Messwerte auf der öffentlichen Homepage anzeigen</h1>
+    <p><strong>Bis hierhin kannst du alles im Projektnetz testen.</strong> Für die öffentliche Anzeige muss die Schul-IT einen HTTPS-Server bereitstellen. Auf <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">GitHub Pages</a> läuft kein Flask-Programm; unsere Lernseite dort ist nicht die Messwert-API.</p>
     <p>Der <strong>Pi baut die Verbindung nach außen auf</strong> und überträgt ausschließlich den letzten freigegebenen Datensatz. Der Browser fragt nur den öffentlichen Webserver ab. Es werden weder Schulnetz-Adressen noch Zugangsdaten, die CSV-Historie oder Kamerabilder über diese Schnittstelle übertragen. Gruppe B betreut den separaten Kameradatenweg.</p>
     <ol class="coop-files">
       <li>Die Lehrkraft oder Schul-IT richtet auf einem freigegebenen HTTPS-Host <a href="material/gruppe-a/homepage.py" download>homepage.py</a>, <a href="material/gruppe-a/anzeige.html" download>anzeige.html</a> und <code>messwerte.py</code> ein. Die öffentliche App läuft hinter einem HTTPS-Reverse-Proxy mit einem WSGI-Server, z. B. <code>waitress-serve --listen=127.0.0.1:8000 --call homepage:create_app</code> nach Installation von Flask und Waitress. Für <code>COOP_PUBLIC_FILE</code> ist ein dauerhaftes, beschreibbares Verzeichnis <strong>außerhalb des Webroots</strong> nötig. Der öffentliche <code>POST /api/publish</code> ist token-geschützt, <code>GET /api/aktuell</code> absichtlich lesbar.</li>
