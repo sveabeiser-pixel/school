@@ -67,6 +67,28 @@ async function main(){
     });
     assert.equal(findings.blocks,37,'all interactions mounted');
     const go=async number=>page.locator(`.wb-page-list [data-wb-page="${number}"]`).evaluate(node=>node.click());
+    await go(2);
+    const puzzle=page.locator('[data-p2-id="basis_paare"]');
+    assert.ok(await puzzle.evaluate(node=>Boolean(node.__p2)),'pair task has an initialized controller');
+    assert.equal(await puzzle.locator('.p2-piece[role="button"]').count(),10,'all ten cards are interactive');
+    assert.equal(await puzzle.locator('[data-check]').isDisabled(),true,'check waits for all pairs');
+    for(const [left,right] of [['2','4'],['4','2'],['8','8'],['10','10'],['16','16']]){
+      await puzzle.locator(`[data-left-bank] [data-pair="${left}"]`).press('Enter');
+      await puzzle.locator(`[data-right-bank] [data-pair="${right}"]`).press('Enter');
+    }
+    await puzzle.locator('[data-check]').click();
+    assert.equal(await puzzle.locator('.p2-bad').count(),2,'incorrect matches are marked');
+    assert.match(await puzzle.locator('[data-score]').innerText(),/3\/5/);
+    await puzzle.locator('[data-reset]').click();
+    for(const pair of ['2','4','8','10','16']){
+      await puzzle.locator(`[data-left-bank] [data-pair="${pair}"]`).press('Enter');
+      await puzzle.locator(`[data-right-bank] [data-pair="${pair}"]`).press('Enter');
+    }
+    await puzzle.locator('[data-check]').click();
+    assert.equal(await puzzle.locator('.p2-ok').count(),5);
+    await page.reload();await go(2);
+    assert.equal(await puzzle.locator('.p2-joined').count(),5,'completed pairs persist');
+    await go(1);
     await page.locator('#bb-byte button[data-weight="128"]').click();
     assert.match(await page.locator('#bb-byte-output').innerText(),/193/);
     await go(6);
@@ -113,6 +135,7 @@ async function main(){
     assert.ok(fs.statSync(path.join(shots,'ergebnisse.pdf')).size>1000,'nonempty PDF export');
     assert.match(await page.locator('[data-wb-results]').innerText(),/0x41 entspricht 65/,'essay in results');
     assert.match(await page.locator('[data-wb-results]').innerText(),/Browserprüfung/);
+    assert.match(await page.locator('[data-wb-results]').innerText(),/Puzzle 1/,'pair task included in results');
     // Verify local links, including the preserved source PDFs.
     const links=await page.locator('link[href],script[src],a[href]').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('href')||n.getAttribute('src')).filter(x=>x&&!x.startsWith('#')&&!/^[a-z]+:/i.test(x)));
     for(const link of links)assert.ok(fs.existsSync(fileURLToPath(new URL(link,pathToFileURL(source)))),'missing '+link);
@@ -129,6 +152,21 @@ async function main(){
           assert.equal(await page.locator('input:visible,textarea:visible,.wb-submit-btn:visible').count(),0);
           assert.equal(await page.locator('[data-solution]').count(),37);
         }else{
+          await page.locator('.wb-page-list [data-wb-page="2"]').evaluate(node=>node.click());
+          for(const pair of ['2','4','8','10','16']){
+            await page.locator(`[data-left-bank] [data-pair="${pair}"]`).press('Enter');
+            await page.locator(`[data-right-bank] [data-pair="${pair}"]`).press('Enter');
+          }
+          // Place every category card so that layout checks include filled targets.
+          for(const number of [5,9]){
+            await page.locator(`.wb-page-list [data-wb-page="${number}"]`).evaluate(node=>node.click());
+            const chips=page.locator(`section[data-wb-page="${number}"] .wb-categorize-chip`);
+            for(let i=0;i<await chips.count();i++){
+              const chip=chips.nth(i), answer=await chip.getAttribute('data-answer');
+              await chip.press('Enter');
+              await page.locator(`section[data-wb-page="${number}"] .wb-categorize-zone[data-category="${answer}"]`).press('Enter');
+            }
+          }
           for(let number=1;number<=9;number++){
             const nav=page.locator(`.wb-page-list [data-wb-page="${number}"]`);
             assert.equal((await nav.innerText()).includes('SIM'),[1,6,7,8,9].includes(number));
@@ -150,6 +188,12 @@ async function main(){
               const head=document.querySelector('.wb-topbar').getBoundingClientRect();
               if(document.documentElement.scrollWidth>innerWidth+1)errors.push('horizontal overflow');
               if(document.querySelector('.wb-content').getBoundingClientRect().top<head.bottom-1)errors.push('header overlap');
+              for(const el of document.querySelectorAll('.p2-piece,.p2-joined,.p2-bank,.wb-categorize-zone,.wb-categorize-chip')){
+                if(!el.getClientRects().length)continue;
+                const r=el.getBoundingClientRect(), container=el.closest('.wb-block').getBoundingClientRect();
+                if(r.left<container.left-1||r.right>container.right+1)errors.push('assignment outside its block: '+el.className);
+                if(el.scrollWidth>el.clientWidth+1)errors.push('assignment content clipped: '+el.className);
+              }
               for(const el of document.querySelectorAll('.wb-topbar button,.wb-topbar select')){
                 const r=el.getBoundingClientRect();if(!r.width||getComputedStyle(el).display==='none')continue;
                 if(r.x<0||r.right>innerWidth+1||r.bottom>head.bottom+1)errors.push('header control outside viewport: '+el.className);
@@ -159,7 +203,7 @@ async function main(){
                 const rgba=s=>{const a=s.match(/[\d.]+/g)?.map(Number);return a?.length>=3?[...a.slice(0,3),a[3]??1]:[0,0,0,0];};
                 const over=(a,b)=>[...a.slice(0,3).map((v,i)=>v*a[3]+b[i]*(1-a[3])),1];
                 const light=c=>c.slice(0,3).map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0);
-                for(const parent of document.querySelectorAll('[data-solution] p,[data-solution] td,[data-solution] th,.bb-kicker,.bb-lab p,.bb-bit')){
+                for(const parent of document.querySelectorAll('[data-solution] p,[data-solution] td,[data-solution] th,.bb-kicker,.bb-lab p,.bb-bit,.p2-piece,.p2-col-title,.p2-score,.p2-hint,.wb-categorize-zone-head,.wb-categorize-chip')){
                   if(!parent.getClientRects().length)continue;
                   const chain=[];for(let el=parent;el;el=el.parentElement)chain.push(el);
                   const bg=chain.reverse().reduce((color,el)=>{
@@ -178,6 +222,10 @@ async function main(){
             views++;
           }
           if(width===390){
+            if(!isSolution){
+              await page.locator('.wb-page-list [data-wb-page="2"]').evaluate(node=>node.click());
+              await page.locator('[data-p2]').screenshot({path:path.join(shots,`assignment-${theme}-390.png`)});
+            }
             await page.locator('.wb-page-list [data-wb-page="9"]').evaluate(node=>node.click());
             await page.screenshot({path:path.join(shots,`${isSolution?'solution':'learning'}-${theme}-390.png`)});
           }
@@ -185,6 +233,21 @@ async function main(){
       }
       await context.close();
     }
+    const touchContext=await browser.newContext({viewport:{width:390,height:900},hasTouch:true,isMobile:true});
+    const touchPage=await touchContext.newPage();
+    touchPage.on('pageerror',error=>errors.push(error.message));
+    await touchPage.goto(pathToFileURL(source).href);
+    await touchPage.locator('.wb-page-list [data-wb-page="2"]').evaluate(node=>node.click());
+    await touchPage.locator('[data-left-bank] [data-pair="2"]').tap();
+    await touchPage.locator('[data-right-bank] [data-pair="2"]').tap();
+    assert.equal(await touchPage.locator('.p2-joined[data-correct="1"]').count(),1,'pair assignment by touch');
+    await touchPage.locator('.wb-page-list [data-wb-page="5"]').evaluate(node=>node.click());
+    const touchChip=touchPage.locator('.wb-categorize-chip').first();
+    const touchAnswer=await touchChip.getAttribute('data-answer');
+    await touchChip.tap();
+    await touchPage.locator(`.wb-categorize-zone[data-category="${touchAnswer}"]`).tap();
+    assert.equal(await touchPage.locator('.wb-categorize-zone .wb-categorize-chip').count(),1,'category assignment by touch');
+    await touchContext.close();
     assert.deepEqual(errors,[],'JavaScript exceptions');
     console.log(`${findings.assertions} arithmetic/encoding checks, interaction and persistence checks, PDF export and ${views} responsive page views passed. Screenshots: ${shots}`);
   }finally{await browser.close();}

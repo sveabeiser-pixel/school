@@ -77,10 +77,9 @@ async function main() {
       ['Physik: Weitere Themen und Planung', source => source.startsWith('physik_misc/') || source.startsWith('physik_1/')]
     ];
     const contents = groups.map(([title,filter]) => `      <h2>${escape(title)}</h2>\n      <ul class="index-material-list">\n${Object.keys(labels).filter(filter).map(source => `        <li class="index-material-item">${entry(source)}</li>`).join('\n')}\n      </ul>`).join('\n\n');
-    const catalog = `    <section data-wb-page="7" data-wb-page-title="Alle Links">\n      <h1>Alle Lernseiten und Musterlösungen</h1>\n      <p>Wähle eine Lernseite oder die zugehörige Musterlösung.</p>\n\n${contents}\n    </section>`;
-    const sectionPattern = /    <section data-wb-page="7"[^>]*>[\s\S]*?    <\/section>/;
+    const sectionPattern = /(    <section\b[^>]*\bdata-wb-page-title="Alle Links"[^>]*>)[\s\S]*?    <\/section>/;
     if (!sectionPattern.test(updated)) throw new Error('Die Index-Seite Alle Links wurde nicht gefunden.');
-    updated = updated.replace(sectionPattern,catalog);
+    updated = updated.replace(sectionPattern, (_, openingTag) => `${openingTag}\n      <h1>Alle Lernseiten und Musterlösungen</h1>\n      <p>Wähle eine Lernseite oder die zugehörige Musterlösung.</p>\n\n${contents}\n    </section>`);
     fs.writeFileSync(file,updated,'utf8');
     const directory = `# Lernseiten und Musterlösungen\n\nAutomatisch erzeugt mit \`node scripts/sync-index-musterloesungen.cjs\`.\n\n| Lernseite | Musterlösung |\n| --- | --- |\n${[...solutions].sort(([a],[b])=>a.localeCompare(b)).map(([source,solution])=>`| [${labels[source]}](${source}) | [Musterlösung](${solution}) |`).join('\n')}\n`;
     fs.writeFileSync(path.join(root,'MUSTERLOESUNGEN-VERZEICHNIS.md'),directory,'utf8');

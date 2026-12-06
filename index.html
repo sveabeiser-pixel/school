@@ -10,6 +10,7 @@
     .wb-book .wb-content{
       padding-top: 18px;
     }
+    .wb-book .wb-side-footer{display:none}
     .index-material-list{margin:12px 0;padding-left:22px;list-style:disc}
     .index-material-item{font-size:17px;line-height:1.55;min-width:0}
     .index-material-item + .index-material-item{margin-top:22px}
@@ -37,8 +38,7 @@
       "bookTitle":"school",
       "sectionTitle":"Übersicht interaktiver Lernseiten",
       "startPage": 1,
-      "submitLabel":"Übersicht anzeigen",
-      "onSubmit":"alert",
+      "enableResultsPage":false,
       "autoNav": true,
       "autoNavHeadings": ["h1","h2"],
       "autoNavIncludeBlocks": false,
@@ -89,31 +89,6 @@
       </div>
     </section>
 
-    <section data-wb-page="10" data-wb-page-title="Informatik">
-      <h1>Informatik</h1>
-      <p>Hier findest du die Informatik-Lernseiten zu Bits und Bytes, Zahlensystemen, Künstlicher Intelligenz und Sprachmodellen mit den zugehörigen Musterlösungen.</p>
-
-      <div class="wb-soft-callout">
-        <strong>Bits, Bytes und Zahlensysteme</strong>
-        <p>Rechne zwischen fünf Zahlensystemen um und untersuche Kommazahlen, Zweierkomplement, Datentypen und Zeichencodes.</p>
-        <ul class="index-material-list">
-          <li class="index-material-item"><a class="index-material-link" href="informatik/bits-bytes.html">Bits und Bytes: Zahlensysteme, Kommazahlen, Zweierkomplement, Datentypen und Hex-Zeichencodes</a><span class="index-solution-line"><a class="index-solution-link" href="informatik/bits-bytes-lampion73.html">Musterlösung: Bits und Bytes: Zahlensysteme, Kommazahlen, Zweierkomplement, Datentypen und Hex-Zeichencodes</a></span></li>
-        </ul>
-      </div>
-
-      <div class="wb-soft-callout">
-        <strong>Künstliche Intelligenz</strong>
-        <p>Untersuche, was KI-Systeme ausmacht, wie sie Probleme lösen und wie sich wissensbasierte KI und maschinelles Lernen unterscheiden.</p>
-        <ul class="index-material-list">
-          <li class="index-material-item"><a class="index-material-link" href="informatik/kuenstliche-intelligenz.html">Künstliche Intelligenz: Grundlagen, KI-Typen und Prolog-Labor</a><span class="index-solution-line"><a class="index-solution-link" href="informatik/kuenstliche-intelligenz-schatulle43.html">Musterlösung: Künstliche Intelligenz: Grundlagen, KI-Typen und Prolog-Labor</a></span></li>
-          <li class="index-material-item"><a class="index-material-link" href="informatik/kuenstliche-intelligenz2.html">Künstliche Intelligenz 2: Lernvarianten, Bilddaten-Downloads, Teachable Machine und Modellbewertung</a><span class="index-solution-line"><a class="index-solution-link" href="informatik/kuenstliche-intelligenz2-pergament87.html">Musterlösung: Künstliche Intelligenz 2: Lernvarianten, Bilddaten-Downloads, Teachable Machine und Modellbewertung</a></span></li>
-          <li class="index-material-item"><a class="index-material-link" href="informatik/kuenstliche-intelligenz3.htm">Künstliche Intelligenz 3: k-NN, Entscheidungsbäume, k-Means und lernende Agenten</a><span class="index-solution-line"><a class="index-solution-link" href="informatik/kuenstliche-intelligenz3-brosche62.html">Musterlösung: Künstliche Intelligenz 3: k-NN, Entscheidungsbäume, k-Means und lernende Agenten</a></span></li>
-          <li class="index-material-item"><a class="index-material-link" href="informatik/sprachmodelle.html">Sprachmodelle: N-Gramme, Transformer, Token-Auswahl und KI-Assistenten</a><span class="index-solution-line"><a class="index-solution-link" href="informatik/sprachmodelle-kaleidoskop29.html">Musterlösung: Sprachmodelle: N-Gramme, Transformer, Token-Auswahl und KI-Assistenten</a></span></li>
-        </ul>
-      </div>
-
-    </section>
-
     <section data-wb-page="3" data-wb-page-title="NWT">
       <h1>NWT</h1>
       <p>Im NWT-Bereich findest du eine Arduino-Reihe mit aufeinander aufbauenden Lernseiten und das vernetzte Technikprojekt Smart Chicken Coop.</p>
@@ -158,7 +133,32 @@
       <p class="wb-mini-note">Wenn du die Reihe neu beginnst, starte mit „Algorithmisch denken“ und wechsle danach zu Teil 1.</p>
     </section>
 
-    <section data-wb-page="4" data-wb-page-title="Physik: Kursstufe">
+    <section data-wb-page="4" id="page-10" data-wb-page-title="Informatik">
+      <h1>Informatik</h1>
+      <p>Hier findest du die Informatik-Lernseiten zu Bits und Bytes, Zahlensystemen, Künstlicher Intelligenz und Sprachmodellen mit den zugehörigen Musterlösungen.</p>
+
+      <div class="wb-soft-callout">
+        <strong>Bits, Bytes und Zahlensysteme</strong>
+        <p>Rechne zwischen fünf Zahlensystemen um und untersuche Kommazahlen, Zweierkomplement, Datentypen und Zeichencodes.</p>
+        <ul class="index-material-list">
+          <li class="index-material-item"><a class="index-material-link" href="informatik/bits-bytes.html">Bits und Bytes: Zahlensysteme, Kommazahlen, Zweierkomplement, Datentypen und Hex-Zeichencodes</a><span class="index-solution-line"><a class="index-solution-link" href="informatik/bits-bytes-lampion73.html">Musterlösung: Bits und Bytes: Zahlensysteme, Kommazahlen, Zweierkomplement, Datentypen und Hex-Zeichencodes</a></span></li>
+        </ul>
+      </div>
+
+      <div class="wb-soft-callout">
+        <strong>Künstliche Intelligenz</strong>
+        <p>Untersuche, was KI-Systeme ausmacht, wie sie Probleme lösen und wie sich wissensbasierte KI und maschinelles Lernen unterscheiden.</p>
+        <ul class="index-material-list">
+          <li class="index-material-item"><a class="index-material-link" href="informatik/kuenstliche-intelligenz.html">Künstliche Intelligenz: Grundlagen, KI-Typen und Prolog-Labor</a><span class="index-solution-line"><a class="index-solution-link" href="informatik/kuenstliche-intelligenz-schatulle43.html">Musterlösung: Künstliche Intelligenz: Grundlagen, KI-Typen und Prolog-Labor</a></span></li>
+          <li class="index-material-item"><a class="index-material-link" href="informatik/kuenstliche-intelligenz2.html">Künstliche Intelligenz 2: Lernvarianten, Bilddaten-Downloads, Teachable Machine und Modellbewertung</a><span class="index-solution-line"><a class="index-solution-link" href="informatik/kuenstliche-intelligenz2-pergament87.html">Musterlösung: Künstliche Intelligenz 2: Lernvarianten, Bilddaten-Downloads, Teachable Machine und Modellbewertung</a></span></li>
+          <li class="index-material-item"><a class="index-material-link" href="informatik/kuenstliche-intelligenz3.htm">Künstliche Intelligenz 3: k-NN, Entscheidungsbäume, k-Means und lernende Agenten</a><span class="index-solution-line"><a class="index-solution-link" href="informatik/kuenstliche-intelligenz3-brosche62.html">Musterlösung: Künstliche Intelligenz 3: k-NN, Entscheidungsbäume, k-Means und lernende Agenten</a></span></li>
+          <li class="index-material-item"><a class="index-material-link" href="informatik/sprachmodelle.html">Sprachmodelle: N-Gramme, Transformer, Token-Auswahl und KI-Assistenten</a><span class="index-solution-line"><a class="index-solution-link" href="informatik/sprachmodelle-kaleidoskop29.html">Musterlösung: Sprachmodelle: N-Gramme, Transformer, Token-Auswahl und KI-Assistenten</a></span></li>
+        </ul>
+      </div>
+
+    </section>
+
+    <section data-wb-page="5" id="page-4" data-wb-page-title="Physik: Kursstufe">
       <h1>Physik: Kursstufe</h1>
       <p>Hier findest du Seiten zu den Themen der Kursstufe in Baden-Württemberg, angelehnt an das Buch Dorn-Bader.</p>
 
@@ -223,7 +223,7 @@
       </div>
     </section>
 
-    <section data-wb-page="9" data-wb-page-title="Reine Übungsaufgaben">
+    <section data-wb-page="6" id="page-9" data-wb-page-title="Reine Übungsaufgaben">
       <h1>Reine Übungsaufgaben</h1>
       <p>Hier findest du Aufgaben zum Üben und Wiederholen bereits behandelter Unterrichtsinhalte.</p>
 
@@ -237,7 +237,7 @@
       </div>
     </section>
 
-    <section data-wb-page="5" data-wb-page-title="Physik: Akustik">
+    <section data-wb-page="7" id="page-5" data-wb-page-title="Physik: Akustik">
       <h1>Physik: Akustik</h1>
       <p>Akustik ist in dieser Übersicht ein eigener Teilbereich der Physik.</p>
 
@@ -254,34 +254,31 @@
       </div>
     </section>
 
-    <section data-wb-page="8" data-wb-page-title="Für Lehrkräfte">
-      <h1>Für Lehrkräfte</h1>
-      <p>Dieser Bereich ist nicht als Schüler:innen-Material gedacht. Er sammelt Hilfen für Lehrkräfte, die eigene interaktive Lernseiten erstellen, bearbeiten, prüfen und veröffentlichen möchten.</p>
+    <section data-wb-page="8" id="page-6" data-wb-page-title="Simulationen">
+      <h1>Simulationen auf einen Blick</h1>
+      <p>Diese Seite bündelt interaktive Simulationen zu Wellen und elektrischen Feldern. Du kannst damit Zusammenhänge selbst ausprobieren und Parameter direkt verändern.</p>
 
-      <div class="grid2">
-        <div class="wb-soft-callout">
-          <strong>HowTo: Lernseiten bauen</strong>
-          <p>Die Anleitung erklärt Programme, Konten, VS Code, GitHub, KI-Agenten, Interaktionsblöcke, SCORM und Qualitätskontrolle.</p>
-          <ul class="index-material-list">
-            <li class="index-material-item"><a class="index-material-link" href="howto-lehrkraefte.html">Lernseiten erstellen: Werkzeuge, GitHub, Interaktionen und SCORM</a></li>
-          </ul>
-        </div>
-        <div class="wb-soft-callout">
-          <strong>Technische Musterseite</strong>
-          <p>Die Musterseite zeigt die vorhandenen Interaktionsblöcke und das Book-Layout als technische Vorlage.</p>
-          <ul class="index-material-list">
-            <li class="index-material-item"><a class="index-material-link" href="assets/muster-book.html">Technische Vorlage: Book-Layout und alle Interaktionsblöcke</a></li>
-          </ul>
-        </div>
+      <div class="wb-soft-callout">
+        <strong>Wellen</strong>
+        <ul style="margin:0; padding-left:18px">
+          <li class="index-material-item"><a class="index-material-link" href="wellen/wellen-simulationen.html">Wellen-Simulationen: Schwingungen, Beugung, Reflexion und Interferenz</a><span class="index-solution-line"><a class="index-solution-link" href="wellen/wellen-simulationen-balkon82.html">Musterlösung: Wellen-Simulationen: Schwingungen, Beugung, Reflexion und Interferenz</a></span></li>
+        </ul>
+      </div>
+
+      <div class="wb-soft-callout">
+        <strong>Elektrische Felder</strong>
+        <ul style="margin:0; padding-left:18px">
+          <li class="index-material-item"><a class="index-material-link" href="felder/felder-simulationen.html">Felder-Simulationen: Elektrostatik, Leiterkraft, Teilchenbahnen, Induktions- und RC-Labor</a><span class="index-solution-line"><a class="index-solution-link" href="felder/felder-simulationen-hausschuh19.html">Musterlösung: Felder-Simulationen: Elektrostatik, Leiterkraft, Teilchenbahnen, Induktions- und RC-Labor</a></span></li>
+        </ul>
       </div>
 
       <div class="wb-callout">
-        <strong>Empfohlener Start</strong>
-        <p>Beginne mit der HowTo-Seite, richte GitHub und VS Code ein und lasse dir anschließend vom KI-Agenten eine erste kleine Testseite in einem Fachordner erstellen.</p>
+        <strong>Einordnung</strong>
+        <p>Nutze die Simulationen besonders dann, wenn du Ausbreitung, Reflexion, Interferenz, Beugung, Kondensatorfelder oder Teilchenbahnen nicht nur lesen, sondern unmittelbar beobachten und vergleichen willst.</p>
       </div>
     </section>
 
-    <section data-wb-page="7" data-wb-page-title="Alle Links">
+    <section data-wb-page="9" id="page-7" data-wb-page-title="Alle Links">
       <h1>Alle Lernseiten und Musterlösungen</h1>
       <p>Wähle eine Lernseite oder die zugehörige Musterlösung.</p>
 
@@ -395,27 +392,30 @@
       </ul>
     </section>
 
-    <section data-wb-page="6" data-wb-page-title="Simulationen">
-      <h1>Simulationen auf einen Blick</h1>
-      <p>Diese Seite bündelt interaktive Simulationen zu Wellen und elektrischen Feldern. Du kannst damit Zusammenhänge selbst ausprobieren und Parameter direkt verändern.</p>
+    <section data-wb-page="10" id="page-8" data-wb-page-title="Für Lehrkräfte">
+      <h1>Für Lehrkräfte</h1>
+      <p>Dieser Bereich ist nicht als Schüler:innen-Material gedacht. Er sammelt Hilfen für Lehrkräfte, die eigene interaktive Lernseiten erstellen, bearbeiten, prüfen und veröffentlichen möchten.</p>
 
-      <div class="wb-soft-callout">
-        <strong>Wellen</strong>
-        <ul style="margin:0; padding-left:18px">
-          <li class="index-material-item"><a class="index-material-link" href="wellen/wellen-simulationen.html">Wellen-Simulationen: Schwingungen, Beugung, Reflexion und Interferenz</a><span class="index-solution-line"><a class="index-solution-link" href="wellen/wellen-simulationen-balkon82.html">Musterlösung: Wellen-Simulationen: Schwingungen, Beugung, Reflexion und Interferenz</a></span></li>
-        </ul>
-      </div>
-
-      <div class="wb-soft-callout">
-        <strong>Elektrische Felder</strong>
-        <ul style="margin:0; padding-left:18px">
-          <li class="index-material-item"><a class="index-material-link" href="felder/felder-simulationen.html">Felder-Simulationen: Elektrostatik, Leiterkraft, Teilchenbahnen, Induktions- und RC-Labor</a><span class="index-solution-line"><a class="index-solution-link" href="felder/felder-simulationen-hausschuh19.html">Musterlösung: Felder-Simulationen: Elektrostatik, Leiterkraft, Teilchenbahnen, Induktions- und RC-Labor</a></span></li>
-        </ul>
+      <div class="grid2">
+        <div class="wb-soft-callout">
+          <strong>HowTo: Lernseiten bauen</strong>
+          <p>Die Anleitung erklärt Programme, Konten, VS Code, GitHub, KI-Agenten, Interaktionsblöcke, SCORM und Qualitätskontrolle.</p>
+          <ul class="index-material-list">
+            <li class="index-material-item"><a class="index-material-link" href="howto-lehrkraefte.html">Lernseiten erstellen: Werkzeuge, GitHub, Interaktionen und SCORM</a></li>
+          </ul>
+        </div>
+        <div class="wb-soft-callout">
+          <strong>Technische Musterseite</strong>
+          <p>Die Musterseite zeigt die vorhandenen Interaktionsblöcke und das Book-Layout als technische Vorlage.</p>
+          <ul class="index-material-list">
+            <li class="index-material-item"><a class="index-material-link" href="assets/muster-book.html">Technische Vorlage: Book-Layout und alle Interaktionsblöcke</a></li>
+          </ul>
+        </div>
       </div>
 
       <div class="wb-callout">
-        <strong>Einordnung</strong>
-        <p>Nutze die Simulationen besonders dann, wenn du Ausbreitung, Reflexion, Interferenz, Beugung, Kondensatorfelder oder Teilchenbahnen nicht nur lesen, sondern unmittelbar beobachten und vergleichen willst.</p>
+        <strong>Empfohlener Start</strong>
+        <p>Beginne mit der HowTo-Seite, richte GitHub und VS Code ein und lasse dir anschließend vom KI-Agenten eine erste kleine Testseite in einem Fachordner erstellen.</p>
       </div>
     </section>
   </div>
@@ -431,10 +431,10 @@
       if (!link || !overviewBook || event.defaultPrevented || event.button !== 0 ||
           event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       const target = link.getAttribute('href');
-      const match = /^#page-(\d+)$/.exec(target);
-      if (!match) return;
+      const section = document.getElementById(target.slice(1));
+      if (!section?.matches('section[data-wb-page]')) return;
       event.preventDefault();
-      overviewBook.showPage(Number(match[1]));
+      overviewBook.showPage(Number(section.dataset.wbPage));
       try { history.replaceState(null, '', target); } catch (_) {}
     });
   </script>

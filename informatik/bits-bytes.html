@@ -88,12 +88,38 @@
   <div class="wb-section-break"></div>
   <div data-wb-type="mcq"><script class="wb-config" type="application/json">{"id":"stellen_check","title":"Mini-Check: Gleiche Ziffern, anderer Wert","hint":"Wähle pro Frage genau eine Antwort und nutze die Basis zur Begründung.","shuffleChoices":true,"questions":[{"text":"Welchen Dezimalwert hat 10₄?","choices":[{"id":"a","label":"2"},{"id":"b","label":"4"},{"id":"c","label":"10"},{"id":"d","label":"14"}],"correct":["b"],"explain":"Die 1 steht an der Viererstelle: 1 × 4 + 0 × 1 = 4."},{"text":"Welcher Stellenwert gehört zur zweiten Nachkommastelle in Basis 8?","choices":[{"id":"a","label":"1/8"},{"id":"b","label":"1/16"},{"id":"c","label":"1/64"},{"id":"d","label":"64"}],"correct":["c"],"explain":"Die zweite Nachkommastelle hat den Wert 8 hoch −2 = 1/64."}]}</script></div>
   <div class="wb-section-break"></div>
-  <div data-p2 data-p2-id="basis_paare" data-p2-title="Zuordnung: Basis und Stellenwerte" data-p2-hint="Verbinde jedes System mit seinen ersten drei Stellenwerten links vom Komma.">
-    <div data-side="L" data-pair="2">Basis 2</div><div data-side="R" data-pair="2">1; 2; 4</div>
-    <div data-side="L" data-pair="4">Basis 4</div><div data-side="R" data-pair="4">1; 4; 16</div>
-    <div data-side="L" data-pair="8">Basis 8</div><div data-side="R" data-pair="8">1; 8; 64</div>
-    <div data-side="L" data-pair="10">Basis 10</div><div data-side="R" data-pair="10">1; 10; 100</div>
-    <div data-side="L" data-pair="16">Basis 16</div><div data-side="R" data-pair="16">1; 16; 256</div>
+  <div class="p2" data-p2 data-p2-id="basis_paare" data-p2-title="Zuordnung: Basis und Stellenwerte" data-p2-hint="Verbinde jedes System mit seinen ersten drei Stellenwerten links vom Komma.">
+    <div class="p2-hint">Wähle zuerst ein System und dann die passenden Stellenwerte. Du kannst die Karten auch aufeinander ziehen.</div>
+    <div class="p2-banks">
+      <div>
+        <div class="p2-col-title">Zahlensystem</div>
+        <div class="p2-bank" data-left-bank>
+          <div class="p2-piece p2-left" data-side="L" data-pair="2">Basis 2</div>
+          <div class="p2-piece p2-left" data-side="L" data-pair="4">Basis 4</div>
+          <div class="p2-piece p2-left" data-side="L" data-pair="8">Basis 8</div>
+          <div class="p2-piece p2-left" data-side="L" data-pair="10">Basis 10</div>
+          <div class="p2-piece p2-left" data-side="L" data-pair="16">Basis 16</div>
+        </div>
+      </div>
+      <div>
+        <div class="p2-col-title">Stellenwerte von rechts nach links</div>
+        <div class="p2-bank" data-right-bank>
+          <div class="p2-piece p2-right" data-side="R" data-pair="2">1; 2; 4</div>
+          <div class="p2-piece p2-right" data-side="R" data-pair="4">1; 4; 16</div>
+          <div class="p2-piece p2-right" data-side="R" data-pair="8">1; 8; 64</div>
+          <div class="p2-piece p2-right" data-side="R" data-pair="10">1; 10; 100</div>
+          <div class="p2-piece p2-right" data-side="R" data-pair="16">1; 16; 256</div>
+        </div>
+      </div>
+    </div>
+    <div class="p2-row">
+      <button class="wb-btn" type="button" data-shuffle>Mischen</button>
+      <button class="wb-btn" type="button" data-reset>Zurücksetzen</button>
+      <button class="wb-btn primary" type="button" data-check>Überprüfen</button>
+      <div class="p2-score" data-score aria-live="polite"></div>
+    </div>
+    <div class="p2-col-title">Deine verbundenen Paare</div>
+    <div class="p2-solved" data-solved></div>
   </div>
   <div class="wb-section-break"></div>
   <div data-wb-type="reveal"><script class="wb-config" type="application/json">{"id":"basis_transfer","title":"Weiterdenken: Wenn die Basis wächst","hint":"Vergleiche zuerst 10₂, 10₄ und 10₈.","question":"Was ändert sich an 100, wenn du nur die Basis von 2 auf 16 änderst?","answer":"Die Ziffernfolge bleibt gleich, aber ihr Wert wächst von 1 × 2² = 4 auf 1 × 16² = 256. Die Basis bestimmt die Stellenwerte. Eine größere Basis braucht außerdem einen größeren Ziffernvorrat."}</script></div>
