@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Interaktiver Lernpfad zu Bit, Byte, fünf Zahlensystemen, Kommazahlen, Zweierkomplement und Datentypen mit Zeichencodes in Hexadezimal.">
+  <title>Bits und Bytes – Zahlen und Zeichen speichern</title>
+  <link rel="stylesheet" href="../assets/allgemeines_format.css">
+  <link rel="stylesheet" href="bits-bytes.css">
+</head>
+<body>
+<div data-wb-book>
+<script class="wb-book-config" type="application/json">
+{"bookTitle":"Bits & Bytes","sectionTitle":"Zahlen und Zeichen speichern","startPage":1,"autoNav":true,"autoNavHeadings":["h1","h2"],"autoNavIncludeBlocks":false,"autoNavGroupTitle":"Deine Lernroute","onSubmit":"exportResults","enableResultsPage":true,"submitLabel":"Ergebnisse & Abgabe","resultsPageTitle":"Ergebnisse","themeDefault":"default","studentNameStorageKey":"bits_bytes_student"}
+</script>
+
+<section data-wb-page="1" data-wb-page-title="Start · Bit und Byte" data-wb-simulation>
+  <div class="bb-kicker">01 · Grundlagen der Datenspeicherung</div>
+  <h1>Ein Bitmuster – viele Bedeutungen</h1>
+  <p class="bb-lead">Wie kann <code>01000001</code> gleichzeitig für eine Zahl und für einen Buchstaben stehen? Du gehst vom einzelnen Bit über fünf Zahlensysteme bis zu negativen Zahlen, Gleitkommazahlen und Zeichen.</p>
+  <div class="wb-section-break"></div>
+  <div class="bb-grid">
+    <div class="bb-card"><h3>Deine Lernziele</h3><ul><li>Du rechnest zwischen Basis 2, 4, 8, 10 und 16 um – auch mit Komma.</li><li>Du liest und bildest negative Zahlen im Zweierkomplement.</li><li>Du unterscheidest int, float, double und char.</li><li>Du liest Zeichencodes und UTF-8-Bytes als Hexzahlen.</li></ul></div>
+    <div class="bb-card"><h3>So arbeitest du</h3><p>Lies die Beispiele und löse die Aufgaben zuerst selbst. Die 15 Originalaufgaben des Arbeitsblatts bearbeitest du mit Rechenwegen im Heft. Experimentierfelder nutzt du anschließend für eigene Rückproben.</p><div class="wb-section-break"></div><p>Digitale Checks und Freitexte werden auf diesem Gerät gespeichert. Über „Ergebnisse &amp; Abgabe“ sammelst du sie für den Export. Heftaufgaben gibst du zusätzlich nach Absprache ab.</p><div class="wb-section-break"></div></div>
+  </div>
+  <div class="wb-section-break"></div>
+  <div data-wb-type="reveal"><script class="wb-config" type="application/json">{"id":"start_ziel","title":"Was kannst du danach?","hint":"Überlege zuerst selbst, welche Angaben einem Bitmuster seine Bedeutung geben.","question":"Reicht 01000001 allein, um zu wissen, was gespeichert ist?","answer":"Nein. Als vorzeichenlose Binärzahl ist es 65. In ASCII ist derselbe Code der Buchstabe A. Du brauchst die vereinbarte Darstellung, den Datentyp und bei Text die Zeichencodierung. Ein Bitmuster trägt seine Bedeutung nicht von selbst."}</script></div>
+  <div class="wb-section-break"></div>
+  <h2>Bit und Byte</h2>
+  <p>Wie speichert ein Computer Zahlen und Zeichen? Er verwendet Bits. Ein Datentyp legt fest, wie ein Programm diese Bits deutet und mit ihnen rechnet.</p>
+  <div class="wb-section-break"></div>
+  <h3>Was ist ein Bit?</h3>
+  <p>Ein Bit ist die kleinste binäre Informationseinheit. Es kann genau zwei Werte annehmen: 0 oder 1. Der Name kommt von <em>binary digit</em>, also „binäre Ziffer“. Technisch lassen sich die beiden Werte zum Beispiel durch zwei unterscheidbare Spannungsbereiche darstellen.</p>
+  <div class="wb-section-break"></div>
+  <p>Ein Bit kann eine Ja-Nein-Information ausdrücken, etwa „Schalter aus/ein“. Zwei Bits ergeben vier mögliche Muster: 00, 01, 10 und 11.</p>
+  <div class="wb-section-break"></div>
+  <div class="bb-merke"><strong>Die Grundregel:</strong> Mit n Bit gibt es 2<sup>n</sup> verschiedene Bitmuster. Jedes zusätzliche Bit verdoppelt die Anzahl der Möglichkeiten.</div>
+  <h3>Was ist ein Byte?</h3>
+  <p>Ein Byte besteht in den hier betrachteten Systemen aus 8 Bit. Es besitzt also 2<sup>8</sup> = 256 verschiedene Bitmuster. Deutet man sie als ganze Zahlen ohne Vorzeichen, reichen die Werte von 0 bis 255. Die Null zählt als ein möglicher Wert mit.</p>
+  <div class="wb-section-break"></div>
+  <div class="bb-lab" data-wb-simulation>
+    <h3>Byte-Labor: Schalte die acht Bits</h3>
+    <p>Starte mit dem Muster aus dem Infoblatt: 01000001. Klicke ein Bit an und beobachte den Zahlenwert.</p><div class="wb-section-break"></div>
+    <div id="bb-byte" class="bb-bits" aria-label="Acht schaltbare Bits"></div>
+    <div id="bb-byte-output" class="bb-output" aria-live="polite"></div>
+  </div>
+  <p><strong>Warum steht dort 65?</strong> Im Dezimalsystem haben die Stellen die Werte 1, 10, 100 usw. Im Binärsystem sind es von rechts nach links 1, 2, 4, 8, 16 usw. Man addiert die Stellenwerte, an denen eine 1 steht. Im Beispiel sind das 64 und 1.</p>
+  <div class="wb-section-break"></div>
+  <h3>Einheiten richtig lesen</h3>
+  <p>Bit wird häufig mit bit oder b abgekürzt, Byte mit B. Deshalb entsprechen 16 B genau 128 bit. Außerdem gilt: 1 kB = 1 000 B, während 1 KiB = 1 024 B ist.</p>
+  <div class="wb-section-break"></div>
+  <div class="bb-merke"><strong>Merke:</strong> Bit und Byte sind Einheiten für Datenmengen. Integer, float, double und char sind Datentypen: Sie bestimmen, was gespeicherte Bitmuster bedeuten.</div>
+  <div class="wb-section-break"></div>
+  <div data-wb-type="cloze"><script class="wb-config" type="application/json">{"id":"bit_sicherung","title":"Stopp & check: Einheiten und Möglichkeiten","hint":"Setze die Begriffe und Zahlen ein.","bank":["8","256","255","Datentyp","verdoppelt"],"segments":[{"t":"text","v":"Ein Byte besteht aus "},{"t":"gap","a":"8"},{"t":"text","v":" Bit. Es besitzt "},{"t":"gap","a":"256"},{"t":"text","v":" Bitmuster; der größte unsigned-Wert ist "},{"t":"gap","a":"255"},{"t":"text","v":". Ein weiteres Bit "},{"t":"gap","a":"verdoppelt"},{"t":"text","v":" die Möglichkeiten. Der "},{"t":"gap","a":"Datentyp"},{"t":"text","v":" legt fest, wie die Bits gedeutet werden."}]}</script></div>
+  <div class="wb-section-break"></div>
+  <div data-wb-type="heftaufgabe"><script class="wb-config" type="application/json">{"id":"byte_experiment","title":"Experiment: Ein einziges Bit ändern","hint":"Notiere deine Vorhersage im Heft und prüfe sie dann im Byte-Labor.","tasks":[{"prompt":"Stelle 01000001 ein. Ändere ausschließlich das Bit mit Stellenwert 128. Welcher unsigned-Wert entsteht? Begründe die Änderung.","hint":"Addiere den neu eingeschalteten Stellenwert zum bisherigen Wert."},{"prompt":"Wie viele Bitmuster sind mit 9 Bit möglich? Rechne außerdem 3 KiB und 3 kB jeweils in Byte und Bit um.","hint":"Ein zusätzliches Bit verdoppelt die Möglichkeiten. Beachte den Unterschied zwischen 1 024 und 1 000."}]}</script></div>
+  <div class="wb-section-break"></div>
+  <div class="bb-merke"><strong>Jetzt hast du das gelernt:</strong> Bits speichern zwei Zustände. Acht Bits bilden ein Byte mit 256 möglichen Mustern. Die Bedeutung entsteht durch eine vereinbarte Interpretation.</div>
+</section>
+
+<section data-wb-page="2" data-wb-page-title="Fünf Stellenwertsysteme">
+  <div class="bb-kicker">02 · Input 1 / 6</div>
+  <h1>Eine Zahl – mehrere Schreibweisen</h1>
+  <p>Du lernst, dieselbe Zahl in verschiedenen Stellenwertsystemen zu schreiben. Der Wert bleibt dabei gleich. Wir betrachten zunächst nur nichtnegative Zahlen.</p>
+  <div class="wb-section-break"></div>
+  <h2>Die Basis bestimmt die Stellenwerte</h2>
+  <p>Im Zehnersystem bedeutet 243: 2 Hunderter, 4 Zehner und 3 Einer. Jeder Schritt nach links macht den Stellenwert zehnmal so groß. In einem System mit der Basis b wird er jeweils b-mal so groß.</p>
+  <div class="wb-section-break"></div>
+  <div class="bb-equation">243<sub>10</sub> = 2 × 100 + 4 × 10 + 3 × 1</div>
+  <div class="bb-table" tabindex="0" role="region" aria-label="Die fünf Zahlensysteme"><table><thead><tr><th>System</th><th>Basis</th><th>Erlaubte Ziffern</th><th>Stellenwerte von rechts nach links</th></tr></thead><tbody>
+    <tr><td>Dezimal / Zehnersystem</td><td>10</td><td>0 bis 9</td><td>1; 10; 100; 1 000; …</td></tr>
+    <tr><td>Binär / Zweiersystem</td><td>2</td><td>0; 1</td><td>1; 2; 4; 8; 16; 32; …</td></tr>
+    <tr><td>Vierersystem</td><td>4</td><td>0; 1; 2; 3</td><td>1; 4; 16; 64; …</td></tr>
+    <tr><td>Oktal / Achtersystem</td><td>8</td><td>0 bis 7</td><td>1; 8; 64; 512; …</td></tr>
+    <tr><td>Hexadezimal</td><td>16</td><td>0 bis 9 und A bis F</td><td>1; 16; 256; 4 096; …</td></tr>
+  </tbody></table></div>
+  <h3>Die Basis immer dazuschreiben</h3>
+  <p>Die kleine Zahl unten nennt die Basis: 10<sub>2</sub> bedeutet „eine Zweierstelle und null Einer“ und hat den Wert 2<sub>10</sub>. Dagegen hat 10<sub>16</sub> den Wert 16<sub>10</sub>. Die Basis ist kein Teil der Ziffernfolge.</p>
+  <div class="wb-section-break"></div>
+  <h2>Was bedeuten Potenzen?</h2>
+  <p>2<sup>3</sup> = 2 × 2 × 2 = 8. Für jede Basis gilt: b<sup>0</sup> = 1. Negative Exponenten führen zu Brüchen: 2<sup>−1</sup> = 1/2 und 2<sup>−2</sup> = 1/4.</p>
+  <div class="wb-section-break"></div>
+  <div class="bb-table" tabindex="0" role="region" aria-label="Stellenwerte um das Komma"><table><thead><tr><th>Position</th><th>3</th><th>2</th><th>1</th><th>0</th><th>Komma</th><th>−1</th><th>−2</th><th>−3</th></tr></thead><tbody><tr><th>Allgemein</th><td>b³</td><td>b²</td><td>b</td><td>1</td><td>,</td><td>1/b</td><td>1/b²</td><td>1/b³</td></tr><tr><th>Binär</th><td>8</td><td>4</td><td>2</td><td>1</td><td>,</td><td>1/2</td><td>1/4</td><td>1/8</td></tr></tbody></table></div>
+  <h3>Anschluss an Bit und Byte</h3>
+  <p>Eine Binärziffer lässt sich durch ein Bit darstellen. 8 Bit bilden ein Byte. Führende Nullen verändern den Wert einer positiven Zahl nicht: 00001001<sub>2</sub> = 1001<sub>2</sub> = 9<sub>10</sub>.</p>
+  <div class="wb-section-break"></div>
+  <div class="bb-merke"><strong>Merksatz:</strong> Wert = Summe aus Ziffer × Stellenwert. Damit kannst du aus jedem der fünf Systeme ins Dezimalsystem wechseln.</div>
+  <div class="wb-section-break"></div>
+  <div data-wb-type="mcq"><script class="wb-config" type="application/json">{"id":"stellen_check","title":"Mini-Check: Gleiche Ziffern, anderer Wert","hint":"Wähle pro Frage genau eine Antwort und nutze die Basis zur Begründung.","shuffleChoices":true,"questions":[{"text":"Welchen Dezimalwert hat 10₄?","choices":[{"id":"a","label":"2"},{"id":"b","label":"4"},{"id":"c","label":"10"},{"id":"d","label":"14"}],"correct":["b"],"explain":"Die 1 steht an der Viererstelle: 1 × 4 + 0 × 1 = 4."},{"text":"Welcher Stellenwert gehört zur zweiten Nachkommastelle in Basis 8?","choices":[{"id":"a","label":"1/8"},{"id":"b","label":"1/16"},{"id":"c","label":"1/64"},{"id":"d","label":"64"}],"correct":["c"],"explain":"Die zweite Nachkommastelle hat den Wert 8 hoch −2 = 1/64."}]}</script></div>
+  <div class="wb-section-break"></div>
+  <div data-p2 data-p2-id="basis_paare" data-p2-title="Zuordnung: Basis und Stellenwerte" data-p2-hint="Verbinde jedes System mit seinen ersten drei Stellenwerten links vom Komma.">
+    <div data-side="L" data-pair="2">Basis 2</div><div data-side="R" data-pair="2">1; 2; 4</div>
+    <div data-side="L" data-pair="4">Basis 4</div><div data-side="R" data-pair="4">1; 4; 16</div>
+    <div data-side="L" data-pair="8">Basis 8</div><div data-side="R" data-pair="8">1; 8; 64</div>
+    <div data-side="L" data-pair="10">Basis 10</div><div data-side="R" data-pair="10">1; 10; 100</div>
+    <div data-side="L" data-pair="16">Basis 16</div><div data-side="R" data-pair="16">1; 16; 256</div>
+  </div>
+  <div class="wb-section-break"></div>
+  <div data-wb-type="reveal"><script class="wb-config" type="application/json">{"id":"basis_transfer","title":"Weiterdenken: Wenn die Basis wächst","hint":"Vergleiche zuerst 10₂, 10₄ und 10₈.","question":"Was ändert sich an 100, wenn du nur die Basis von 2 auf 16 änderst?","answer":"Die Ziffernfolge bleibt gleich, aber ihr Wert wächst von 1 × 2² = 4 auf 1 × 16² = 256. Die Basis bestimmt die Stellenwerte. Eine größere Basis braucht außerdem einen größeren Ziffernvorrat."}</script></div>
+  <div class="wb-section-break"></div>
+</section>
+
+<section data-wb-page="3" data-wb-page-title="Dezimal ↔ Binär">
+  <div class="bb-kicker">03 · Input 2 / 6 · Arbeitsblatt 1–3</div>
+  <h1>Dezimal ↔ Binär: ganze Zahlen</h1>
+  <h2>Binär → Dezimal: Stellenwerte addieren</h2>
+  <div class="bb-table" tabindex="0" role="region" aria-label="Stellenwertbeispiel 101001"><table><thead><tr><th>Stellenwert</th><th>32</th><th>16</th><th>8</th><th>4</th><th>2</th><th>1</th></tr></thead><tbody><tr><th>101001₂</th><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td></tr></tbody></table></div>
+  <div class="bb-equation">101001<sub>2</sub> = 1 × 32 + 0 × 16 + 1 × 8 + 0 × 4 + 0 × 2 + 1 × 1 = 41<sub>10</sub></div>
+  <h2>Dezimal → Binär: wiederholt durch 2 teilen</h2>
+  <ol><li>Teile die ganze Zahl durch 2 und notiere den ganzzahligen Quotienten und den Rest 0 oder 1.</li><li>Rechne mit dem Quotienten weiter, bis der Quotient 0 ist.</li><li>Lies die Reste von unten nach oben.</li></ol>
+  <div class="bb-table" tabindex="0" role="region" aria-label="29 durch wiederholte Division umrechnen"><table><thead><tr><th>Zahl : 2</th><th>Quotient</th><th>Rest</th></tr></thead><tbody><tr><td>29 : 2</td><td>14</td><td>1 ← letzte Ziffer</td></tr><tr><td>14 : 2</td><td>7</td><td>0</td></tr><tr><td>7 : 2</td><td>3</td><td>1</td></tr><tr><td>3 : 2</td><td>1</td><td>1</td></tr><tr><td>1 : 2</td><td>0</td><td>1 ← erste Ziffer</td></tr></tbody></table></div>
+  <p>Reste rückwärts: 1 1 1 0 1. Also 29<sub>10</sub> = 11101<sub>2</sub>.</p><div class="wb-section-break"></div>
+  <h3>Warum liest man rückwärts?</h3>
+  <p>Bei 29 = 2 × 14 + 1 ist der erste Rest die Einerstelle. Beim nächsten Teilen findet man die Zweierstelle, danach die Viererstelle usw. Die Rechnung liefert die Ziffern also von rechts nach links.</p><div class="wb-section-break"></div>
+  <h3>Anschaulicher Einstieg: die passenden Zweierpakete suchen</h3>
+  <p>Für 29 nimmst du zuerst 16. Es bleiben 13. Dann nimmst du 8, danach 4 und schließlich 1. Für 2 bleibt kein Paket: 29 = 16 + 8 + 4 + 1. Die Stellen 16, 8, 4, 2, 1 erhalten daher die Ziffern 1 1 1 0 1.</p><div class="wb-section-break"></div>
+  <h3>Die Rückprobe gehört dazu</h3>
+  <p>11101<sub>2</sub> = 16 + 8 + 4 + 0 + 1 = 29<sub>10</sub>. Die Rückprobe muss die Ausgangszahl ergeben. Die Zahl 0 schreibst du einfach als 0<sub>2</sub>.</p><div class="wb-section-break"></div>
+  <div class="bb-merke"><strong>Dein Rezept:</strong> Nach Dezimal: Ziffern mit Stellenwerten multiplizieren und addieren. Von Dezimal nach Binär: durch 2 teilen, Reste notieren, rückwärts lesen.</div>
+  <div class="wb-section-break"></div>
+  <div data-wb-type="trace"><script class="wb-config" type="application/json">{"id":"division_trace","title":"Ablaufspur: 19 ins Binärsystem","hint":"Berechne jede Zeile mit ganzzahligem Quotienten und Rest. Der nächste Dividend ist jeweils der vorige Quotient.","columns":[{"label":"Division"},{"label":"Quotient","hint":"Ganze Dezimalzahl ohne Einheit."},{"label":"Rest","hint":"Eine Ziffer: 0 oder 1."}],"rows":[{"cells":[{"given":"19 : 2"},{"answers":["9"]},{"answers":["1"]}]},{"cells":[{"given":"9 : 2"},{"answers":["4"]},{"answers":["1"]}]},{"cells":[{"given":"4 : 2"},{"answers":["2"]},{"answers":["0"]}]},{"cells":[{"given":"2 : 2"},{"answers":["1"]},{"answers":["0"]}]},{"cells":[{"given":"1 : 2"},{"answers":["0"]},{"answers":["1"]}]}]}</script></div>
+  <div class="wb-section-break"></div>
+  <div data-wb-type="order"><script class="wb-config" type="application/json">{"id":"division_rezept","title":"Sicherung: Das Restverfahren ordnen","hint":"Bringe die Arbeitsschritte vom Start bis zur Rückprobe in Reihenfolge.","items":["Teile die Ausgangszahl ganzzahlig durch 2 und notiere den Rest.","Teile den jeweiligen Quotienten weiter durch 2, bis der Quotient 0 ist.","Lies alle notierten Reste von unten nach oben als Binärzahl.","Prüfe das Ergebnis durch die Summe der besetzten Zweierpotenzen."]}</script></div>
+  <div class="wb-section-break"></div>
+  <div data-wb-type="heftaufgabe"><script class="wb-config" type="application/json">{"id":"ab01","title":"Arbeitsblatt 1: Von Binär nach Dezimal","hint":"Arbeite ohne Zahlensystem-Umrechner. Schreibe die Basis zu jedem Ergebnis und zeige deine Rechenwege.","tasks":[{"prompt":"a) Rechne 11010₂ nach Dezimal um. Bilde die Summe aus Ziffer × Stellenwert.","hint":"Beginne rechts mit dem Stellenwert 1."},{"prompt":"b) Rechne 100101₂ nach Dezimal um.","hint":"Berücksichtige die Nullstellen beim Zuordnen der Stellenwerte."},{"prompt":"c) Rechne 1110001₂ nach Dezimal um.","hint":"Addiere nur die Stellenwerte mit einer 1."}]}</script></div>
+  <div class="wb-section-break"></div>
+  <div data-wb-type="heftaufgabe"><script class="wb-config" type="application/json">{"id":"ab02","title":"Arbeitsblatt 2: Von Dezimal nach Binär","hint":"Teile wiederholt durch 2. Notiere jeweils Zahl, ganzzahligen Quotienten und Rest sowie anschließend das Ergebnis.","tasks":[{"prompt":"a) Wandle 22₁₀ ins Binärsystem um.","hint":"Lies die Reste am Ende rückwärts."},{"prompt":"b) Wandle 43₁₀ ins Binärsystem um.","hint":"Rechne nach jeder Division mit dem Quotienten weiter."},{"prompt":"c) Wandle 76₁₀ ins Binärsystem um.","hint":"Prüfe dein Ergebnis durch eine Stellenwertsumme."}]}</script></div>
+  <div class="wb-section-break"></div>
+  <div data-wb-type="heftaufgabe"><script class="wb-config" type="application/json">{"id":"ab03","title":"Arbeitsblatt 3: Ein Byte und die Null","hint":"Achte auf den Unterschied zwischen Anzahl der Muster und größtem Zahlenwert.","tasks":[{"prompt":"a) Schreibe 58₁₀ als Binärzahl mit genau 8 Bit.","hint":"Ergänze bei Bedarf führende Nullen."},{"prompt":"b) Wie viele verschiedene Bitmuster sind mit 8 Bit möglich? Welchen Zahlenbereich ergeben sie ohne Vorzeichen?","hint":"Die Null ist ein möglicher Wert."},{"prompt":"c) Wie lautet die Binärdarstellung von 0₁₀?","hint":"Hier ist keine feste Bitbreite vorgegeben."}]}</script></div>
+  <div class="wb-section-break"></div>
+  <div data-wb-type="verify"><script class="wb-config" type="application/json">{"id":"division_check","title":"Mini-Check: Der erste Rest","hint":"Prüfe die Aussage anhand von 29 = 2 × 14 + 1.","statement":"Der erste Rest beim wiederholten Teilen durch 2 ist die ganz linke Binärziffer.","answer":false,"explain":"Der erste Rest liefert die Einerstelle, also die ganz rechte Ziffer. Deshalb werden die Reste am Ende von unten nach oben gelesen."}</script></div>
+  <div class="wb-section-break"></div>
+  <div class="bb-merke"><strong>Jetzt hast du das gelernt:</strong> Du kannst ganze Zahlen in beide Richtungen umrechnen und mit der Rückprobe kontrollieren. Führende Nullen helfen bei vorgegebener Bitbreite.</div>
+</section>
+
+<section data-wb-page="4" data-wb-page-title="Binärzahlen mit Komma">
+  <div class="bb-kicker">04 · Input 3 / 6 · Arbeitsblatt 4–6</div>
+  <h1>Binärzahlen mit Komma</h1>
+  <h2>Rechts vom Komma geht es mit Brüchen weiter</h2>
+  <p>Die ersten vier binären Nachkommastellen haben die Werte 1/2; 1/4; 1/8; 1/16, also 0,5; 0,25; 0,125; 0,0625. Auch hier zählt die Position.</p><div class="wb-section-break"></div>
+  <div class="bb-equation">10,101<sub>2</sub> = 2 + 1 × 1/2 + 0 × 1/4 + 1 × 1/8 = 2,625<sub>10</sub></div>
+  <h2>Dezimal → Binär: Zahl am Komma trennen</h2>
+  <p>Beispiel: 10,625<sub>10</sub>. Den Ganzzahlteil 10 rechnest du wie auf Inputseite 2 um: 10<sub>10</sub> = 1010<sub>2</sub>. Für den Nachkommaanteil 0,625 verwendest du ein anderes Verfahren:</p><div class="wb-section-break"></div>
+  <ol><li>Multipliziere den Nachkommaanteil mit 2.</li><li>Notiere den ganzzahligen Anteil des Produkts als nächste Binärziffer.</li><li>Rechne nur mit dem verbleibenden Nachkommaanteil weiter.</li><li>Ende bei Rest 0. Lies die Ziffern von oben nach unten.</li></ol>
+  <div class="bb-table" tabindex="0" role="region" aria-label="Nachkommaanteil 0,625 umwandeln"><table><thead><tr><th>Rechnung</th><th>Nächste Ziffer</th><th>Nachkommaanteil für den nächsten Schritt</th></tr></thead><tbody><tr><td>0,625 × 2 = 1,25</td><td>1</td><td>0,25</td></tr><tr><td>0,25 × 2 = 0,5</td><td>0</td><td>0,5</td></tr><tr><td>0,5 × 2 = 1,0</td><td>1</td><td>0 → fertig</td></tr></tbody></table></div>
+  <p>Zusammensetzen: 10,625<sub>10</sub> = 1010,101<sub>2</sub>.</p><div class="wb-section-break"></div>
+  <div class="bb-merke"><strong>Zwei Verfahren – zwei Leserichtungen:</strong> Ganzzahlteil: teilen und Reste von unten nach oben lesen. Nachkommaanteil: multiplizieren und Ziffern von oben nach unten lesen. Eine Null als erste Nachkommaziffer darfst du nicht weglassen.</div>
+  <h3>Warum funktioniert das Multiplizieren?</h3>
+  <p>Das Multiplizieren mit der Basis verschiebt die Ziffern um eine Stelle nach links. So rückt die nächste Nachkommaziffer auf die Einerstelle. Du liest sie ab und rechnest mit dem Rest weiter.</p><div class="wb-section-break"></div>
+  <h3>Nicht jede Darstellung endet</h3>
+  <p>0,1<sub>10</sub> hat die unendliche Binärdarstellung 0,0001100110011…<sub>2</sub>. Der Rest wird nie 0. Beendet man die Rechnung nach acht Nachkommastellen, erhält man nur eine Näherung. Dann schreibt man ≈ statt =.</p><div class="wb-section-break"></div>
+  <p>Das erklärt die Rundungsfehler von float und double im bisherigen Infoblatt. Hier üben wir die Stellenwertdarstellung mit Komma; die vollständige Codierung als Gleitkommazahl ist ein weiterer Schritt.</p><div class="wb-section-break"></div>
+  <div data-wb-type="trace"><script class="wb-config" type="application/json">{"id":"komma_trace","title":"Ablaufspur: 0,375 nach Binär","hint":"Multipliziere jeweils nur den Nachkommaanteil mit 2. Lies die Ziffern anschließend vorwärts.","columns":[{"label":"Nachkommaanteil"},{"label":"Produkt × 2","hint":"Dezimalzahl mit Komma oder Punkt, ohne Einheit."},{"label":"Nächste Ziffer","hint":"Eine Ziffer: 0 oder 1."},{"label":"Neuer Rest","hint":"Dezimalzahl mit Komma oder Punkt, ohne Einheit."}],"rows":[{"cells":[{"given":"0,375"},{"answers":["0,75","0.75"]},{"answers":["0"]},{"answers":["0,75","0.75"]}]},{"cells":[{"given":"0,75"},{"answers":["1,5","1.5"]},{"answers":["1"]},{"answers":["0,5","0.5"]}]},{"cells":[{"given":"0,5"},{"answers":["1","1,0","1.0"]},{"answers":["1"]},{"answers":["0","0,0","0.0"]}]}]}</script></div>
+  <div class="wb-section-break"></div>
+  <div data-wb-type="heftaufgabe"><script class="wb-config" type="application/json">{"id":"ab04","title":"Arbeitsblatt 4: Binärzahlen mit Komma auswerten","hint":"Zeige die Stellenwertsumme und gib das Ergebnis als Dezimalzahl an.","tasks":[{"prompt":"a) 0,1101₂","hint":"Rechts vom Komma beginnt die Reihe mit 1/2."},{"prompt":"b) 101,011₂","hint":"Trenne die Stellen links und rechts vom Komma."},{"prompt":"c) 11,001₂","hint":"Die Nullen rechts vom Komma erhalten die Position der 1."}]}</script></div>
+  <div class="wb-section-break"></div>
+  <div data-wb-type="heftaufgabe"><script class="wb-config" type="application/json">{"id":"ab05","title":"Arbeitsblatt 5: Dezimalzahlen mit Komma nach Binär","hint":"Trenne Ganzzahlteil und Nachkommaanteil. Dokumentiere Divisionen und Multiplikationen. Alle drei Darstellungen enden.","tasks":[{"prompt":"a) 0,4375₁₀","hint":"Auch eine erste Nachkommaziffer 0 muss stehen bleiben."},{"prompt":"b) 12,75₁₀","hint":"Für den Ganzzahlteil teilst du, für den Nachkommaanteil multiplizierst du."},{"prompt":"c) 6,3125₁₀","hint":"Setze beide Ergebnisse erst am Schluss zusammen."}]}</script></div>
+  <div class="wb-section-break"></div>
+  <div data-wb-type="heftaufgabe"><script class="wb-config" type="application/json">{"id":"ab06","title":"Arbeitsblatt 6: Eine Behauptung prüfen","hint":"Erkläre den Fehler über den Stellenwert.","tasks":[{"prompt":"Sam behauptet: „0,01₂ = 0,1₁₀, denn 01 ist doch eine 1.“ Erkläre den Denkfehler und gib den richtigen Dezimalwert an.","hint":"Welche Wertigkeit hat die zweite Stelle rechts vom binären Komma?"}]}</script></div>
+  <div class="wb-section-break"></div>
+  <div data-wb-type="mcq"><script class="wb-config" type="application/json">{"id":"komma_check","title":"Mini-Check: Nullen am Komma","hint":"Wähle genau eine wertgleiche Darstellung.","shuffleChoices":true,"questions":[{"text":"Welche Zahl ist gleich 0,01₂?","choices":[{"id":"a","label":"0,1₂"},{"id":"b","label":"0,0100₂"},{"id":"c","label":"0,001₂"},{"id":"d","label":"0,01₁₀"}],"correct":["b"],"explain":"Angehängte Nullen am äußeren Ende des Nachkommaanteils ändern den Wert nicht. Die 1 bleibt an der Viertelstelle."}]}</script></div>
+  <div class="wb-section-break"></div>
+  <div class="bb-merke"><strong>Jetzt hast du das gelernt:</strong> Rechts vom Komma zählen negative Potenzen der Basis. Division liefert Ganzzahlziffern rückwärts, Multiplikation liefert Nachkommaziffern vorwärts. Endliche Dezimalzahlen müssen binär nicht enden.</div>
+</section>
+
+<section data-wb-page="5" data-wb-page-title="Vierer- und Achtersystem">
+  <div class="bb-kicker">05 · Input 4 / 6 · Arbeitsblatt 7–9</div>
+  <h1>Das Vierer- und das Achtersystem</h1>
+  <p>Du brauchst kein völlig neues Verfahren. Ersetze in den beiden Umrechnungsverfahren die Basis 2 durch die neue Basis.</p><div class="wb-section-break"></div>
+  <div class="bb-table" tabindex="0" role="region" aria-label="Stellenwerte in Basis 4 und 8"><table><thead><tr><th>System</th><th>Ziffern</th><th>Stellen links vom Komma</th><th>Stellen rechts vom Komma</th></tr></thead><tbody><tr><td>Basis 4</td><td>0; 1; 2; 3</td><td>…; 64; 16; 4; 1</td><td>1/4; 1/16; 1/64; …</td></tr><tr><td>Basis 8</td><td>0 bis 7</td><td>…; 512; 64; 8; 1</td><td>1/8; 1/64; 1/512; …</td></tr></tbody></table></div>
+  <h2>Aus dem Vierer- oder Achtersystem nach Dezimal</h2>
+  <div class="bb-equation">213<sub>4</sub> = 2 × 16 + 1 × 4 + 3 × 1 = 39<sub>10</sub><br>46,2<sub>8</sub> = 4 × 8 + 6 × 1 + 2 × 1/8 = 38,25<sub>10</sub></div>
+  <h2>Von Dezimal ins neue System: durch die Basis teilen</h2>
+  <div class="bb-grid"><div class="bb-card"><h3>45 ins Vierersystem</h3><div class="bb-equation">45 : 4 = 11 Rest 1<br>11 : 4 = 2 Rest 3<br>2 : 4 = 0 Rest 2</div><p>Reste rückwärts: 231<sub>4</sub></p><div class="wb-section-break"></div></div><div class="bb-card"><h3>45 ins Achtersystem</h3><div class="bb-equation">45 : 8 = 5 Rest 5<br>5 : 8 = 0 Rest 5</div><p>Reste rückwärts: 55<sub>8</sub></p><div class="wb-section-break"></div></div></div>
+  <h2>Nachkommaanteile: mit der Basis multiplizieren</h2>
+  <div class="bb-grid"><div class="bb-card"><h3>0,375 ins Vierersystem</h3><div class="bb-equation">0,375 × 4 = 1,5 → Ziffer 1; Rest 0,5<br>0,5 × 4 = 2,0 → Ziffer 2; Rest 0</div><p>Ziffern vorwärts: 0,12<sub>4</sub></p><div class="wb-section-break"></div></div><div class="bb-card"><h3>0,375 ins Achtersystem</h3><div class="bb-equation">0,375 × 8 = 3,0 → Ziffer 3; Rest 0</div><p>Ziffern vorwärts: 0,3<sub>8</sub></p><div class="wb-section-break"></div></div></div>
+  <div class="bb-equation">Damit gilt insgesamt: 45,375<sub>10</sub> = 231,12<sub>4</sub> = 55,3<sub>8</sub>.</div>
+  <h3>Kontrolliere die erlaubten Ziffern</h3>
+  <p>In Basis 4 ist die größte Ziffer 3, in Basis 8 die größte Ziffer 7. Zum Beispiel ist 24<sub>4</sub> keine gültige Darstellung. Ein Übertrag erzeugt eine neue Stelle: 3<sub>4</sub> + 1<sub>4</sub> = 10<sub>4</sub>.</p><div class="wb-section-break"></div>
+  <h3>Warum hilft das später?</h3>
+  <p>4 = 2 × 2 und 8 = 2 × 2 × 2. Deshalb passen genau 2 Binärstellen zu einer Viererziffer und 3 Binärstellen zu einer Achterziffer. Auf Inputseite 6 lernst du, diese Abkürzung zu nutzen.</p><div class="wb-section-break"></div>
+  <div data-wb-type="categorize"><script class="wb-config" type="application/json">{"id":"ab07","title":"Arbeitsblatt 7: Darf diese Ziffer hier vorkommen?","hint":"Ordne gültig oder ungültig zu. Begründe ungültige Darstellungen zusätzlich im Heft über die Ziffernmenge.","categories":[{"id":"valid","title":"Gültige Darstellung"},{"id":"invalid","title":"Ungültige Darstellung"}],"items":[{"label":"302₄","category":"valid"},{"label":"143₄","category":"invalid"},{"label":"708₈","category":"invalid"},{"label":"706₈","category":"valid"}]}</script></div>
+  <div class="wb-section-break"></div>
+  <div data-wb-type="heftaufgabe"><script class="wb-config" type="application/json">{"id":"ab08","title":"Arbeitsblatt 8: Von Basis 4 bzw. 8 nach Dezimal","hint":"Schreibe jeweils Stellenwertsumme und Dezimalzahl ins Heft.","tasks":[{"prompt":"a) 132₄","hint":"Nutze die Stellenwerte 16, 4 und 1."},{"prompt":"b) 203₄","hint":"Die Null hält die mittlere Stelle frei."},{"prompt":"c) 57₈","hint":"Beachte die Basis 8."},{"prompt":"d) 126₈","hint":"Die dritte Stelle von rechts hat den Wert 8²."}]}</script></div>
+  <div class="wb-section-break"></div>
+  <div data-wb-type="heftaufgabe"><script class="wb-config" type="application/json">{"id":"ab09","title":"Arbeitsblatt 9: Dieselbe Dezimalzahl in zwei anderen Systemen","hint":"Schreibe jeweils Rechnung und Ergebnis für das Vierer- und für das Achtersystem auf.","tasks":[{"prompt":"a) Wandle 27₁₀ in Basis 4 und Basis 8 um.","hint":"Teile jeweils durch die Zielbasis."},{"prompt":"b) Wandle 60₁₀ in Basis 4 und Basis 8 um.","hint":"Schreibe auch einen Rest 0 auf."},{"prompt":"c) Wandle 9,5₁₀ in Basis 4 und Basis 8 um.","hint":"Rechne Ganzzahlteil und Nachkommaanteil getrennt um."}]}</script></div>
+  <div class="wb-section-break"></div>
+  <div data-wb-type="verify"><script class="wb-config" type="application/json">{"id":"basis48_check","title":"Mini-Check: Dieselbe Nachkommaziffer","hint":"Vergleiche die Stellenwerte rechts vom Komma.","statement":"0,1₄ und 0,1₈ haben denselben Wert, weil beide dieselben Ziffern enthalten.","answer":false,"explain":"0,1₄ = 1/4 = 0,25₁₀; 0,1₈ = 1/8 = 0,125₁₀. Die Basis legt auch rechts vom Komma den Stellenwert fest."}</script></div>
+  <div class="wb-section-break"></div>
+  <div class="bb-merke"><strong>Jetzt hast du das gelernt:</strong> Die Verfahren funktionieren für jede Basis: Stellenwertsumme, Division mit Rest und Multiplikation des Nachkommaanteils. Nur Basis und Ziffernvorrat ändern sich.</div>
+</section>
+
+<section data-wb-page="6" data-wb-page-title="Hexadezimal · alle Richtungen" data-wb-simulation>
+  <div class="bb-kicker">06 · Input 5–6 / 6 · Arbeitsblatt 10–14</div>
+  <h1>Hexadezimal und Bitgruppen</h1>
+  <p>Bei der Basis 16 braucht man 16 verschiedene Ziffern. Nach 0 bis 9 folgen die Zeichen A, B, C, D, E und F. Sie stehen für die Werte 10 bis 15. A ist hier eine Ziffer, kein unbekannter Zahlenwert.</p><div class="wb-section-break"></div>
+  <div class="bb-table" tabindex="0" role="region" aria-label="Vollständige Hexadezimal-Zifferntabelle"><table><thead><tr><th>Dezimal</th><th>Hex</th><th>4 Binärstellen</th><th>Dezimal</th><th>Hex</th><th>4 Binärstellen</th></tr></thead><tbody>
+    <tr><td>0</td><td>0</td><td>0000</td><td>8</td><td>8</td><td>1000</td></tr><tr><td>1</td><td>1</td><td>0001</td><td>9</td><td>9</td><td>1001</td></tr><tr><td>2</td><td>2</td><td>0010</td><td>10</td><td>A</td><td>1010</td></tr><tr><td>3</td><td>3</td><td>0011</td><td>11</td><td>B</td><td>1011</td></tr><tr><td>4</td><td>4</td><td>0100</td><td>12</td><td>C</td><td>1100</td></tr><tr><td>5</td><td>5</td><td>0101</td><td>13</td><td>D</td><td>1101</td></tr><tr><td>6</td><td>6</td><td>0110</td><td>14</td><td>E</td><td>1110</td></tr><tr><td>7</td><td>7</td><td>0111</td><td>15</td><td>F</td><td>1111</td></tr>
+  </tbody></table></div>
+  <h2>Bis zum Hexadezimalsystem</h2>
+  <h3>Hexadezimal → Dezimal</h3>
+  <p>Die Stellenwerte links vom Komma sind 1, 16, 256, …; rechts vom Komma 1/16, 1/256, …</p><div class="wb-section-break"></div>
+  <div class="bb-equation">2A,8<sub>16</sub> = 2 × 16 + 10 × 1 + 8 × 1/16 = 42,5<sub>10</sub></div>
+  <h3>Dezimal → Hexadezimal</h3>
+  <div class="bb-grid"><div class="bb-card"><h3>Ganzzahlteil 350: durch 16 teilen</h3><div class="bb-equation">350 : 16 = 21 Rest 14 → E<br>21 : 16 = 1 Rest 5<br>1 : 16 = 0 Rest 1</div><p>Reste rückwärts: 15E<sub>16</sub></p><div class="wb-section-break"></div></div><div class="bb-card"><h3>Nachkommaanteil 0,6875: × 16</h3><div class="bb-equation">0,6875 × 16 = 11,0</div><p>Ziffer 11 wird als B geschrieben. Rest 0 → fertig. Nachkommaanteil: 0,B<sub>16</sub>.</p><div class="wb-section-break"></div></div></div>
+  <div class="bb-equation">Ergebnis: 350,6875<sub>10</sub> = 15E,B<sub>16</sub>.</div>
+  <p><strong>Eine Ziffer kann mehr als 9 wert sein:</strong> Schreibe einen Rest von 14 als E, nicht als die beiden Ziffern 1 und 4. Die Darstellung 14<sub>16</sub> bedeutet bereits 1 × 16 + 4 = 20<sub>10</sub>.</p><div class="wb-section-break"></div>
+  <p><strong>Verbindung zu Bit und Byte:</strong> Eine Hexziffer beschreibt 16 Möglichkeiten und entspricht damit 4 Bit. Zwei Hexziffern reichen für alle 256 Bitmuster eines Bytes: 00<sub>16</sub> bis FF<sub>16</sub>. Als Zahl ohne Vorzeichen ist das der Bereich 0<sub>10</sub> bis 255<sub>10</sub>.</p><div class="wb-section-break"></div>
+  <h2>Schneller umrechnen: Bitgruppen</h2>
+  <p>Wenn die Zielbasis eine Zweierpotenz ist, kannst du direkt gruppieren. Du brauchst dann keinen Umweg über das Dezimalsystem.</p><div class="wb-section-break"></div>
+  <div class="bb-table" tabindex="0" role="region" aria-label="Bitgruppen pro Ziffer"><table><thead><tr><th>Zielsystem</th><th>Zusammenhang</th><th>Binärziffern pro Gruppe</th></tr></thead><tbody><tr><td>Vierersystem</td><td>2² = 4</td><td>2</td></tr><tr><td>Achtersystem</td><td>2³ = 8</td><td>3</td></tr><tr><td>Hexadezimalsystem</td><td>2⁴ = 16</td><td>4</td></tr></tbody></table></div>
+  <h3>Vom Komma aus nach außen gruppieren</h3>
+  <ol><li>Trenne den Ganzzahlteil und den Nachkommaanteil.</li><li>Bilde passende Gruppen: links vom Komma nach links, rechts vom Komma nach rechts.</li><li>Ergänze fehlende Nullen ganz links beim Ganzzahlteil und ganz rechts beim Nachkommaanteil.</li><li>Ersetze jede Gruppe durch eine Ziffer des Zielsystems.</li></ol>
+  <div class="bb-table" tabindex="0" role="region" aria-label="110101,101 in drei anderen Systemen"><table><thead><tr><th>110101,101₂ umwandeln</th><th>Gruppen</th><th>Ergebnis</th></tr></thead><tbody><tr><td>Basis 4: Zweiergruppen</td><td>11 | 01 | 01 , 10 | 10</td><td>311,22₄</td></tr><tr><td>Basis 8: Dreiergruppen</td><td>110 | 101 , 101</td><td>65,5₈</td></tr><tr><td>Basis 16: Vierergruppen</td><td>0011 | 0101 , 1010</td><td>35,A₁₆</td></tr></tbody></table></div>
+  <div class="bb-merke"><strong>Nullen richtig ergänzen:</strong> 11,1<sub>2</sub> = 0011,1000<sub>2</sub>. Die angehängten Nullen hinter der letzten Nachkommaziffer ändern den Wert nicht. Dagegen wäre 11,0001<sub>2</sub> eine andere Zahl. Am Komma wird keine Gruppe über beide Seiten hinweg gebildet.</div>
+  <h3>Zurück nach Binär: jede Ziffer vollständig ersetzen</h3>
+  <p>2D,4<sub>16</sub> → 0010 1101,0100<sub>2</sub>. Jede Hexziffer erhält genau vier Binärstellen: 2 → 0010, D → 1101, 4 → 0100. Erst am Ende darfst du äußere Nullen weglassen: 101101,01<sub>2</sub>.</p><div class="wb-section-break"></div>
+  <div class="bb-table" tabindex="0" role="region" aria-label="Welches Verfahren wähle ich"><table><thead><tr><th>Auftrag</th><th>Sicherer Weg</th></tr></thead><tbody><tr><td>Beliebige Basis → Dezimal</td><td>Stellenwerte multiplizieren und addieren.</td></tr><tr><td>Dezimal → andere Basis</td><td>Ganzzahlteil: teilen; Nachkommaanteil: multiplizieren.</td></tr><tr><td>Binär ↔ Basis 4, 8 oder 16</td><td>Gruppieren bzw. jede Ziffer als feste Bitgruppe schreiben.</td></tr><tr><td>Basis 4, 8 und 16 untereinander</td><td>Über Binär wechseln; alternativ über Dezimal.</td></tr></tbody></table></div>
+  <div class="wb-section-break"></div>
+  <div data-wb-type="heftaufgabe"><script class="wb-config" type="application/json">{"id":"ab10","title":"Arbeitsblatt 10: Hexadezimal → Dezimal","hint":"Ersetze A bis F zunächst durch die Zahlenwerte 10 bis 15. Zeige die Stellenwertsumme.","tasks":[{"prompt":"a) 3D₁₆","hint":"D ist eine einzelne Ziffer."},{"prompt":"b) A6₁₆","hint":"Die linke Stelle hat den Stellenwert 16."},{"prompt":"c) 2F,8₁₆","hint":"Rechts vom Komma beginnt die Reihe mit 1/16."}]}</script></div>
+  <div class="wb-section-break"></div>
+  <div data-wb-type="heftaufgabe"><script class="wb-config" type="application/json">{"id":"ab11","title":"Arbeitsblatt 11: Dezimal → Hexadezimal","hint":"Dokumentiere die Divisionen bzw. Multiplikationen. Schreibe Reste von 10 bis 15 als A bis F.","tasks":[{"prompt":"a) 94₁₀","hint":"Teile den Ganzzahlteil durch 16."},{"prompt":"b) 225₁₀","hint":"Lies die Reste rückwärts."},{"prompt":"c) 18,25₁₀","hint":"Multipliziere den Nachkommaanteil mit 16."}]}</script></div>
+  <div class="wb-section-break"></div>
+  <div data-wb-type="heftaufgabe"><script class="wb-config" type="application/json">{"id":"ab12","title":"Arbeitsblatt 12: Direkt wechseln – ohne Dezimal-Zwischenschritt","hint":"Zeige die vollständigen Bitgruppen. Ergänze Nullen nur an den äußeren Enden.","tasks":[{"prompt":"a) Wandle 10111100₂ in Basis 8 und Basis 16 um.","hint":"Bilde Gruppen mit drei bzw. vier Bits."},{"prompt":"b) Wandle 2301₄ zuerst in Basis 2 und dann in Basis 16 um.","hint":"Ersetze jede Viererziffer durch genau zwei Bits."},{"prompt":"c) Wandle 5E,6₁₆ zuerst in Basis 2 und dann in Basis 8 um.","hint":"Bilde die neuen Dreiergruppen vom Komma aus nach außen."}]}</script></div>
+  <div class="wb-section-break"></div>
+  <div data-wb-type="heftaufgabe"><script class="wb-config" type="application/json">{"id":"ab13","title":"Arbeitsblatt 13: Zwei Werte – jeweils fünf Schreibweisen","hint":"Wähle selbst einen passenden Rechenweg und notiere ihn unter deiner Tabelle.","tasks":[{"prompt":"Erstelle eine Tabelle mit den Spalten Basis 10, 2, 4, 8 und 16. In Zeile 1 ist 10110110₂ gegeben, in Zeile 2 ist 19,25₁₀ gegeben. Vervollständige beide Zeilen.","hint":"Gehe bei den Zweierpotenz-Basen über vollständige Bitgruppen."}]}</script></div>
+  <div class="wb-section-break"></div>
+  <div data-wb-type="heftaufgabe"><script class="wb-config" type="application/json">{"id":"ab14","title":"Arbeitsblatt 14: Zwei falsche Lösungswege reparieren","hint":"Erkläre zuerst den Fehler und rechne dann richtig.","tasks":[{"prompt":"a) Nora möchte 11,1₂ ins Achtersystem umrechnen. Sie ergänzt 011,001₂ und erhält 3,1₈. Erkläre, welche Nullenergänzung den Wert verändert hat, und rechne richtig.","hint":"Die ursprüngliche 1 nach dem Komma muss auf ihrem Stellenwert bleiben."},{"prompt":"b) Leo rechnet 35 : 16 = 2 Rest 3 und 2 : 16 = 0 Rest 2. Er schreibt 35₁₀ = 32₁₆. Prüfe seine Leserichtung und korrigiere das Ergebnis.","hint":"Welcher Rest gehört zur Einerstelle?"}]}</script></div>
+  <div class="wb-section-break"></div>
+  <h2>Zahlensystem-Labor: alles hin und her</h2>
+  <div class="bb-lab" data-wb-simulation>
+    <h3>Deine Rückprobe in fünf Systemen</h3>
+    <p>Löse die Heftaufgaben zuerst selbst. Danach kannst du hier jede der fünf Basen als Eingabe wählen, auch mit Komma. Negative Zahlen untersuchst du im nächsten Kapitel mit fester Bitbreite.</p><div class="wb-section-break"></div>
+    <form id="bb-convert-form"><div class="bb-controls"><label for="bb-number">Zahl ohne Basiszusatz<input id="bb-number" value="110101,101" maxlength="54" autocomplete="off" spellcheck="false"></label><label for="bb-from">Eingabebasis<select id="bb-from"><option value="2">2 · Binär</option><option value="4">4 · Vierer</option><option value="8">8 · Oktal</option><option value="10">10 · Dezimal</option><option value="16">16 · Hexadezimal</option></select></label><label for="bb-to">Rechenweg zur Basis<select id="bb-to"><option>2</option><option>4</option><option>8</option><option>10</option><option selected>16</option></select></label><button type="submit">Umrechnen &amp; Rechenweg</button></div></form>
+    <div id="bb-convert-output" class="bb-output" aria-live="polite"></div>
+  </div>
+  <div class="wb-section-break"></div>
+  <div data-wb-type="mcq"><script class="wb-config" type="application/json">{"id":"hex_check","title":"Mini-Check: Gruppen und Hexziffern","hint":"Wähle pro Frage genau eine Antwort.","shuffleChoices":true,"questions":[{"text":"Wie viele Bits ersetzt eine Hexziffer?","choices":[{"id":"a","label":"2"},{"id":"b","label":"3"},{"id":"c","label":"4"},{"id":"d","label":"16"}],"correct":["c"],"explain":"Vier Bits haben 2⁴ = 16 mögliche Muster und passen deshalb genau zu einer Hexziffer."},{"text":"Wie ergänzt du 11,1₂ korrekt für das Achtersystem?","choices":[{"id":"a","label":"011,100₂"},{"id":"b","label":"011,001₂"},{"id":"c","label":"110,100₂"}],"correct":["a"],"explain":"Links wird ganz links, rechts ganz rechts mit Nullen aufgefüllt. Die Kommaposition und die bisherigen Stellenwerte bleiben erhalten."}]}</script></div>
+  <div class="wb-section-break"></div>
+  <div class="bb-merke"><strong>Vor der Abgabe:</strong> Stimmen Basis, erlaubte Ziffern und Kommaposition? Wurden die Reste in der richtigen Richtung gelesen? Passt die Rückprobe?</div>
+</section>
+
+<section data-wb-page="7" data-wb-page-title="int · Zweierkomplement" data-wb-simulation>
+  <div class="bb-kicker">07 · Infoblatt 2 / 4 · Ergänzung Zweierkomplement</div>
+  <h1>Integer / int und negative Zahlen</h1>
+  <p>Integer bedeutet „ganze Zahl“. Dazu gehören zum Beispiel −12, 0 und 250. Ein Integer speichert keine Nachkommastellen. In C/C++ heißt ein häufig verwendeter Ganzzahltyp <code>int</code>.</p><div class="wb-section-break"></div>
+  <h2>Wie groß ist ein Integer?</h2>
+  <p>Das Wort „Integer“ bezeichnet zunächst eine Art von Zahlen, keine feste Speichergröße. Ein int hat in C/C++ auf vielen PCs 4 Byte = 32 Bit. Auf einem klassischen Arduino Uno R3 mit ATmega328P sind es dagegen 2 Byte = 16 Bit. Die konkrete Größe hängt vom System und der Implementierung ab.</p><div class="wb-section-break"></div>
+  <div class="bb-table" tabindex="0" role="region" aria-label="Integer-Wertebereiche"><table><thead><tr><th>Bit / Byte</th><th>Ohne Vorzeichen (unsigned)</th><th>Mit Vorzeichen (signed)</th></tr></thead><tbody><tr><td>8 Bit / 1 Byte</td><td>0 bis 255</td><td>−128 bis 127</td></tr><tr><td>16 Bit / 2 Byte</td><td>0 bis 65 535</td><td>−32 768 bis 32 767</td></tr><tr><td>32 Bit / 4 Byte</td><td>0 bis 4 294 967 295</td><td>−2 147 483 648 bis 2 147 483 647</td></tr></tbody></table></div>
+  <p>Die signed-Bereiche gelten für die übliche Darstellung im Zweierkomplement. Nicht jede Tabellenzeile heißt in einer Programmiersprache „int“.</p><div class="wb-section-break"></div>
+  <div class="bb-merke"><strong>Allgemeine Regeln für n Bit:</strong><br>unsigned: 0 bis 2<sup>n</sup> − 1<br>signed im Zweierkomplement: −2<sup>n−1</sup> bis 2<sup>n−1</sup> − 1</div>
+  <h2>Wie werden negative Zahlen gespeichert?</h2>
+  <p>Häufig nutzt man das Zweierkomplement. Bei 8 Bit hat die linke Stelle dann den Wert −128; die übrigen Stellen behalten die Werte 64, 32, 16, 8, 4, 2 und 1. So steht 11111111 für −128 + 64 + 32 + 16 + 8 + 4 + 2 + 1 = −1. Als unsigned würde dasselbe Muster 255 bedeuten.</p><div class="wb-section-break"></div>
+  <h3>Ergänzung: Das Zweierkomplement bilden</h3>
+  <p>Lege zuerst die Bitbreite fest. Um −12 mit 8 Bit zu bilden, schreibst du +12 mit genau 8 Bit, vertauschst alle Nullen und Einsen und addierst 1. Das gilt zum Negieren aller darstellbaren Werte, deren Gegenwert ebenfalls in den Bereich passt. Beim kleinsten Wert −128 passt +128 nicht mehr in 8 Bit signed.</p><div class="wb-section-break"></div>
+  <div class="bb-equation">+12: 00001100<br>Bits umkehren: 11110011<br>1 addieren: 11110100<br>Kontrolle: −128 + 64 + 32 + 16 + 4 = −12</div>
+  <p>Bei führender 0 ist die Zweierkomplementzahl nichtnegativ. Bei führender 1 ist sie negativ; du kannst die gewichtete Summe bilden oder vom unsigned-Wert 2<sup>n</sup> abziehen. Zum Beispiel: 11110100<sub>2</sub> als unsigned = 244; als 8-Bit-Zweierkomplement: 244 − 256 = −12.</p><div class="wb-section-break"></div>
+  <p>Willst du die Bitbreite vergrößern und den signed-Wert behalten, wiederholst du das linke Bit: −12 wird von <code>11110100</code> auf <code>1111111111110100</code> erweitert. Führende Nullen würden hier den negativen Wert verändern.</p><div class="wb-section-break"></div>
+  <h3>Addition und Überlauf</h3>
+  <div class="bb-equation">00000101 (+5) + 11111101 (−3) = 1 00000010<br>Bei fester Breite bleiben die unteren 8 Bit: 00000010 → +2.</div>
+  <p>Ein Übertrag über die Bitbreite ist nicht automatisch ein signed-Überlauf. Im Beispiel ist +2 darstellbar. Dagegen ergibt +127 + 1 im 8-Bit-Bitmuster <code>10000000</code>; das würde −128 bedeuten und ist für die mathematische Summe +128 falsch. Zwei positive Summanden mit negativem Ergebnis oder zwei negative mit nichtnegativem Ergebnis zeigen einen signed-Überlauf an.</p><div class="wb-section-break"></div>
+  <h3>Warum die richtige Größe wichtig ist</h3>
+  <p>Ein Zähler für 40 000 Ereignisse passt nicht in einen signed-Integer mit 16 Bit. Wird der darstellbare Bereich überschritten, entsteht ein Überlauf. Bei signed-Arithmetik in C/C++ darf man sich nicht auf ein bestimmtes Ergebnis verlassen. Ein ausreichend großer Typ verhindert dieses Problem.</p><div class="wb-section-break"></div>
+  <p>Die gezeigte Rechnung mit unteren n Bits beschreibt ein Modell fester Bitbreite. Sie ist keine Zusage über das Verhalten eines C/C++-Programms bei signed-Überlauf.</p><div class="wb-section-break"></div>
+  <pre class="bb-code"><code>int anzahl = 120;</code></pre>
+  <p>Die Zahl 120 benötigt als int genauso viel Speicher wie die Zahl 7: Die Größe wird durch den Typ festgelegt, nicht durch die Anzahl der geschriebenen Ziffern.</p><div class="wb-section-break"></div>
+  <div class="bb-lab" data-wb-simulation><h3>Zweierkomplement-Labor: codieren und lesen</h3><p>Untersuche dasselbe Bitmuster mit und ohne Vorzeichen. Vergleiche außerdem 4, 8 und 16 Bit.</p><div class="wb-section-break"></div>
+    <form id="bb-signed-form"><div class="bb-controls"><label for="bb-pattern">Bitmuster (4, 8 oder 16 Bit)<input id="bb-pattern" value="11110100" maxlength="16" autocomplete="off" spellcheck="false"></label><button type="submit">Bitmuster deuten</button></div></form>
+    <form id="bb-encode-form"><div class="bb-controls"><label for="bb-negative">Ganze Dezimalzahl<input id="bb-negative" value="-12" inputmode="numeric" autocomplete="off"></label><label for="bb-width">Bitbreite<select id="bb-width"><option>4</option><option selected>8</option><option>16</option></select></label><button type="submit">Zweierkomplement bilden</button></div></form>
+    <div id="bb-signed-output" class="bb-output" aria-live="polite"></div>
+  </div>
+  <div class="wb-section-break"></div>
+  <div data-wb-type="heftaufgabe"><script class="wb-config" type="application/json">{"id":"zweier_training","title":"Heftaufgabe: Negative Zahlen und Grenzen","hint":"Rechne zuerst selbst und verwende das Labor für die Rückprobe.","tasks":[{"prompt":"a) Stelle −18 und −1 jeweils im 8-Bit-Zweierkomplement dar. Zeige Bits umkehren und +1 sowie eine gewichtete Rückprobe.","hint":"Schreibe die positiven Ausgangswerte zuerst mit genau acht Bits."},{"prompt":"b) Deute 10010110 als unsigned und als 8-Bit-Zweierkomplement. Gib beide Werte an.","hint":"Vom unsigned-Wert kannst du für die negative Deutung 256 abziehen."},{"prompt":"c) Erweitere das Bitmuster 10010110 von 8 auf 16 Bit, ohne seinen signed-Wert zu ändern. Begründe deine Ergänzung.","hint":"Bei der Vorzeichenerweiterung wird das linke Bit wiederholt."},{"prompt":"d) Rechne im 8-Bit-Modell 5 + (−3) und 127 + 1. Gib die unteren acht Ergebnisbits an und prüfe jeweils auf signed-Überlauf. Erkläre, weshalb du das Überlaufmodell nicht einfach auf signed int in C/C++ übertragen darfst.","hint":"Vergleiche die mathematische Summe mit dem Bereich −128 bis 127."},{"prompt":"e) Wähle für einen Zähler von 0 bis 40 000 zwischen 16 Bit signed, 16 Bit unsigned und 32 Bit signed. Welche passen?","hint":"Prüfe den größten darstellbaren Wert jedes Typs."}]}</script></div>
+  <div class="wb-section-break"></div>
+  <div data-wb-type="verify"><script class="wb-config" type="application/json">{"id":"zweier_check","title":"Mini-Check: Vorzeichenbit","hint":"Unterscheide ein einzelnes Vorzeichen von einem negativen Stellenwert.","statement":"Im 8-Bit-Zweierkomplement bedeutet 10000001 die Zahl −1: vorn steht ein Minus und hinten eine 1.","answer":false,"explain":"Die linke Stelle hat den Stellenwert −128. Deshalb ist 10000001 gleich −128 + 1 = −127. Die Zahl −1 wird als 11111111 gespeichert."}</script></div>
+  <div class="wb-section-break"></div>
+  <div class="bb-merke"><strong>Jetzt hast du das gelernt:</strong> Bitbreite und Interpretation bestimmen den Wertebereich. Im Zweierkomplement hat das linke Bit einen negativen Stellenwert. Zum Negieren kehrst du die Bits um und addierst 1; die Grenzen musst du gesondert beachten.</div>
+</section>
+
+<section data-wb-page="8" data-wb-page-title="float · double · Rundung" data-wb-simulation>
+  <div class="bb-kicker">08 · Infoblatt 3 / 4 · Arbeitsblatt 15</div>
+  <h1>float und double</h1>
+  <p>float und double sind Gleitkommatypen. Sie können auch Zahlen wie 23,5 oder −0,125 darstellen. „Gleitkomma“ bedeutet, dass die Position des Kommas mithilfe eines Exponenten beschrieben wird.</p><div class="wb-section-break"></div>
+  <h2>Die Theorie: Mantisse und Exponent</h2>
+  <p>Ähnlich wie bei 1 234,5 = 1,2345 × 10<sup>3</sup> wird eine Zahl in eine Ziffernfolge, die Mantisse, und eine Größenordnung, den Exponenten, zerlegt. Übliche Computerformate rechnen dabei mit Zweierpotenzen statt Zehnerpotenzen. Hinzu kommt ein Bit für das Vorzeichen.</p><div class="wb-section-break"></div>
+  <div class="bb-table" tabindex="0" role="region" aria-label="Aufbau eines IEEE-754-float"><table><thead><tr><th>+ / −</th><th>Exponent</th><th>Nachkommabits der Mantisse</th></tr></thead><tbody><tr><td>1 Bit</td><td>8 Bit</td><td>23 Bit</td></tr></tbody></table></div>
+  <p>Aufbau eines IEEE-754-float mit 32 Bit; Feldbreiten hier nicht maßstabsgetreu. Bei normalen, also normalisierten Werten ist die führende binäre 1 der Mantisse bekannt und wird nicht extra gespeichert. So ergeben 23 gespeicherte Nachkommabits insgesamt 24 Bit Präzision. Bei einem 64-Bit-double sind es 52 gespeicherte Nachkommabits plus diese führende 1.</p><div class="wb-section-break"></div>
+  <div class="bb-table" tabindex="0" role="region" aria-label="float und double im Vergleich"><table><thead><tr><th>Übliches IEEE-754-Format</th><th>float (binary32)</th><th>double (binary64)</th></tr></thead><tbody><tr><td>Speicherbedarf</td><td>4 Byte = 32 Bit</td><td>8 Byte = 64 Bit</td></tr><tr><td>Vorzeichen / Exponent / Nachkommabits der Mantisse</td><td>1 / 8 / 23 Bit</td><td>1 / 11 / 52 Bit</td></tr><tr><td>Genauigkeit insgesamt</td><td>etwa 6–7 Dezimalziffern</td><td>etwa 15–16 Dezimalziffern</td></tr><tr><td>Größter positiver endlicher Wert</td><td>etwa 3,4 × 10³⁸</td><td>etwa 1,8 × 10³⁰⁸</td></tr></tbody></table></div>
+  <div class="bb-merke"><strong>Genauigkeit ist nicht die Zahl der Nachkommastellen!</strong> Die 6–7 Ziffern eines float verteilen sich auf die gesamte Zahl. Bei sehr großen Zahlen lassen sich deshalb sogar manche benachbarten ganzen Zahlen nicht mehr unterscheiden.</div>
+  <h2>Warum entstehen Rundungsfehler?</h2>
+  <p>Manche Brüche enden im Binärsystem nicht: 0,1 ist dort eine unendliche periodische Zahl, ähnlich wie 1/3 = 0,333… im Dezimalsystem. Mit endlich vielen Bits muss gerundet werden. Als 32-Bit-float liegt 0,1 deshalb ungefähr als 0,10000000149 vor. Dagegen ist 0,5 = 1/2 binär exakt darstellbar.</p><div class="wb-section-break"></div>
+  <h3>double ist oft genauer – aber nicht auf jedem Board</h3>
+  <p>Ein übliches 64-Bit-double bietet mehr Genauigkeit und einen größeren Wertebereich als float. Auf dem Arduino Uno R3 sind jedoch beide 4 Byte groß und gleich genau.</p><div class="wb-section-break"></div>
+  <pre class="bb-code"><code>float temperatur = 23.5f;
+double faktor = 0.1;</code></pre>
+  <p>Im Programmcode steht ein Dezimalpunkt; das f kennzeichnet eine float-Konstante.</p><div class="wb-section-break"></div>
+  <h3>Ergänzung: Ein vollständig codiertes Beispiel</h3>
+  <p>10,625<sub>10</sub> = 1010,101<sub>2</sub> = 1,010101<sub>2</sub> × 2³. Bei einem normalisierten binary32-Wert speichert das Exponentenfeld den Exponenten mit einem Versatz von 127: 3 + 127 = 130 = 10000010<sub>2</sub>. Vorzeichen 0, Exponent 10000010, Nachkommabits 01010100000000000000000 ergeben das Hex-Bitmuster <code>0x412A0000</code>.</p><div class="wb-section-break"></div>
+  <p>Für normalisierte Werte gilt: (−1)<sup>s</sup> × (1 + f) × 2<sup>E−Bias</sup>. Der Bias ist bei binary32 127 und bei binary64 1023. Exponentenfelder mit nur Nullen oder nur Einsen sind Sonderfälle für Null, subnormale Werte, Unendlich und NaN; die Formel mit führender 1 gilt dort nicht.</p><div class="wb-section-break"></div>
+  <div class="bb-lab" data-wb-simulation><h3>Gleitkomma-Labor: Gespeicherte Bits sichtbar machen</h3><p>Vergleiche 0,1 und 0,5. Untersuche danach die benachbarten ganzen Zahlen 16 777 216 und 16 777 217.</p><div class="wb-section-break"></div>
+    <form id="bb-float-form"><div class="bb-controls"><label for="bb-float-number">Dezimalzahl<input id="bb-float-number" value="0,1" maxlength="80" autocomplete="off"></label><button type="submit">float und double vergleichen</button></div></form>
+    <div class="bb-presets"><button type="button" data-bb-float="0,1">0,1</button><button type="button" data-bb-float="0,5">0,5</button><button type="button" data-bb-float="10,625">10,625</button><button type="button" data-bb-float="16777216">16 777 216</button><button type="button" data-bb-float="16777217">16 777 217</button></div>
+    <div id="bb-float-output" class="bb-output" aria-live="polite"></div>
+  </div>
+  <div class="wb-section-break"></div>
+  <div data-wb-type="heftaufgabe"><script class="wb-config" type="application/json">{"id":"ab15","title":"Arbeitsblatt 15: Freiwillige Vertiefung – wenn die Rechnung nicht endet","hint":"Beende die Rechnung nach genau acht Binär-Nachkommastellen. Schneide danach ab; runde nicht auf.","tasks":[{"prompt":"Wandle 0,1₁₀ durch wiederholtes Multiplizieren mit 2 um. Erstelle eine Tabelle mit acht Schritten und den Spalten Produkt: Nachkommaanteil × 2, Ziffer und neuer Nachkommaanteil.","hint":"Rechne immer mit dem verbleibenden Nachkommaanteil weiter."},{"prompt":"Notiere die achtstellige Binär-Näherung und rechne sie nach Dezimal zurück. Ist sie kleiner oder größer als 0,1? Begründe und verwende das passende Gleichheits- oder Näherungszeichen.","hint":"Überlege, welchen Beitrag die abgeschnittenen weiteren Stellen noch liefern würden."}]}</script></div>
+  <div class="wb-section-break"></div>
+  <div data-wb-type="essay"><script class="wb-config" type="application/json">{"id":"float_transfer","title":"Transfer: Mehr Speicher – was bringt das?","hint":"Antworte in 4–8 Sätzen. Nenne konkrete Beobachtungen aus dem Labor und unterscheide PC und Uno R3.","fields":[{"label":"Deine begründete Erklärung","key":"text","kind":"textarea","prompt":"Warum ist 0,5 binär exakt darstellbar, 0,1 aber nicht? Vergleiche außerdem die binary32-Bitmuster von 16 777 216 und 16 777 217. Erkläre, was ein 64-Bit-double verbessert und warum ein Wechsel von float zu double auf dem Uno R3 diese Verbesserung nicht bringt.","placeholder":"Schreibe hier…"}]}</script></div>
+  <div class="wb-section-break"></div>
+  <div data-wb-type="mcq"><script class="wb-config" type="application/json">{"id":"float_check","title":"Mini-Check: Genauigkeit richtig verstehen","hint":"Wähle genau eine fachlich richtige Aussage.","shuffleChoices":true,"questions":[{"text":"Was bedeuten etwa 6–7 Dezimalziffern Genauigkeit bei binary32?","choices":[{"id":"a","label":"Jede Zahl hat genau sieben Nachkommastellen."},{"id":"b","label":"Die Genauigkeit betrifft die gesamte Zahl; bei großen Zahlen können bereits Einerstellen verloren gehen."},{"id":"c","label":"Alle Dezimalbrüche mit weniger als sieben Nachkommastellen sind exakt gespeichert."}],"correct":["b"],"explain":"Die endliche Mantisse begrenzt die signifikanten Ziffern insgesamt. Auch 0,1 ist trotz einer einzigen Dezimal-Nachkommastelle binär nicht endlich darstellbar."}]}</script></div>
+  <div class="wb-section-break"></div>
+</section>
+
+<section data-wb-page="9" data-wb-page-title="char · Hexcodes · Abschluss" data-wb-simulation>
+  <div class="bb-kicker">09 · Infoblatt 4 / 4 · Ergänzung Zeichencodes in Hex</div>
+  <h1>Character / char: Zeichen als Zahlen</h1>
+  <p>Character ist das englische Wort für „Zeichen“. Gemeint sind zum Beispiel ein Buchstabe, eine Ziffer oder ein Satzzeichen. In C/C++ heißt der entsprechende grundlegende Datentyp <code>char</code>. Auf üblichen PCs und auf dem Uno R3 benötigt er 1 Byte = 8 Bit.</p><div class="wb-section-break"></div>
+  <h2>Ein Zeichen wird als Zahl codiert</h2>
+  <p>Eine Zeichencodierung ordnet Zeichen Zahlen zu. Im ASCII-Code hat 'A' den Wert 65; gespeichert werden die Bits 01000001 von Seite 1. Die Ziffer '7' hat den Zeichencode 55. Sie ist also etwas anderes als die Zahl 7.</p><div class="wb-section-break"></div>
+  <p><code>char zeichen = 'A';</code> speichert in C/C++ ein einzelnes Zeichen. Ein Text wie <code>"Hallo"</code> ist eine Folge von Zeichen und benötigt mehrere Byte.</p><div class="wb-section-break"></div>
+  <h3>Ergänzung: char in Hexadezimal darstellen</h3>
+  <p>Den ASCII-Code kannst du dezimal, binär oder hexadezimal schreiben. Das Zeichen und der Code bleiben gleich. Für 'A' gilt 65<sub>10</sub> = 0100 0001<sub>2</sub> = 41<sub>16</sub>. Im Programmcode kennzeichnet <code>0x</code> eine Hexzahl; es gehört nicht zum Zahlenwert.</p><div class="wb-section-break"></div>
+  <div class="bb-table" tabindex="0" role="region" aria-label="Zeichen und ASCII-Codes in drei Zahlensystemen"><table><thead><tr><th>Zeichen</th><th>Dezimaler ASCII-Code</th><th>8-Bit-Darstellung</th><th>Hex-Code</th></tr></thead><tbody><tr><td>'A'</td><td>65</td><td>0100 0001</td><td>0x41</td></tr><tr><td>'a'</td><td>97</td><td>0110 0001</td><td>0x61</td></tr><tr><td>'7'</td><td>55</td><td>0011 0111</td><td>0x37</td></tr><tr><td>'0'</td><td>48</td><td>0011 0000</td><td>0x30</td></tr><tr><td>Leerzeichen</td><td>32</td><td>0010 0000</td><td>0x20</td></tr><tr><td>'!'</td><td>33</td><td>0010 0001</td><td>0x21</td></tr></tbody></table></div>
+  <pre class="bb-code"><code>// Auf einem ASCII-kompatiblen System:
+char buchstabe = 'A';
+char derselbeCode = 0x41;
+char ziffer = '7';     // Code 0x37 = 55
+int zahl = 7;          // Zahlenwert 7, nicht der Zeichencode von '7'</code></pre>
+  <p>ASCII verwendet sieben Bits für die Codes 0 bis 127; in einem 8-Bit-Byte ist das höchste Bit dabei 0. Die Ziffern '0' bis '9' haben die Codes 0x30 bis 0x39. Hex ist eine Schreibweise für Zahlen; ASCII und UTF-8 sind Vereinbarungen zur Zeichencodierung.</p><div class="wb-section-break"></div>
+  <h2>Achtung bei Umlauten und Emojis</h2>
+  <p>Ein char mit 1 Byte kann nicht jedes Schriftzeichen allein aufnehmen. Unicode vergibt Codepunkte für Zeichen; UTF-8 speichert jeden solchen Codepunkt in 1 bis 4 Byte. Zum Beispiel: A → 1 Byte, ä → 2 Byte, € → 3 Byte. Ein sichtbares Zeichen kann auch aus mehreren Codepunkten bestehen.</p><div class="wb-section-break"></div>
+  <div class="bb-table" tabindex="0" role="region" aria-label="Unicode-Codepunkt und UTF-8-Bytes"><table><thead><tr><th>Zeichen</th><th>Unicode-Codepunkt (hex)</th><th>UTF-8-Bytes (hex)</th><th>Byteanzahl</th></tr></thead><tbody><tr><td>A</td><td>U+0041</td><td>41</td><td>1</td></tr><tr><td>ä</td><td>U+00E4</td><td>C3 A4</td><td>2</td></tr><tr><td>€</td><td>U+20AC</td><td>E2 82 AC</td><td>3</td></tr><tr><td>😀</td><td>U+1F600</td><td>F0 9F 98 80</td><td>4</td></tr></tbody></table></div>
+  <div class="bb-merke"><strong>Stopp &amp; check:</strong> U+00E4 ist der Codepunkt von ä. Die UTF-8-Datei enthält dafür die zwei Bytes C3 A4, kein einzelnes Byte E4. Auf den hier betrachteten Systemen belegt jedes dieser Bytes einen char-Speicherplatz.</div>
+  <div class="bb-lab" data-wb-simulation><h3>Zeichen-Labor: Hexcodes und Bytes</h3><p>Gib bis zu 16 Codepunkte ein. Vergleiche Groß- und Kleinbuchstaben, Ziffern, Umlaute und Emojis.</p><div class="wb-section-break"></div>
+    <form id="bb-char-form"><div class="bb-controls"><label for="bb-char-text">Deine Zeichen<input id="bb-char-text" value="A7ä€😀" maxlength="64" autocomplete="off"></label><button type="submit">Zeichen codieren</button></div></form>
+    <div id="bb-char-output" class="bb-output" aria-live="polite"></div>
+  </div>
+  <div class="wb-section-break"></div>
+  <div data-wb-type="heftaufgabe"><script class="wb-config" type="application/json">{"id":"char_training","title":"Heftaufgabe: Hexzahlen als Zeichencodes","hint":"Nutze die Codetabelle und kontrolliere eigene Vorhersagen anschließend im Zeichen-Labor.","tasks":[{"prompt":"a) Gib für 'A', 'a', '7' und '0' jeweils ASCII-Code dezimal, als acht Bits und hexadezimal an. Erkläre den Unterschied zwischen '7' und der Zahl 7.","hint":"Eine Hexziffer entspricht vier Bits."},{"prompt":"b) Entschlüssle die ASCII-Bytes 48 61 6C 6C 6F (alle hexadezimal). Nutze, dass H den Code 0x48 hat, a den Code 0x61, l den Code 0x6C und o den Code 0x6F. Wie viele Nutzdatenbytes sind das? Wie viel Platz braucht derselbe Text als nullterminiertes C-Zeichenarray mindestens?","hint":"Jedes Paar steht für ein Byte. Ein C-String erhält zusätzlich ein abschließendes Nullbyte."},{"prompt":"c) Notiere Codepunkte und UTF-8-Bytes von ä und €. Wie viele Bytes braucht der Text Aä€ in UTF-8 ohne abschließendes Nullbyte? Erkläre, warum U+00E4 nicht das einzelne UTF-8-Byte E4 bedeutet.","hint":"Addiere die Byteanzahlen pro Codepunkt; unterscheide Codepunkt und Codierung."}]}</script></div>
+  <div class="wb-section-break"></div>
+  <h2>Alle Größen auf einen Blick</h2>
+  <div class="bb-table" tabindex="0" role="region" aria-label="Übersicht der Einheiten und Datentypen"><table><thead><tr><th>Begriff / Typ</th><th>Bedeutung</th><th>Typisch am PC¹</th><th>Uno R3²</th></tr></thead><tbody><tr><td>Bit</td><td>0 oder 1</td><td>1 Bit</td><td>1 Bit</td></tr><tr><td>Byte</td><td>Gruppe aus 8 Bit</td><td>8 Bit</td><td>8 Bit</td></tr><tr><td>Integer / int</td><td>Ganze Zahl</td><td>4 B / 32 Bit</td><td>2 B / 16 Bit</td></tr><tr><td>float</td><td>Gleitkommazahl</td><td>4 B / 32 Bit</td><td>4 B / 32 Bit</td></tr><tr><td>double</td><td>Gleitkommazahl</td><td>8 B / 64 Bit</td><td>4 B / 32 Bit</td></tr><tr><td>Character / char</td><td>Zeichencode</td><td>1 B / 8 Bit</td><td>1 B / 8 Bit</td></tr></tbody></table></div>
+  <p>¹ Häufige C/C++-Implementierungen, z. B. Microsoft C++. Keine allgemeine Größenregel für alle Programmiersprachen. ² Klassischer Uno R3 mit ATmega328P; andere Arduino-Boards können abweichen. Angegeben ist die Größe des Wertes, ohne zusätzliche Verwaltungsdaten.</p><div class="wb-section-break"></div>
+  <p>In C/C++ liefert <code>sizeof(int)</code> die tatsächliche Größe eines int in Byte; entsprechend funktionieren <code>sizeof(float)</code>, <code>sizeof(double)</code> und <code>sizeof(char)</code>.</p><div class="wb-section-break"></div>
+  <div data-wb-type="categorize"><script class="wb-config" type="application/json">{"id":"typen_sortieren","title":"Sicherung: Welcher Datentyp passt?","hint":"Ordne nach dem Zweck der gespeicherten Information. Für Gleitkomma ist hier das übliche PC-Format gemeint.","categories":[{"id":"int","title":"int: ganze Zahlen"},{"id":"float","title":"float / double: Gleitkomma"},{"id":"char","title":"char: einzelner ASCII-Code"}],"items":[{"label":"Anzahl von 120 Bauteilen","category":"int"},{"label":"Temperatur 23,5 °C","category":"float"},{"label":"Ein Buchstabe 'A'","category":"char"},{"label":"Verhältnis 0,125","category":"float"},{"label":"Zählerstand 7","category":"int"},{"label":"Die Ziffer als Zeichen '7'","category":"char"}]}</script></div>
+  <div class="wb-section-break"></div>
+  <div data-wb-type="mcq"><script class="wb-config" type="application/json">{"id":"abschluss_check","title":"Abschluss-Check: Die Bedeutung der Bits","hint":"Wähle pro Frage genau eine richtige Antwort.","shuffleChoices":true,"questions":[{"text":"Welche Aussage über den ASCII-Code von 'A' stimmt?","choices":[{"id":"a","label":"65₁₀ = 41₁₆ = 01000001₂"},{"id":"b","label":"65₁₀ = 65₁₆ = 01000001₂"},{"id":"c","label":"'A' besitzt keinen Zahlenwert, weil es ein Buchstabe ist."}],"correct":["a"],"explain":"4 × 16 + 1 = 65. Die Codierung ordnet dem Zeichen einen Zahlenwert zu."},{"text":"Was bedeutet das Bitmuster 11111111?","choices":[{"id":"a","label":"Immer 255."},{"id":"b","label":"Immer −1."},{"id":"c","label":"Ohne Vorzeichen 255, im 8-Bit-Zweierkomplement −1; die Deutung muss festgelegt sein."}],"correct":["c"],"explain":"Dieselben acht Bits haben je nach Darstellung einen anderen Zahlenwert."},{"text":"Wie wird ä (U+00E4) in UTF-8 gespeichert?","choices":[{"id":"a","label":"Ein Byte: E4."},{"id":"b","label":"Zwei Bytes: C3 A4."},{"id":"c","label":"Vier ASCII-Zeichen: 0 0 E 4."}],"correct":["b"],"explain":"Der Unicode-Codepunkt ist von seiner UTF-8-Bytefolge zu unterscheiden. C3 und A4 sind die beiden Bytes in Hexschreibweise."},{"text":"Was gilt für double auf dem klassischen Uno R3?","choices":[{"id":"a","label":"Es ist wie float 4 Byte groß und gleich genau."},{"id":"b","label":"Es ist immer 8 Byte groß."},{"id":"c","label":"Es speichert ausschließlich ganze Zahlen."}],"correct":["a"],"explain":"Größe und Genauigkeit hängen von der Implementierung ab. Die übliche PC-Tabelle gilt für den Uno R3 bei double nicht."}]}</script></div>
+  <div class="wb-section-break"></div>
+  <div class="bb-merke"><strong>Jetzt hast du das gelernt:</strong> Du kannst dieselbe Zahl in fünf Systemen ausdrücken, Kommazahlen umrechnen und negative Ganzzahlen als Zweierkomplement lesen. Du kennst die Grenzen von int, float und double und kannst char-Codes sowie UTF-8-Bytes in Hexdarstellung unterscheiden.</div>
+  <div class="wb-section-break"></div>
+  <div data-wb-type="essay"><script class="wb-config" type="application/json">{"id":"abschluss_transfer","title":"Deine Sicherung: Die Leitfrage beantworten","hint":"Schreibe 4–6 Sätze und nutze Zahlensystem, Datentyp, Bitbreite und Zeichencodierung korrekt.","fields":[{"label":"Deine Antwort","key":"text","kind":"textarea","prompt":"Eine Datei enthält das Byte 0x41. Zeige seinen Wert dezimal und als acht Bits. Erkläre dann, was dieses Byte als unsigned-Zahl und als ASCII-Zeichen bedeutet. Warum brauchst du zusätzliche Informationen, um die Datei zu verstehen? Nenne zusätzlich eine Grenze der Aussage „ein Zeichen ist ein Byte“.","placeholder":"Schreibe hier…"}]}</script></div>
+  <div class="wb-section-break"></div>
+  <h2>Weiterforschen &amp; Quellen</h2>
+  <p>Deine Materialien bilden die Grundlage. Die sechs Inputseiten und die vier Seiten des Infoblatts sind inhaltlich in die Lernroute übernommen; alle 15 Originalaufgaben sind enthalten. Die unveränderten Originale kannst du zusätzlich öffnen:</p><div class="wb-section-break"></div>
+  <ul class="bb-source-list"><li><a href="material/bits-bytes/01_Zahlensysteme_Input.pdf">Zahlensysteme: vollständiger Input (6 Seiten, PDF)</a></li><li><a href="material/bits-bytes/02_Zahlensysteme_Arbeitsblatt.pdf">Zahlensysteme: vollständiges Arbeitsblatt (15 Aufgaben, PDF)</a></li><li><a href="material/bits-bytes/Bit_Byte_und_Datentypen.pdf">Bit, Byte und Datentypen: vollständiges Infoblatt (4 Seiten, PDF)</a></li></ul>
+  <p>Der separate Lehrkräfteteil „03_Zahlensysteme_Lehrkraft_und_Loesungen.pdf“ wurde zur Prüfung der Originalaufgaben verwendet. Zweierkomplement-Verfahren, Gleitkomma-Bitbeispiel und Hexdarstellung von Zeichencodes sind als Ergänzungen ausgewiesen. Fachquellen zur Vertiefung:</p><div class="wb-section-break"></div>
+  <ul class="bb-source-list"><li><a href="https://learn.microsoft.com/en-us/cpp/cpp/data-type-ranges?view=msvc-170" target="_blank" rel="noopener">Microsoft Learn: Data Type Ranges</a> – typische C++-Größen am PC.</li><li>Arduino-Referenz: <a href="https://docs.arduino.cc/language-reference/en/variables/data-types/int/" target="_blank" rel="noopener">int</a>, <a href="https://docs.arduino.cc/language-reference/en/variables/data-types/float/" target="_blank" rel="noopener">float</a>, <a href="https://docs.arduino.cc/language-reference/en/variables/data-types/double/" target="_blank" rel="noopener">double</a> und <a href="https://docs.arduino.cc/language-reference/en/variables/data-types/char/" target="_blank" rel="noopener">char</a> – Unterschiede zwischen Boards.</li><li><a href="https://docs.oracle.com/cd/E19957-01/806-3568/ncg_math.html" target="_blank" rel="noopener">Oracle: Numerical Computation Guide – IEEE Arithmetic</a> – binary32 und binary64.</li><li><a href="https://www.rfc-editor.org/rfc/rfc20.html" target="_blank" rel="noopener">RFC 20: ASCII format for Network Interchange</a> – die ASCII-Codetabelle.</li><li><a href="https://www.unicode.org/faq/utf_bom.html" target="_blank" rel="noopener">Unicode Consortium: FAQ zu UTF-8, UTF-16 und UTF-32</a> – Codepunkte und Codierung.</li></ul>
+  <div class="wb-section-break"></div>
+  <div data-wb-type="reveal"><script class="wb-config" type="application/json">{"id":"weiterforschen","title":"Weiterforschen: Wann endet eine Kommazahl?","hint":"Vergleiche die Nenner der vollständig gekürzten Brüche 1/2, 1/4, 1/5 und 1/10.","question":"Woran erkennst du, ob ein vollständig gekürzter Bruch in einer Basis endlich darstellbar ist?","answer":"Der Nenner darf nur Primfaktoren enthalten, die auch in der Basis vorkommen. Eine endliche Darstellung hat einen Nenner, der eine Potenz der Basis teilt. Für 2, 4, 8 und 16 ist deshalb nur der Primfaktor 2 erlaubt. 1/2 und 1/4 enden in allen vier Systemen; 1/5 und 1/10 nicht. In Basis 10 sind die Primfaktoren 2 und 5 erlaubt."}</script></div>
+  <div class="wb-section-break"></div>
+  <p><strong>Dein Abschluss:</strong> Prüfe deine Rechenwege und Rückproben im Heft. Öffne anschließend „Ergebnisse &amp; Abgabe“, um deine digitalen Antworten zusammenzustellen und zu exportieren. Die zentrale Namenseingabe findest du dort in der Seitenleiste.</p><div class="wb-section-break"></div>
+</section>
+</div>
+<script src="../assets/allgemeines_format.js"></script>
+<script>SBLibrary.autoMountAll({storagePrefix:'bits_bytes__'});</script>
+<script src="bits-bytes-lab.js"></script>
+</body>
+</html>
