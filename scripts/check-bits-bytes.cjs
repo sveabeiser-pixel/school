@@ -67,7 +67,7 @@ async function main(){
     });
     assert.equal(findings.blocks,37,'all interactions mounted');
     const go=async number=>page.locator(`.wb-page-list [data-wb-page="${number}"]`).evaluate(node=>node.click());
-    await go(2);
+    await go(6);
     const puzzle=page.locator('[data-p2-id="basis_paare"]');
     assert.ok(await puzzle.evaluate(node=>Boolean(node.__p2)),'pair task has an initialized controller');
     assert.equal(await puzzle.locator('.p2-piece[role="button"]').count(),10,'all ten cards are interactive');
@@ -86,12 +86,12 @@ async function main(){
     }
     await puzzle.locator('[data-check]').click();
     assert.equal(await puzzle.locator('.p2-ok').count(),5);
-    await page.reload();await go(2);
+    await page.reload();await go(6);
     assert.equal(await puzzle.locator('.p2-joined').count(),5,'completed pairs persist');
     await go(1);
     await page.locator('#bb-byte button[data-weight="128"]').click();
     assert.match(await page.locator('#bb-byte-output').innerText(),/193/);
-    await go(6);
+    await go(5);
     await page.locator('#bb-from').selectOption('16');
     await page.locator('#bb-number').fill('5E,6');
     await page.locator('#bb-convert-form button').click();
@@ -120,8 +120,8 @@ async function main(){
     await essay.blur();
     await page.reload();await go(9);
     assert.match(await essay.inputValue(),/0x41 entspricht 65/,'essay persisted');
-    await go(3);
-    const trace=page.locator('section[data-wb-page="3"] .wb-trace');
+    await go(2);
+    const trace=page.locator('section[data-wb-page="2"] .wb-trace');
     const fields=trace.locator('input');
     const expected=['9','1','4','1','2','0','1','0','0','1'];
     for(let i=0;i<expected.length;i++)await fields.nth(i).fill(expected[i]);
@@ -152,13 +152,13 @@ async function main(){
           assert.equal(await page.locator('input:visible,textarea:visible,.wb-submit-btn:visible').count(),0);
           assert.equal(await page.locator('[data-solution]').count(),37);
         }else{
-          await page.locator('.wb-page-list [data-wb-page="2"]').evaluate(node=>node.click());
+          await page.locator('.wb-page-list [data-wb-page="6"]').evaluate(node=>node.click());
           for(const pair of ['2','4','8','10','16']){
             await page.locator(`[data-left-bank] [data-pair="${pair}"]`).press('Enter');
             await page.locator(`[data-right-bank] [data-pair="${pair}"]`).press('Enter');
           }
           // Place every category card so that layout checks include filled targets.
-          for(const number of [5,9]){
+          for(const number of [4,9]){
             await page.locator(`.wb-page-list [data-wb-page="${number}"]`).evaluate(node=>node.click());
             const chips=page.locator(`section[data-wb-page="${number}"] .wb-categorize-chip`);
             for(let i=0;i<await chips.count();i++){
@@ -169,7 +169,7 @@ async function main(){
           }
           for(let number=1;number<=9;number++){
             const nav=page.locator(`.wb-page-list [data-wb-page="${number}"]`);
-            assert.equal((await nav.innerText()).includes('SIM'),[1,6,7,8,9].includes(number));
+            assert.equal((await nav.innerText()).includes('SIM'),[1,5,7,8,9].includes(number));
           }
           if(width<980){
             await page.getByRole('button',{name:'Menü',exact:true}).click();
@@ -223,7 +223,7 @@ async function main(){
           }
           if(width===390){
             if(!isSolution){
-              await page.locator('.wb-page-list [data-wb-page="2"]').evaluate(node=>node.click());
+              await page.locator('.wb-page-list [data-wb-page="6"]').evaluate(node=>node.click());
               await page.locator('[data-p2]').screenshot({path:path.join(shots,`assignment-${theme}-390.png`)});
             }
             await page.locator('.wb-page-list [data-wb-page="9"]').evaluate(node=>node.click());
@@ -237,11 +237,11 @@ async function main(){
     const touchPage=await touchContext.newPage();
     touchPage.on('pageerror',error=>errors.push(error.message));
     await touchPage.goto(pathToFileURL(source).href);
-    await touchPage.locator('.wb-page-list [data-wb-page="2"]').evaluate(node=>node.click());
+    await touchPage.locator('.wb-page-list [data-wb-page="6"]').evaluate(node=>node.click());
     await touchPage.locator('[data-left-bank] [data-pair="2"]').tap();
     await touchPage.locator('[data-right-bank] [data-pair="2"]').tap();
     assert.equal(await touchPage.locator('.p2-joined[data-correct="1"]').count(),1,'pair assignment by touch');
-    await touchPage.locator('.wb-page-list [data-wb-page="5"]').evaluate(node=>node.click());
+    await touchPage.locator('.wb-page-list [data-wb-page="4"]').evaluate(node=>node.click());
     const touchChip=touchPage.locator('.wb-categorize-chip').first();
     const touchAnswer=await touchChip.getAttribute('data-answer');
     await touchChip.tap();

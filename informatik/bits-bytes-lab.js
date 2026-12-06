@@ -69,7 +69,7 @@
         const weight=2**(7-i), on=Boolean(byte&weight);
         return `<button type="button" class="bb-bit" data-weight="${weight}" aria-label="Bit mit Stellenwert ${weight}" aria-pressed="${on}">${on?1:0}<small>${weight}</small></button>`;
       }).join('');
-      $('bb-byte-output').textContent = `Ohne Vorzeichen: ${byte}₁₀ · Hex: ${byte.toString(16).toUpperCase().padStart(2,'0')}₁₆ · 8 Bit = 1 Byte · 256 mögliche Muster`;
+      $('bb-byte-output').textContent = `Dezimalwert: ${byte}₁₀ · 8 Bit = 1 Byte`;
     }
     $('bb-byte').addEventListener('click',event=>{
       const button=event.target.closest('button[data-weight]'); if(!button) return;
