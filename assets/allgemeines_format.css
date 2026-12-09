@@ -1689,6 +1689,24 @@ label.wb-choice{
   cursor:pointer;
 }
 label.wb-choice:hover{background: var(--wb-choice-hover, #f3f6ff)}
+.wb-choice-select {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 29rem;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px;
+  border: 1px solid var(--wb-input-border);
+  border-radius: 8px;
+  background: var(--wb-input-bg);
+  color: var(--wb-input-text);
+  font: inherit;
+}
+.wb-choice-select option {
+  background: var(--wb-head-bg);
+  color: var(--wb-text);
+}
+.wb-book:is([data-theme="dark"], [data-theme="dark-blue"]) .wb-choice-select { color-scheme: dark; }
 
 /* Cloze Drag Words */
 .wb-bank{

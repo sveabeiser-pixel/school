@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="musterloesung-source" content="netzwerke.html">
-<meta name="musterloesung-source-sha256" content="9c6bba11a867d497f0cfdba2e14a8efc9d6d5aa0628f5e0883e8bd26acf39cfb">
+<meta name="musterloesung-source-sha256" content="daeb72f70551ff0cc1fb60738bbfad3dac289b06e69d28ea7c7b688f0ddc3b39">
 <title>Rechnernetze und IP-Adressen – Musterlösung</title>
 <link rel="stylesheet" href="../assets/allgemeines_format.css">
 <link rel="stylesheet" href="netzwerke.css">
@@ -44,6 +44,47 @@
 </section>
 <section data-wb-page="2" data-wb-page-title="Geräte und ihre Aufgaben"><h1>Welches Gerät übernimmt welche Aufgabe?</h1>
 <div class="wb-section-break"></div><article class="solution-block" data-solution="net_geraete"><h3>Gerät und Funktion zuordnen</h3><div class="solution-table" tabindex="0" role="region" aria-label="Richtig verbundene Paare"><table><thead><tr><th>Begriff / Aufgabe</th><th>Zuordnung</th></tr></thead><tbody><tr><td>Host</td><td>Sendet und empfängt Daten als Endgerät.</td></tr><tr><td>Modem</td><td>Stellt die Verbindung über die Leitung zum Anbieter her.</td></tr><tr><td>Router</td><td>Leitet IP-Pakete zwischen Netzen weiter.</td></tr><tr><td>Switch</td><td>Leitet Daten im LAN gezielt an einen bekannten Zielanschluss.</td></tr><tr><td>Hub</td><td>Wiederholt das Signal an allen anderen Anschlüssen.</td></tr><tr><td>Wireless Access Point</td><td>Verbindet WLAN-Geräte mit dem kabelgebundenen Netz.</td></tr></tbody></table></div></article>
+<div class="wb-section-break"></div><article class="solution-block" data-solution="net_plan_schule"><h3>Drag-and-drop: Schulgebäude mit zwei Netzen</h3>
+      <div class="net-plan-building">
+        <div class="net-plan-room">
+          <strong>Technikraum</strong>
+          <div class="net-plan-spine">
+            <span class="net-plan-link">Glasfaser vom Anbieter</span>
+            <div data-net-slot="a" class="net-plan-answer"><span>A · Glasfaseranschluss</span><strong>Modem</strong></div>
+            <span class="net-plan-link">Netzwerkkabel</span>
+            <div data-net-slot="b" class="net-plan-answer"><span>B · Verbindet die Netze</span><strong>Router</strong></div>
+          </div>
+        </div>
+        <div class="net-plan-branches">
+          <div class="net-plan-room">
+            <strong>Unterrichtsnetz · Klassenraum</strong>
+            <span class="net-plan-link">Kabel aus dem Technikraum</span>
+            <div class="net-plan-pair">
+              <div data-net-slot="c" class="net-plan-answer"><span>C · Kabelverteiler</span><strong>Switch</strong></div>
+              <div class="net-plan-leaf">PC per Kabel</div>
+            </div>
+            <span class="net-plan-link">Kabel vom Verteiler</span>
+            <div class="net-plan-pair">
+              <div data-net-slot="d" class="net-plan-answer"><span>D · Sendet WLAN</span><strong>Access Point</strong></div>
+              <div data-net-slot="e" class="net-plan-answer"><span>E · Laptop empfängt WLAN</span><strong>Host</strong></div>
+            </div>
+          </div>
+          <div class="net-plan-room">
+            <strong>Lehrkräftenetz · Lehrerzimmer</strong>
+            <span class="net-plan-link">Kabel aus dem Technikraum</span>
+            <div class="net-plan-pair">
+              <div data-net-slot="f" class="net-plan-answer"><span>F · Kabelverteiler</span><strong>Switch</strong></div>
+              <div data-net-slot="g" class="net-plan-answer"><span>G · Netzwerkdrucker per Kabel</span><strong>Host</strong></div>
+            </div>
+            <span class="net-plan-link">Kabel vom Verteiler</span>
+            <div class="net-plan-pair">
+              <div data-net-slot="h" class="net-plan-answer"><span>H · Sendet WLAN</span><strong>Access Point</strong></div>
+              <div class="net-plan-leaf">Tablet per WLAN</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
 </section>
 <section data-wb-page="3" data-wb-page-title="IP-Adressen lesen"><h1>Eine IPv4-Adresse hat vier Zahlenblöcke</h1>
 <div class="wb-section-break"></div><article class="solution-block" data-solution="net_ipv4_trace"><h3>Ablaufspur: Lies die vier Blöcke</h3><div class="solution-table" tabindex="0" role="region" aria-label="Musterlösung als Tabelle"><table><thead><tr><th scope="col">Block</th><th scope="col">Binärdarstellung</th><th scope="col">Dezimalwert</th></tr></thead><tbody><tr><td>1</td><td>11000000</td><td>192</td></tr><tr><td>2</td><td>10101000</td><td>168</td></tr><tr><td>3</td><td>00001010</td><td>10</td></tr><tr><td>4</td><td>00011000</td><td>24</td></tr></tbody></table></div></article>
@@ -51,14 +92,39 @@
 </section>
 <section data-wb-page="4" data-wb-page-title="Netz-ID, Hostbereich und Broadcast"><h1>Welcher Teil der IP-Adresse bezeichnet das Netz?</h1>
 <div class="wb-section-break"></div><article class="solution-block" data-solution="net_bereiche"><h3>Adressen im Beispielnetz zuordnen</h3><div class="solution-table" tabindex="0" role="region" aria-label="Musterlösung als Tabelle"><table><thead><tr><th scope="col">Kategorie</th><th scope="col">Begriff</th></tr></thead><tbody><tr><td>Broadcastadresse</td><td>192.168.178.255</td></tr><tr><td>Hostadresse</td><td>192.168.178.15</td></tr><tr><td>Netz-ID</td><td>192.168.178.0</td></tr><tr><td>Hostadresse</td><td>192.168.178.254</td></tr></tbody></table></div></article>
+<div class="wb-section-break"></div><article class="solution-block" data-solution="net_adressteile_auswahl"><h3>Sätze zu IP-Adressen vervollständigen</h3><h4>Der Hostteil bestimmt, …</h4><p>welcher Host gemeint ist.</p><p>Der Hostteil bezeichnet den Host innerhalb seines Subnetzes. Bei 192.168.178.15/24 ist 15 der Hostteil.</p><h4>Die Einsen in der Subnetzmaske bestimmen, …</h4><p>wo der Netzteil endet.</p><p>Die Einsen markieren die Bits des Netzteils. Bei /24 umfasst der Netzteil die ersten 24 Bits.</p><h4>Die IP-Version bestimmt, …</h4><p>wie lang die Adresse ist.</p><p>Eine IPv4-Adresse hat 32 Bit. Eine IPv6-Adresse hat 128 Bit.</p><h4>Der Netzteil bestimmt, …</h4><p>welches Netz gemeint ist.</p><p>Der Netzteil bezeichnet das Subnetz. Bei 192.168.178.15/24 bilden die ersten drei Blöcke den Netzteil. Die Netz-ID lautet 192.168.178.0.</p></article>
 </section>
 <section data-wb-page="5" data-wb-page-title="Lokal zustellen oder zum Router?"><h1>Der Laptop vergleicht Netz-IDs</h1>
 <div class="wb-section-break"></div><article class="solution-block" data-solution="net_paketweg"><h3>Ordne die Entscheidungsschritte</h3><ol><li>Der Laptop bestimmt aus der Ziel-IP und seiner Maske die Netz-ID des Ziels.</li><li>Er vergleicht das Ergebnis mit der eigenen Netz-ID und erkennt das fremde Netz.</li><li>Er sendet das Paket an sein Standardgateway im Heimnetz.</li><li>Der Heimrouter leitet das Paket in Richtung Zielnetz weiter.</li></ol></article>
 </section>
 <section data-wb-page="6" data-wb-page-title="ESP32, Raspberry Pi und SSH"><h1>Ein Raspberry Pi, zwei Verbindungen</h1>
 <div class="wb-section-break"></div><article class="solution-block" data-solution="net_projektnetz"><h3>Kurzcheck zum Projektnetz</h3><h4>Wohin sendet der ESP32 den Temperaturwert?</h4><p>An die IP des Pi und den HTTP-Dienst auf Port 5000.</p><p>Der ESP32 ist der HTTP-Client. Der Pi empfängt die Messwerte mit seinem HTTP-Dienst auf Port 5000.</p><h4>Dein SSH-Login klappt, aber der ESP32 kann keine Messwerte senden. Was weißt du sicher?</h4><p>Der Computer erreicht den SSH-Dienst. Den HTTP-Dienst und den Netzwerkweg vom ESP32 prüfst du separat.</p><p>Beide Verbindungen haben eigene Clients und Dienste. Eine erfolgreiche SSH-Verbindung sagt nichts darüber aus, ob der HTTP-Dienst vom ESP32 erreichbar ist.</p></article>
+<div class="wb-section-break"></div><article class="solution-block" data-solution="net_plan_projekt"><h3>Drag-and-drop: Vom Sensor zum Arbeitsplatz</h3>
+      <div class="net-plan-building">
+        <div class="net-plan-room">
+          <strong>Projektnetz</strong>
+          <div data-net-slot="b" class="net-plan-answer"><span>B · Verteilt Daten im Kabelnetz</span><strong>Switch</strong></div>
+          <div class="net-plan-branches">
+            <div class="net-plan-room">
+              <strong>Am Hühnerstall</strong>
+              <span class="net-plan-link">Netzwerkkabel</span>
+              <div data-net-slot="a" class="net-plan-answer"><span>A · Verbindet WLAN mit dem Kabelnetz</span><strong>Access Point</strong></div>
+              <span class="net-plan-link">WLAN</span>
+              <div data-net-slot="c" class="net-plan-answer"><span>C · Liest den Sensor und sendet per HTTP</span><strong>ESP32</strong></div>
+            </div>
+            <div class="net-plan-room">
+              <strong>Am Arbeitsplatz</strong>
+              <span class="net-plan-link">Zwei Netzwerkkabel zum Verteiler</span>
+              <div data-net-slot="d" class="net-plan-answer"><span>D · Speichert Messwerte und bietet SSH an</span><strong>Raspberry Pi</strong></div>
+              <div data-net-slot="e" class="net-plan-answer"><span>E · Von hier öffnest du die SSH-Sitzung</span><strong>Computer</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
 </section>
 <section data-wb-page="7" data-wb-page-title="Transfer und Quellen"><h1>Kann das Tablet den Drucker erreichen?</h1>
+<div class="wb-section-break"></div><article class="solution-block" data-solution="net_stoerungen_auswahl"><h3>Finde das wahrscheinlich betroffene Gerät</h3><h4>Beide Schulnetze funktionieren lokal und erreichen sich gegenseitig. Beide haben kein Internet. Das Signal des Anbieters kommt an der Glasfaserdose an. Das Gerät direkt an der Glasfaser meldet keine Verbindung.</h4><p>Modem</p><p>Der Router leitet weiterhin zwischen den Schulnetzen weiter. Prüfe das Glasfasermodem, das den Anschluss zum Anbieter herstellt.</p><h4>Im Klassenraum verschwindet das WLAN. Die Netzwerkdose für das WLAN-Gerät funktioniert. Die PCs am Kabel bleiben verbunden.</h4><p>Access Point</p><p>Die Kabelverbindung funktioniert. Der Access Point ist für das WLAN im Raum zuständig.</p><h4>Im Computerraum sind alle PCs am gemeinsamen Kabelverteiler offline. Andere Räume im selben Subnetz arbeiten weiter. Strom und Zuleitung zum Verteiler sind vorhanden.</h4><p>Switch</p><p>Alle betroffenen PCs hängen am selben Switch. Er verbindet die Geräte im Computerraum mit dem kabelgebundenen Netz.</p><h4>Ein PC kommt nicht ins Netz. Ein anderer PC funktioniert an derselben Dose mit demselben Kabel sofort.</h4><p>Host</p><p>Dose und Kabel funktionieren mit dem zweiten PC. Prüfe die Netzwerkschnittstelle oder die IP-Einstellungen des betroffenen Hosts.</p><h4>In jedem Subnetz können die Geräte untereinander arbeiten. Der freigegebene Zugriff zwischen Schüler- und Lehrkräftenetz fällt aus.</h4><p>Router</p><p>Die lokale Zustellung klappt in beiden Netzen. Zwischen den Subnetzen muss der Router weiterleiten.</p><h4>Beide Subnetze funktionieren lokal. Am gemeinsamen Internetanschluss kommt nur das Lehrkräftenetz ins Internet. Die Störung beginnt nach einer Änderung der Weiterleitungsregeln am Übergang zum Internet.</h4><p>Router</p><p>Der gemeinsame Anschluss ist für das Lehrkräftenetz nutzbar. Prüfe am Router die Weiterleitungsregel für das Schülernetz.</p></article>
 <div class="wb-section-break"></div><article class="solution-block" data-solution="net_schulnetz"><h3>Heftaufgabe zum Schulnetz</h3><span class="solution-label">Eine mögliche Antwort</span><ol><li>Tablet und Drucker haben beide die Netz-ID <code>192.168.10.0</code>. Bei /24 bleiben die ersten drei Blöcke gleich und der letzte wird null. Der Druckauftrag bleibt im selben Subnetz.</li><li>Die neue Netz-ID des Druckers ist <code>192.168.11.0</code>. Ein Router muss die Pakete zwischen diesem Netz und <code>192.168.10.0/24</code> weiterleiten. Voraussetzung ist, dass der Zugriff erlaubt ist.</li><li><code>192.168.10.255</code> ist die Broadcastadresse des Subnetzes. Das Tablet braucht eine freie Hostadresse im Bereich <code>192.168.10.1</code> bis <code>192.168.10.254</code>, zum Beispiel <code>192.168.10.42</code>, falls sie frei ist.</li></ol></article>
 <div class="wb-section-break"></div><article class="solution-block" data-solution="net_transfer"><h3>Erkläre einen Ausfall</h3><span class="solution-label">Eine mögliche Antwort</span><p>Der Access Point verbindet den Laptop über WLAN mit dem lokalen Netz. Der Drucker ist im selben Subnetz, daher kann der Switch die Daten im Heimnetz zum Drucker weiterleiten. Für Webseiten reicht der Laptop die Pakete an den Router weiter. Der Router verbindet das Heimnetz mit dem Netz des Internetanbieters, dessen DSL-Leitung am Modem endet. Wenn das Modem über DSL keine Verbindung zum Anbieter hat, kommen die Internetpakete nicht hinaus, während die lokale Verbindung zum Drucker weiter funktioniert.</p></article>
 <div class="wb-section-break"></div><article class="solution-block" data-solution="net_abschluss"><h3>Abschlusscheck</h3><p>Die <b>Subnetzmaske</b> legt fest, welche Bits zum Netzteil gehören. Aus ihr und der IP-Adresse ergibt sich die <b>Netz-ID</b>. Zwischen verschiedenen Netzen vermittelt ein <b>Router</b>. Für eine Nachricht an alle Hosts eines Subnetzes gibt es die <b>Broadcastadresse</b>.</p></article>

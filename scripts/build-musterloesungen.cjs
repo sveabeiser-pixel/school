@@ -23,6 +23,7 @@ function renderTask(task, answers) {
     case 'order':
       return `<ol>${cfg.items.map(item => `<li>${escape(typeof item === 'object' ? item.label || item.text : item)}</li>`).join('')}</ol>`;
     case 'categorize':
+      if (task.completedPlan) return task.completedPlan;
       return table(['Kategorie', 'Begriff'], cfg.items.map(item => [(cfg.categories.find(category => category.id === item.category) || {}).title || item.category, item.label]));
     case 'trace':
       return table(cfg.columns.map(column => column.label), cfg.rows.map(row => row.cells.map(cell => Object.hasOwn(cell, 'given') ? cell.given : cell.answers[0])));
@@ -86,6 +87,29 @@ async function inspect(browser, filename) {
           }
           const cfg = JSON.parse(element.querySelector('.wb-config').textContent);
           if (!cfg.id) throw new Error(`Aufgabe ${index} ohne ID muss manuell zugeordnet werden.`);
+          if (element.dataset.wbType === 'categorize' && element.dataset.netPlan) {
+            const plan = doc.getElementById(element.dataset.netPlan)?.cloneNode(true);
+            if (!plan?.content) throw new Error(`Netzplan fehlt für ${cfg.id}.`);
+            const slots = [...plan.content.querySelectorAll('[data-net-slot]')];
+            const slotIds = new Set(slots.map(slot => slot.dataset.netSlot));
+            if (slots.length !== slotIds.size || cfg.items.length !== slots.length ||
+                new Set(cfg.items.map(item => item.category)).size !== slots.length) {
+              throw new Error(`Der Netzplan ${cfg.id} braucht genau eine Karte pro Feld.`);
+            }
+            for (const slot of slots) {
+              const id = slot.dataset.netSlot;
+              const category = cfg.categories.find(category => category.id === id);
+              const item = cfg.items.find(item => item.category === id);
+              if (!category || !item) throw new Error(`Feld ${id} in ${cfg.id} kann nicht zugeordnet werden.`);
+              const label = doc.createElement('span');
+              label.textContent = category.title;
+              const answer = doc.createElement('strong');
+              answer.textContent = item.label;
+              slot.className = 'net-plan-answer';
+              slot.append(label, answer);
+            }
+            return {type:element.dataset.wbType, cfg, completedPlan:plan.innerHTML};
+          }
           return {type:element.dataset.wbType, cfg};
         });
         return {number:section.dataset.wbPage, title:section.dataset.wbPageTitle || heading?.textContent || '', heading:heading?.textContent || '', headingTag:heading?.tagName.toLowerCase() || 'h2', tasks};

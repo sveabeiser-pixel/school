@@ -98,6 +98,96 @@
 .net-output[hidden] { display: none; }
 .net-error { font-weight: 750; }
 .net-code { overflow-wrap: anywhere; }
+.wb-book [data-net-plan] .wb-categorize-grid { display: block; margin-top: 16px; }
+.net-plan-building {
+  display: grid;
+  gap: 12px;
+  padding: clamp(8px, 2vw, 16px);
+  border: 2px solid var(--wb-line);
+  border-radius: 12px;
+  background: var(--wb-head-bg);
+}
+.net-plan-room {
+  display: grid;
+  gap: 8px;
+  padding: clamp(8px, 2vw, 14px);
+  color: var(--wb-text);
+  background: var(--wb-block-bg);
+  border: 1px solid var(--wb-line);
+  border-radius: 8px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.net-plan-spine { display: grid; gap: 6px; max-width: 380px; }
+.net-plan-branches,
+.net-plan-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+  gap: 8px;
+  align-items: start;
+}
+.net-plan-pair {
+  position: relative;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.net-plan-pair::before {
+  position: absolute;
+  z-index: 0;
+  top: 24px;
+  right: calc(50% - 9px);
+  width: 18px;
+  border-top: 2px solid var(--wb-muted);
+  content: "";
+}
+.net-plan-branches > .net-plan-room { border-top: 3px solid currentColor; }
+.net-plan-link {
+  width: fit-content;
+  padding: 3px 8px;
+  border-inline-start: 3px solid currentColor;
+  color: var(--wb-muted);
+  font-size: .86rem;
+}
+.net-plan-leaf, .net-plan-answer {
+  min-width: 0;
+  padding: 8px;
+  border: 1px solid var(--wb-line);
+  border-radius: 7px;
+  background: var(--wb-head-bg);
+}
+.net-plan-answer strong { display: block; }
+.wb-book [data-net-plan] .wb-categorize-zone {
+  min-height: 0;
+  border: 1px dashed color-mix(in srgb, currentColor 50%, transparent);
+  border-radius: 8px;
+  color: var(--wb-text);
+  background: var(--wb-block-bg);
+  box-shadow: none;
+}
+.wb-book [data-net-plan] .wb-categorize-zone.is-over { border: 2px solid currentColor; }
+.wb-book [data-net-plan] .wb-categorize-zone-head {
+  padding: 6px 8px;
+  background: var(--wb-head-bg);
+  cursor: pointer;
+  font-size: .9rem;
+}
+.wb-book [data-net-plan] .wb-categorize-zone-head:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+.wb-book [data-net-plan] .wb-categorize-zone-body { min-height: 0; padding: 5px; }
+.wb-book [data-net-plan] .wb-categorize-zone-body:empty::after {
+  display: block;
+  padding: 6px;
+  color: var(--wb-muted);
+  content: "Gerät hier ablegen";
+  font-size: .82rem;
+}
+.wb-book [data-net-plan] .wb-categorize-chip {
+  min-height: 36px;
+  padding: 5px 8px;
+  overflow-wrap: anywhere;
+}
+.wb-book [data-net-plan] .wb-categorize-zone .wb-categorize-chip {
+  color: var(--wb-text);
+}
 .wb-book .p2 .p2-banks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .wb-book .p2 .p2-banks > div { min-width: 0; }
 .wb-book .p2 .p2-piece {
@@ -122,6 +212,8 @@
   .wb-book .p2 .p2-joined .p2-piece { flex: auto; width: 100%; }
   .wb-book .p2 .p2-seam { width: 100%; height: 2px; flex-shrink: 0; }
   .net-scroll td, .net-scroll th { padding-inline: 5px; }
+  .net-plan-pair { grid-template-columns: 1fr; gap: 14px; }
+  .net-plan-pair::before { display: none; }
 }
 @media (max-width: 980px) {
   .wb-book:not(.wb-present-mode) { --wb-topH: 112px; }

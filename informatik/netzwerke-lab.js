@@ -88,6 +88,21 @@
     document.getElementById('net-project-response').textContent = selected.response;
   }
 
+  function mountPlan(block) {
+    const template = document.getElementById(block.dataset.netPlan);
+    const grid = block.querySelector('.wb-categorize-grid');
+    const bank = block.querySelector('.wb-categorize-bank');
+    const plan = template.content.cloneNode(true);
+    const zones = [...grid.querySelectorAll('.wb-categorize-zone')];
+    for (const slot of plan.querySelectorAll('[data-net-slot]')) {
+      const zone = zones.find(candidate => candidate.dataset.category === slot.dataset.netSlot);
+      if (zone) slot.appendChild(zone);
+    }
+    grid.replaceChildren(plan);
+    grid.before(bank);
+    block.querySelector('.wb-drop-hint').hidden = true;
+  }
+
   document.getElementById('net-subnet-form').addEventListener('submit', event => {
     event.preventDefault();
     showSubnet();
@@ -98,4 +113,5 @@
   showSubnet();
   showRoute();
   showProjectPath();
+  document.querySelectorAll('[data-net-plan]').forEach(mountPlan);
 })();

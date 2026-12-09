@@ -120,6 +120,70 @@
       <div class="p2-solved" data-solved></div>
     </div>
     <div class="wb-section-break"></div>
+    <h2>Beschrifte den Netzplan der Schule</h2>
+    <template id="net-plan-school">
+      <div class="net-plan-building">
+        <div class="net-plan-room">
+          <strong>Technikraum</strong>
+          <div class="net-plan-spine">
+            <span class="net-plan-link">Glasfaser vom Anbieter</span>
+            <div data-net-slot="a"></div>
+            <span class="net-plan-link">Netzwerkkabel</span>
+            <div data-net-slot="b"></div>
+          </div>
+        </div>
+        <div class="net-plan-branches">
+          <div class="net-plan-room">
+            <strong>Unterrichtsnetz · Klassenraum</strong>
+            <span class="net-plan-link">Kabel aus dem Technikraum</span>
+            <div class="net-plan-pair">
+              <div data-net-slot="c"></div>
+              <div class="net-plan-leaf">PC per Kabel</div>
+            </div>
+            <span class="net-plan-link">Kabel vom Verteiler</span>
+            <div class="net-plan-pair">
+              <div data-net-slot="d"></div>
+              <div data-net-slot="e"></div>
+            </div>
+          </div>
+          <div class="net-plan-room">
+            <strong>Lehrkräftenetz · Lehrerzimmer</strong>
+            <span class="net-plan-link">Kabel aus dem Technikraum</span>
+            <div class="net-plan-pair">
+              <div data-net-slot="f"></div>
+              <div data-net-slot="g"></div>
+            </div>
+            <span class="net-plan-link">Kabel vom Verteiler</span>
+            <div class="net-plan-pair">
+              <div data-net-slot="h"></div>
+              <div class="net-plan-leaf">Tablet per WLAN</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </template>
+    <div data-wb-type="categorize" data-net-plan="net-plan-school">
+      <script class="wb-config" type="application/json">
+      {
+        "id":"net_plan_schule","title":"Drag-and-drop: Schulgebäude mit zwei Netzen",
+        "hint":"Ziehe je eine Karte auf ein Feld. Manche Begriffe brauchst du mehrfach. Du kannst erst eine Karte und dann ein Feld antippen oder mit Enter auswählen. Ein neuer Begriff ersetzt die Karte im Feld.",
+        "singlePerCategory":true,
+        "categories":[
+          {"id":"a","title":"A · Glasfaseranschluss"},{"id":"b","title":"B · Verbindet die Netze"},
+          {"id":"c","title":"C · Kabelverteiler"},{"id":"d","title":"D · Sendet WLAN"},
+          {"id":"e","title":"E · Laptop empfängt WLAN"},{"id":"f","title":"F · Kabelverteiler"},
+          {"id":"g","title":"G · Netzwerkdrucker per Kabel"},{"id":"h","title":"H · Sendet WLAN"}
+        ],
+        "items":[
+          {"label":"Modem","category":"a"},{"label":"Router","category":"b"},
+          {"label":"Switch","category":"c"},{"label":"Access Point","category":"d"},
+          {"label":"Host","category":"e"},{"label":"Switch","category":"f"},
+          {"label":"Host","category":"g"},{"label":"Access Point","category":"h"}
+        ]
+      }
+      </script>
+    </div>
+    <div class="wb-section-break"></div>
     <p class="net-panel"><strong>Jetzt hast du gelernt:</strong> Der Switch vermittelt im lokalen Netz. Der Router verbindet Netze. Der Access Point bringt WLAN-Geräte ins lokale Netz, während das Modem den Anschluss zum Anbieter herstellt.</p>
   </section>
 
@@ -229,6 +293,38 @@
         "id":"net_bereiche","title":"Adressen im Beispielnetz zuordnen","hint":"Beziehe alle Adressen auf 192.168.178.0/24.",
         "categories":[{"id":"network","title":"Netz-ID"},{"id":"host","title":"Hostadresse"},{"id":"broadcast","title":"Broadcastadresse"}],
         "items":[{"label":"192.168.178.255","category":"broadcast"},{"label":"192.168.178.15","category":"host"},{"label":"192.168.178.0","category":"network"},{"label":"192.168.178.254","category":"host"}]
+      }
+      </script>
+    </div>
+    <div class="wb-section-break"></div>
+    <h2>Was steckt in der IP-Adresse?</h2>
+    <div data-wb-type="mcq">
+      <script class="wb-config" type="application/json">
+      {
+        "id":"net_adressteile_auswahl","title":"Sätze zu IP-Adressen vervollständigen",
+        "hint":"Wähle zu jedem Satzanfang das passende Ende.","choiceMode":"select",
+        "questions":[
+          {
+            "text":"Der Hostteil bestimmt, …",
+            "choices":[{"id":"host","label":"welcher Host gemeint ist."},{"id":"netz","label":"welches Netz gemeint ist."},{"id":"maske","label":"wo der Netzteil endet."},{"id":"version","label":"wie lang die Adresse ist."}],
+            "correct":["host"],"explain":"Der Hostteil bezeichnet den Host innerhalb seines Subnetzes. Bei 192.168.178.15/24 ist 15 der Hostteil."
+          },
+          {
+            "text":"Die Einsen in der Subnetzmaske bestimmen, …",
+            "choices":[{"id":"host","label":"welcher Host gemeint ist."},{"id":"netz","label":"welches Netz gemeint ist."},{"id":"maske","label":"wo der Netzteil endet."},{"id":"version","label":"wie lang die Adresse ist."}],
+            "correct":["maske"],"explain":"Die Einsen markieren die Bits des Netzteils. Bei /24 umfasst der Netzteil die ersten 24 Bits."
+          },
+          {
+            "text":"Die IP-Version bestimmt, …",
+            "choices":[{"id":"host","label":"welcher Host gemeint ist."},{"id":"netz","label":"welches Netz gemeint ist."},{"id":"maske","label":"wo der Netzteil endet."},{"id":"version","label":"wie lang die Adresse ist."}],
+            "correct":["version"],"explain":"Eine IPv4-Adresse hat 32 Bit. Eine IPv6-Adresse hat 128 Bit."
+          },
+          {
+            "text":"Der Netzteil bestimmt, …",
+            "choices":[{"id":"host","label":"welcher Host gemeint ist."},{"id":"netz","label":"welches Netz gemeint ist."},{"id":"maske","label":"wo der Netzteil endet."},{"id":"version","label":"wie lang die Adresse ist."}],
+            "correct":["netz"],"explain":"Der Netzteil bezeichnet das Subnetz. Bei 192.168.178.15/24 bilden die ersten drei Blöcke den Netzteil. Die Netz-ID lautet 192.168.178.0."
+          }
+        ]
       }
       </script>
     </div>
@@ -346,6 +442,52 @@
       </script>
     </div>
     <div class="wb-section-break"></div>
+    <h2>Beschrifte das Projektnetz</h2>
+    <template id="net-plan-project">
+      <div class="net-plan-building">
+        <div class="net-plan-room">
+          <strong>Projektnetz</strong>
+          <div data-net-slot="b"></div>
+          <div class="net-plan-branches">
+            <div class="net-plan-room">
+              <strong>Am Hühnerstall</strong>
+              <span class="net-plan-link">Netzwerkkabel</span>
+              <div data-net-slot="a"></div>
+              <span class="net-plan-link">WLAN</span>
+              <div data-net-slot="c"></div>
+            </div>
+            <div class="net-plan-room">
+              <strong>Am Arbeitsplatz</strong>
+              <span class="net-plan-link">Zwei Netzwerkkabel zum Verteiler</span>
+              <div data-net-slot="d"></div>
+              <div data-net-slot="e"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </template>
+    <div data-wb-type="categorize" data-net-plan="net-plan-project">
+      <script class="wb-config" type="application/json">
+      {
+        "id":"net_plan_projekt","title":"Drag-and-drop: Vom Sensor zum Arbeitsplatz",
+        "hint":"Ziehe die Geräte in den Plan. Achte darauf, wer Messwerte sendet, wer sie speichert und wo du SSH öffnest. Du kannst die Karten und Felder auch antippen oder mit Enter auswählen.",
+        "singlePerCategory":true,
+        "categories":[
+          {"id":"a","title":"A · Verbindet WLAN mit dem Kabelnetz"},
+          {"id":"b","title":"B · Verteilt Daten im Kabelnetz"},
+          {"id":"c","title":"C · Liest den Sensor und sendet per HTTP"},
+          {"id":"d","title":"D · Speichert Messwerte und bietet SSH an"},
+          {"id":"e","title":"E · Von hier öffnest du die SSH-Sitzung"}
+        ],
+        "items":[
+          {"label":"Access Point","category":"a"},{"label":"Switch","category":"b"},
+          {"label":"ESP32","category":"c"},{"label":"Raspberry Pi","category":"d"},
+          {"label":"Computer","category":"e"}
+        ]
+      }
+      </script>
+    </div>
+    <div class="wb-section-break"></div>
     <p class="net-panel"><strong>Jetzt hast du gelernt:</strong> Auf dem Pi können mehrere Dienste gleichzeitig laufen. SSH ist hier für das Terminal am Computer da. HTTP transportiert die Messwerte vom ESP32.</p>
     <p>Wenn du das mit Hardware nachbauen möchtest, findest du die passenden Schritte unter <a href="../nwt/huehnerstall/07-pi-linux.html">Raspberry Pi und SSH</a> und <a href="../nwt/huehnerstall/06-netzwerk-http.html">ESP32 und HTTP im Projektnetz</a>.</p>
     <div class="wb-section-break"></div>
@@ -354,6 +496,49 @@
   <section data-wb-page="7" data-wb-page-title="Transfer und Quellen">
     <h1>Kann das Tablet den Drucker erreichen?</h1>
     <p>Die IP-Adresse ist nur der Anfang. Du brauchst die Subnetzmaske, um die Netz-ID zu bestimmen. Daraus leitest du ab, ob das Ziel lokal ist oder ob ein Router übernehmen muss. Prüfe bei der Adressvergabe außerdem, ob es sich um eine Hostadresse handelt.</p>
+    <div class="wb-section-break"></div>
+    <h2>Störungsmeldungen im Schulnetz</h2>
+    <div data-wb-type="mcq">
+      <script class="wb-config" type="application/json">
+      {
+        "id":"net_stoerungen_auswahl","title":"Finde das wahrscheinlich betroffene Gerät",
+        "hint":"Vergleiche mit dem Netzplan auf Seite 2. In jedem Fall ist eines der angebotenen Geräte ausgefallen oder falsch eingestellt. Nutze auch den Hinweis darauf, was weiterhin funktioniert.",
+        "choiceMode":"select",
+        "questions":[
+          {
+            "text":"Beide Schulnetze funktionieren lokal und erreichen sich gegenseitig. Beide haben kein Internet. Das Signal des Anbieters kommt an der Glasfaserdose an. Das Gerät direkt an der Glasfaser meldet keine Verbindung.",
+            "choices":[{"id":"host","label":"Host"},{"id":"router","label":"Router"},{"id":"modem","label":"Modem"},{"id":"switch","label":"Switch"},{"id":"ap","label":"Access Point"}],
+            "correct":["modem"],"explain":"Der Router leitet weiterhin zwischen den Schulnetzen weiter. Prüfe das Glasfasermodem, das den Anschluss zum Anbieter herstellt."
+          },
+          {
+            "text":"Im Klassenraum verschwindet das WLAN. Die Netzwerkdose für das WLAN-Gerät funktioniert. Die PCs am Kabel bleiben verbunden.",
+            "choices":[{"id":"host","label":"Host"},{"id":"router","label":"Router"},{"id":"modem","label":"Modem"},{"id":"switch","label":"Switch"},{"id":"ap","label":"Access Point"}],
+            "correct":["ap"],"explain":"Die Kabelverbindung funktioniert. Der Access Point ist für das WLAN im Raum zuständig."
+          },
+          {
+            "text":"Im Computerraum sind alle PCs am gemeinsamen Kabelverteiler offline. Andere Räume im selben Subnetz arbeiten weiter. Strom und Zuleitung zum Verteiler sind vorhanden.",
+            "choices":[{"id":"host","label":"Host"},{"id":"router","label":"Router"},{"id":"modem","label":"Modem"},{"id":"switch","label":"Switch"},{"id":"ap","label":"Access Point"}],
+            "correct":["switch"],"explain":"Alle betroffenen PCs hängen am selben Switch. Er verbindet die Geräte im Computerraum mit dem kabelgebundenen Netz."
+          },
+          {
+            "text":"Ein PC kommt nicht ins Netz. Ein anderer PC funktioniert an derselben Dose mit demselben Kabel sofort.",
+            "choices":[{"id":"host","label":"Host"},{"id":"router","label":"Router"},{"id":"modem","label":"Modem"},{"id":"switch","label":"Switch"},{"id":"ap","label":"Access Point"}],
+            "correct":["host"],"explain":"Dose und Kabel funktionieren mit dem zweiten PC. Prüfe die Netzwerkschnittstelle oder die IP-Einstellungen des betroffenen Hosts."
+          },
+          {
+            "text":"In jedem Subnetz können die Geräte untereinander arbeiten. Der freigegebene Zugriff zwischen Schüler- und Lehrkräftenetz fällt aus.",
+            "choices":[{"id":"host","label":"Host"},{"id":"router","label":"Router"},{"id":"modem","label":"Modem"},{"id":"switch","label":"Switch"},{"id":"ap","label":"Access Point"}],
+            "correct":["router"],"explain":"Die lokale Zustellung klappt in beiden Netzen. Zwischen den Subnetzen muss der Router weiterleiten."
+          },
+          {
+            "text":"Beide Subnetze funktionieren lokal. Am gemeinsamen Internetanschluss kommt nur das Lehrkräftenetz ins Internet. Die Störung beginnt nach einer Änderung der Weiterleitungsregeln am Übergang zum Internet.",
+            "choices":[{"id":"host","label":"Host"},{"id":"router","label":"Router"},{"id":"modem","label":"Modem"},{"id":"switch","label":"Switch"},{"id":"ap","label":"Access Point"}],
+            "correct":["router"],"explain":"Der gemeinsame Anschluss ist für das Lehrkräftenetz nutzbar. Prüfe am Router die Weiterleitungsregel für das Schülernetz."
+          }
+        ]
+      }
+      </script>
+    </div>
     <div class="wb-section-break"></div>
     <div data-wb-type="heftaufgabe">
       <script class="wb-config" type="application/json">

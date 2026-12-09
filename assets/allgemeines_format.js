@@ -363,6 +363,18 @@ function el(tag, attrs = {}, children = []) {
     return {node};
   }
 
+  function getMCQSelection(question){
+    const select = qs(".wb-choice-select", question);
+    if(select) return select.value ? [select.value] : [];
+    return qsa("input:checked", question).map(input => input.value);
+  }
+
+  function setMCQSelection(question, selected){
+    const select = qs(".wb-choice-select", question);
+    if(select) select.value = selected[0] || "";
+    else qsa("input", question).forEach(input => input.checked = selected.includes(input.value));
+  }
+
   function createMCQ(cfg){
     if(!Array.isArray(cfg.questions)) throw new Error("MCQ: cfg.questions must be an array");
     const container = el("div", {});
@@ -373,17 +385,25 @@ function el(tag, attrs = {}, children = []) {
 
     cfg.questions.forEach((q, qi) => {
       const qEl = el("div", {class:"wb-q", "data-qi": String(qi)});
-      qEl.appendChild(el("h3", {}, [`${qi+1}. ${q.text || ""}`]));
+      const heading = el("h3", {}, [`${qi+1}. ${q.text || ""}`]);
+      qEl.appendChild(heading);
       const hasMultipleCorrect = Array.isArray(q.correct) && q.correct.length > 1;
       const type = (q.multiple || hasMultipleCorrect) ? "checkbox" : "radio";
       const name = `wbq_${cfg.id || "mcq"}_${qi}`;
       const choices = (q.choices || []).slice();
       if(cfg.shuffleChoices !== false) shuffleDifferent(choices, choice => choice.id || choice.label || "");
-      choices.forEach(choice => {
-        const inp = el("input", {type, name, value: choice.id || ""});
-        const label = el("label", {class:"wb-choice"}, [inp, el("span", {}, [choice.label || ""])]);
-        qEl.appendChild(label);
-      });
+      if(cfg.choiceMode === "select" && type === "radio"){
+        const headingId = ensureId(heading, `${name}-frage`);
+        const options = [el("option", {value:""}, ["Antwort wählen"])];
+        choices.forEach(choice => options.push(el("option", {value:choice.id || ""}, [choice.label || ""])));
+        qEl.appendChild(el("select", {class:"wb-choice-select", name, "aria-labelledby":headingId}, options));
+      }else{
+        choices.forEach(choice => {
+          const inp = el("input", {type, name, value: choice.id || ""});
+          const label = el("label", {class:"wb-choice"}, [inp, el("span", {}, [choice.label || ""])]);
+          qEl.appendChild(label);
+        });
+      }
       const fb = el("div", {class:"wb-feedback", "data-feedback":"1"});
       qEl.appendChild(fb);
       container.appendChild(qEl);
@@ -395,7 +415,7 @@ function el(tag, attrs = {}, children = []) {
         const data = {};
         qEls.forEach(qEl => {
           const qi = Number(qEl.getAttribute("data-qi"));
-          data[qi] = qsa("input", qEl).filter(i => i.checked).map(i => i.value);
+          data[qi] = getMCQSelection(qEl);
         });
         localStorage.setItem(storageKey, JSON.stringify(data));
       }catch(_e){}
@@ -408,14 +428,18 @@ function el(tag, attrs = {}, children = []) {
         const data = JSON.parse(raw);
         qEls.forEach(qEl => {
           const qi = Number(qEl.getAttribute("data-qi"));
-          const selected = data[qi] || [];
-          qsa("input", qEl).forEach(i => i.checked = selected.includes(i.value));
+          setMCQSelection(qEl, data[qi] || []);
         });
       }catch(_e){}
     }
 
     qEls.forEach(qEl => {
-      qsa("input", qEl).forEach(i => i.addEventListener("change", () => {
+      qsa("input, .wb-choice-select", qEl).forEach(control => control.addEventListener("change", () => {
+        if(control.matches(".wb-choice-select")){
+          qEl.classList.remove("correct", "wrong");
+          qs("[data-feedback]", qEl).textContent = "";
+          scoreEl.textContent = "";
+        }
         save();
         updateCheckState();
       }));
@@ -427,7 +451,7 @@ function el(tag, attrs = {}, children = []) {
         qEl.classList.remove("correct","wrong");
         const qi = Number(qEl.getAttribute("data-qi"));
         const q = cfg.questions[qi];
-        const selected = qsa("input", qEl).filter(i => i.checked).map(i => i.value).sort();
+        const selected = getMCQSelection(qEl).sort();
         const expected = (q.correct || []).slice().sort();
         const ok = selected.length === expected.length && selected.every((v,i) => v === expected[i]);
         qEl.classList.add(ok ? "correct" : "wrong");
@@ -441,7 +465,7 @@ function el(tag, attrs = {}, children = []) {
     }
     function reset(){
       qEls.forEach(qEl => {
-        qsa("input", qEl).forEach(i => i.checked = false);
+        setMCQSelection(qEl, []);
         qEl.classList.remove("correct","wrong");
         const fb = qs("[data-feedback]", qEl);
         if(fb) fb.textContent = "";
@@ -455,9 +479,7 @@ function el(tag, attrs = {}, children = []) {
     function updateCheckState(){
       if(!requireComplete) return;
       const allAnswered = qEls.every(qEl => {
-        const inputs = qsa("input", qEl);
-        if(inputs.length === 0) return true;
-        return inputs.some(i => i.checked);
+        return !qs("input, .wb-choice-select", qEl) || getMCQSelection(qEl).length > 0;
       });
       btnCheck.disabled = !allAnswered;
     }
@@ -1174,6 +1196,14 @@ function el(tag, attrs = {}, children = []) {
     return { node: wrapBlock("order", cfg, el("div", {}, [bank, slotsWrap, controls])), check, reset };
   }
 
+  function categoryMatches(chip, category, interchangeableChips = []){
+    if(!category) return false;
+    if(chip.getAttribute("data-answer") === category) return true;
+    return interchangeableChips.some(other =>
+      other.textContent === chip.textContent && other.getAttribute("data-answer") === category
+    );
+  }
+
   function createCategorize(cfg){
     if(!Array.isArray(cfg.categories) || !cfg.categories.length) throw new Error("Categorize: cfg.categories must be a non-empty array");
     if(!Array.isArray(cfg.items) || !cfg.items.length) throw new Error("Categorize: cfg.items must be a non-empty array");
@@ -1193,6 +1223,7 @@ function el(tag, attrs = {}, children = []) {
     const host = el("div", {});
     const grid = el("div", {class:"wb-categorize-grid"}, []);
     const bank = el("div", {class:"wb-categorize-bank", "data-categorize-bank":"1"}, []);
+    const singlePerCategory = cfg.singlePerCategory === true;
     const status = el("div", {class:"wb-categorize-status", "aria-live":"polite"}, ["Noch nicht überprüft."]);
     let dragChip = null;
     let selectedChip = null;
@@ -1219,9 +1250,17 @@ function el(tag, attrs = {}, children = []) {
       });
     }
 
+    function placeChip(chip, container){
+      if(singlePerCategory && container !== bank){
+        const previous = qs(".wb-categorize-chip", container);
+        if(previous && previous !== chip) bank.appendChild(previous);
+      }
+      container.appendChild(chip);
+    }
+
     function moveSelectedChip(container){
       if(!selectedChip || !container) return;
-      container.appendChild(selectedChip);
+      placeChip(selectedChip, container);
       selectChip(selectedChip);
       clearCheckState();
       saveState();
@@ -1259,8 +1298,8 @@ function el(tag, attrs = {}, children = []) {
       if(!pointerDrag || e.pointerId !== pointerDrag.pointerId) return;
       e.preventDefault();
       const active = pointerDrag;
-      const target = cancelled ? null : pointerTarget(e.clientX, e.clientY);
-      if(target && target.container) target.container.appendChild(active.chip);
+      const target = !cancelled && active.moved ? pointerTarget(e.clientX, e.clientY) : null;
+      if(target && target.container) placeChip(active.chip, target.container);
       active.chip.classList.remove("is-touch-dragging");
       if(active.ghost.parentNode) active.ghost.parentNode.removeChild(active.ghost);
       qsa(".wb-categorize-zone", grid).forEach(z => z.classList.remove("is-over"));
@@ -1358,8 +1397,18 @@ function el(tag, attrs = {}, children = []) {
     categories.forEach(cat => {
       const body = el("div", {class:"wb-categorize-zone-body", "data-category-body":cat.id}, []);
       zoneBodies.set(cat.id, body);
+      const heading = el("div", {class:"wb-categorize-zone-head"}, [cat.title]);
+      if(singlePerCategory){
+        heading.setAttribute("role", "button");
+        heading.setAttribute("tabindex", "0");
+        heading.addEventListener("keydown", event => {
+          if(event.key !== "Enter" && event.key !== " ") return;
+          event.preventDefault();
+          moveSelectedChip(body);
+        });
+      }
       const zone = el("div", {class:"wb-categorize-zone", "data-category":cat.id}, [
-        el("div", {class:"wb-categorize-zone-head"}, [cat.title]),
+        heading,
         body
       ]);
       zone.addEventListener("dragover", (e) => {
@@ -1370,7 +1419,7 @@ function el(tag, attrs = {}, children = []) {
       zone.addEventListener("drop", (e) => {
         e.preventDefault();
         zone.classList.remove("is-over");
-        if(dragChip) body.appendChild(dragChip);
+        if(dragChip) placeChip(dragChip, body);
         clearCheckState();
         saveState();
       });
@@ -1402,7 +1451,7 @@ function el(tag, attrs = {}, children = []) {
           const chip = qs(`.wb-categorize-chip[data-id="${item.id}"]`, host);
           const catId = data[item.id];
           const body = zoneBodies.get(catId);
-          if(chip && body) body.appendChild(chip);
+          if(chip && body) placeChip(chip, body);
         });
         return true;
       }catch(_e){
@@ -1424,6 +1473,7 @@ function el(tag, attrs = {}, children = []) {
     function check(){
       let correct = 0;
       let placed = 0;
+      const interchangeableChips = singlePerCategory ? allChips() : [];
       items.forEach(item => {
         const chip = qs(`.wb-categorize-chip[data-id="${item.id}"]`, host);
         if(!chip) return;
@@ -1432,7 +1482,7 @@ function el(tag, attrs = {}, children = []) {
         chip.classList.remove("correct", "wrong");
         if(!got) return;
         placed += 1;
-        const ok = got === item.category;
+        const ok = categoryMatches(chip, got, interchangeableChips);
         chip.classList.add(ok ? "correct" : "wrong");
         if(ok) correct += 1;
       });
@@ -1959,7 +2009,7 @@ ${fi.input.value || ""}
 
     qEls.forEach((qEl, qi) => {
       const q = questions[qi] || {};
-      const selected = qsa("input", qEl).filter(i => i.checked).map(i => i.value).sort();
+      const selected = getMCQSelection(qEl).sort();
       const expected = (q.correct || []).slice().sort();
       const ok = selected.length === expected.length && selected.every((v,i) => v === expected[i]);
       qEl.classList.remove("correct","wrong");
@@ -2027,18 +2077,19 @@ ${fi.input.value || ""}
 
   function collectCategorize(mountEl){
     const chips = qsa(".wb-categorize-chip", mountEl);
+    const interchangeableChips = mountEl.__wbConfig?.singlePerCategory === true ? chips : [];
     let okCount = 0;
     const items = chips.map(chip => {
       const expected = String(chip.getAttribute("data-answer") || "");
       const zone = chip.closest(".wb-categorize-zone");
       const got = zone ? String(zone.getAttribute("data-category") || "") : "";
-      const ok = got !== "" && got === expected;
+      const ok = categoryMatches(chip, got, interchangeableChips);
       chip.classList.remove("correct", "wrong");
       if(got !== "") chip.classList.add(ok ? "correct" : "wrong");
       if(ok) okCount += 1;
       return {
         label: String(chip.textContent || "").trim(),
-        expected,
+        expected: ok ? got : expected,
         got,
         ok
       };
