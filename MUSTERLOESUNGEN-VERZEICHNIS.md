@@ -22,7 +22,7 @@ Automatisch erzeugt mit `node scripts/sync-index-musterloesungen.cjs`.
 | [Künstliche Intelligenz: Grundlagen, KI-Typen und Prolog-Labor](informatik/kuenstliche-intelligenz.html) | [Musterlösung](informatik/kuenstliche-intelligenz-schatulle43.html) |
 | [Künstliche Intelligenz 2: Lernvarianten, Bilddaten-Downloads, Teachable Machine und Modellbewertung](informatik/kuenstliche-intelligenz2.html) | [Musterlösung](informatik/kuenstliche-intelligenz2-pergament87.html) |
 | [Künstliche Intelligenz 3: k-NN, Entscheidungsbäume, k-Means und lernende Agenten](informatik/kuenstliche-intelligenz3.htm) | [Musterlösung](informatik/kuenstliche-intelligenz3-brosche62.html) |
-| [Rechnernetze: Netzwerkgeräte, IPv4-Adressen und Subnetze](informatik/netzwerke.html) | [Musterlösung](informatik/netzwerke-falter68.html) |
+| [Rechnernetze: IPv4-Adressen, Subnetze und SSH mit dem Raspberry Pi](informatik/netzwerke.html) | [Musterlösung](informatik/netzwerke-falter68.html) |
 | [Sprachmodelle: N-Gramme, Transformer, Token-Auswahl und KI-Assistenten](informatik/sprachmodelle.html) | [Musterlösung](informatik/sprachmodelle-kaleidoskop29.html) |
 | [Bildkritik: Fake News, KI-Bilder und falscher Kontext](medien/Fake-News-Bilder.html) | [Musterlösung](medien/Fake-News-Bilder-lichtschalter76.html) |
 | [Quellenkritik: Nachrichten prüfen, Fakefinder und KI-Antworten](medien/glaubwuerdigkeit.html) | [Musterlösung](medien/glaubwuerdigkeit-lupenglas54.html) |

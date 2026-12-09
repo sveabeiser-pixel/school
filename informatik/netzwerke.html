@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Interaktive Einführung in Rechnernetze, Netzwerkgeräte, IPv4-Adressen und Subnetze.">
+  <meta name="description" content="Interaktive Einführung in Rechnernetze, IPv4-Adressen, Subnetze und die Kommunikation zwischen Computer, Raspberry Pi und ESP32.">
   <title>Rechnernetze und IP-Adressen</title>
   <link rel="stylesheet" href="../assets/allgemeines_format.css">
   <link rel="stylesheet" href="netzwerke.css">
@@ -278,7 +278,80 @@
     <p class="net-panel"><strong>Jetzt hast du gelernt:</strong> Gleiche Netz-ID bedeutet in deinem Beispiel lokale Zustellung. Bei einem anderen Netz schickt der Laptop das Paket zuerst an den Heimrouter.</p>
   </section>
 
-  <section data-wb-page="6" data-wb-page-title="Transfer und Quellen">
+  <section data-wb-page="6" data-wb-page-title="ESP32, Raspberry Pi und SSH">
+    <h1>Ein Raspberry Pi, zwei Verbindungen</h1>
+    <p>Im Hühnerstallprojekt misst der ESP32 die Temperatur. Der Raspberry Pi nimmt den Messwert entgegen. Du sitzt am Computer und möchtest den Pi bedienen. Beide Verbindungen gehen zum Pi, aber dort übernehmen zwei verschiedene Programme ihre Anfragen.</p>
+    <div class="wb-section-break"></div>
+    <h2>Die IP-Adresse führt zum Pi. Der Port führt zum Dienst.</h2>
+    <p>Im Beispiel hat der Computer <code>192.168.178.15</code>, der ESP32 <code>192.168.178.21</code> und der Pi <code>192.168.178.42</code>. Alle verwenden <code>/24</code>. Der ESP32 ist per WLAN am Access Point, der Pi kann per WLAN oder Netzwerkkabel verbunden sein. Die Beispielgeräte erreichen sich im Projektnetz.</p>
+    <div class="wb-section-break"></div>
+    <div class="net-scroll" tabindex="0" role="region" aria-label="Die zwei Verbindungen zum Raspberry Pi">
+      <table>
+        <thead><tr><th scope="col">Wer beginnt?</th><th scope="col">Dienst auf dem Pi</th><th scope="col">Wofür?</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Computer</th><td>SSH über TCP-Port <strong>22</strong></td><td>Du öffnest ein verschlüsseltes Terminal und führst Befehle auf dem Pi aus.</td></tr>
+          <tr><th scope="row">ESP32</th><td>HTTP über TCP-Port <strong>5000</strong> im Projekt</td><td>Das Programm auf dem ESP32 sendet Messwerte per <code>POST</code> an <code>/api/messwerte</code>.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h2>Vom Computer aus per SSH anmelden</h2>
+    <p>Der SSH-Server muss auf dem Pi aktiviert sein. Öffne am Computer ein Terminal, zum Beispiel PowerShell. Verwende den Benutzernamen für dein Pi-Konto und die IP-Adresse deines Pi. <code>projekt</code> und <code>192.168.178.42</code> sind hier Beispielwerte.</p>
+    <div class="wb-section-break"></div>
+    <p class="net-panel"><code class="net-code">ssh projekt@192.168.178.42</code></p>
+    <p>Der SSH-Client am Computer verbindet sich standardmäßig mit Port 22. Prüfe beim ersten Verbinden den Fingerabdruck des Pi anhand der Angaben zum Projektgerät. Danach meldest du dich mit dem vorgesehenen Passwort oder SSH-Schlüssel an. Gib zum Beispiel <code>hostname</code> ein. Der Befehl läuft auf dem Pi und zeigt dessen Gerätenamen im Terminal am Computer. Mit <code>exit</code> beendest du die Sitzung.</p>
+    <div class="wb-section-break"></div>
+    <h2>Vom ESP32 aus Messwerte senden</h2>
+    <p>Der ESP32 liest seinen Sensor aus und schickt den Messwert als HTTP-Anfrage an <code class="net-code">http://192.168.178.42:5000/api/messwerte</code>. Das Programm auf dem Pi nimmt den Wert an, speichert ihn und antwortet dem ESP32. Läuft die Messwertanzeige des Projekts, kannst du die Werte zusätzlich im Browser am Computer abrufen.</p>
+    <div class="wb-section-break"></div>
+    <div class="net-panel" data-wb-simulation>
+      <h2>Zwei Verbindungen im Modell</h2>
+      <p>Wechsle die Aufgabe und vergleiche Ziel-IP, Zielport und Antwort.</p>
+      <div class="wb-section-break"></div>
+      <div class="net-controls">
+        <label for="net-project-task">Aufgabe
+          <select id="net-project-task">
+            <option value="ssh">Den Pi vom Computer aus bedienen</option>
+            <option value="http">Einen Messwert vom ESP32 senden</option>
+          </select>
+        </label>
+      </div>
+      <div aria-live="polite">
+        <ol class="net-route" id="net-project-route" aria-label="Stationen im Projektnetz"></ol>
+        <dl class="net-output">
+          <dt>Ziel-IP</dt><dd><code>192.168.178.42</code></dd>
+          <dt>Dienst</dt><dd id="net-project-service"></dd>
+          <dt>Anfrage</dt><dd id="net-project-request"></dd>
+          <dt>Antwort</dt><dd id="net-project-response"></dd>
+        </dl>
+      </div>
+    </div>
+    <div class="wb-section-break"></div>
+    <div data-wb-type="mcq">
+      <script class="wb-config" type="application/json">
+      {
+        "id":"net_projektnetz","title":"Kurzcheck zum Projektnetz","hint":"Unterscheide das Zielgerät vom Dienst, der darauf läuft.",
+        "questions":[
+          {
+            "text":"Wohin sendet der ESP32 den Temperaturwert?",
+            "choices":[{"id":"a","label":"An die IP des Pi und den HTTP-Dienst auf Port 5000."},{"id":"b","label":"An die IP des Pi und den SSH-Dienst auf Port 22."},{"id":"c","label":"An seine eigene IP-Adresse, weil er den Sensor ausliest."}],
+            "correct":["a"],"explain":"Der ESP32 ist der HTTP-Client. Der Pi empfängt die Messwerte mit seinem HTTP-Dienst auf Port 5000."
+          },
+          {
+            "text":"Dein SSH-Login klappt, aber der ESP32 kann keine Messwerte senden. Was weißt du sicher?",
+            "choices":[{"id":"a","label":"Weil SSH funktioniert, läuft auch der HTTP-Dienst."},{"id":"b","label":"Der Computer erreicht den SSH-Dienst. Den HTTP-Dienst und den Netzwerkweg vom ESP32 prüfst du separat."},{"id":"c","label":"Der ESP32 muss sich zuerst per SSH anmelden."}],
+            "correct":["b"],"explain":"Beide Verbindungen haben eigene Clients und Dienste. Eine erfolgreiche SSH-Verbindung sagt nichts darüber aus, ob der HTTP-Dienst vom ESP32 erreichbar ist."
+          }
+        ]
+      }
+      </script>
+    </div>
+    <div class="wb-section-break"></div>
+    <p class="net-panel"><strong>Jetzt hast du gelernt:</strong> Auf dem Pi können mehrere Dienste gleichzeitig laufen. SSH ist hier für das Terminal am Computer da. HTTP transportiert die Messwerte vom ESP32.</p>
+    <p>Wenn du das mit Hardware nachbauen möchtest, findest du die passenden Schritte unter <a href="../nwt/huehnerstall/07-pi-linux.html">Raspberry Pi und SSH</a> und <a href="../nwt/huehnerstall/06-netzwerk-http.html">ESP32 und HTTP im Projektnetz</a>.</p>
+    <div class="wb-section-break"></div>
+  </section>
+
+  <section data-wb-page="7" data-wb-page-title="Transfer und Quellen">
     <h1>Kann das Tablet den Drucker erreichen?</h1>
     <p>Die IP-Adresse ist nur der Anfang. Du brauchst die Subnetzmaske, um die Netz-ID zu bestimmen. Daraus leitest du ab, ob das Ziel lokal ist oder ob ein Router übernehmen muss. Prüfe bei der Adressvergabe außerdem, ob es sich um eine Hostadresse handelt.</p>
     <div class="wb-section-break"></div>
@@ -323,6 +396,7 @@
       <li>Anna-Marie Lauber, <cite>Lerneinheit C5 – Rechnernetze I: Grundlagen der Kommunikation und Adressierung</cite>, bereitgestelltes PDF. Verwendet wurden besonders die Abschnitte zu Netzgeräten, IP-Adressen, Netz-ID und Subnetzen (PDF-Seiten 4–6, 12–20, 24–29 und 35–58).</li>
       <li>Bilder aus den bereitgestellten Materialien. Die Geräteübersicht wird im PDF Baeldung zugeschrieben, die Fotos von Hub und Access Point der Computerwoche und die Heimnetz-Grafik dem ADILT Informatik-Grundlagenkurs der Universität Konstanz.</li>
       <li><a href="https://www.rfc-editor.org/rfc/rfc791.html" target="_blank" rel="noopener">IPv4 (RFC 791)</a>, <a href="https://www.rfc-editor.org/rfc/rfc8200.html" target="_blank" rel="noopener">IPv6 (RFC 8200)</a>, <a href="https://www.rfc-editor.org/rfc/rfc1918.html#section-3" target="_blank" rel="noopener">private IPv4-Adressen (RFC 1918)</a>, <a href="https://www.rfc-editor.org/rfc/rfc4632.html#section-3.1" target="_blank" rel="noopener">Präfixe (RFC 4632)</a> und <a href="https://www.rfc-editor.org/rfc/rfc2131.html" target="_blank" rel="noopener">DHCP (RFC 2131)</a>.</li>
+      <li><a href="https://www.raspberrypi.com/documentation/computers/remote-access.html#ssh" target="_blank" rel="noopener">SSH auf dem Raspberry Pi</a>, <a href="https://www.rfc-editor.org/rfc/rfc4253.html#section-4.1" target="_blank" rel="noopener">SSH und der Standardport (RFC 4253)</a> sowie <a href="https://www.rfc-editor.org/rfc/rfc9110.html#name-post" target="_blank" rel="noopener">HTTP-POST (RFC 9110)</a>.</li>
     </ul>
     <p>Deine digitalen Antworten findest du unter „Ergebnisse &amp; Abgabe“. Dort kannst du sie als PDF speichern.</p>
     <div class="wb-section-break"></div>

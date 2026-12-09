@@ -49,16 +49,43 @@
     }
   };
 
-  function showRoute() {
-    const route = routes[document.getElementById('net-destination').value];
-    const steps = route.devices.map(name => {
+  function showStations(elementId, devices) {
+    const steps = devices.map(name => {
       const step = document.createElement('li');
       step.textContent = name;
       return step;
     });
+    document.getElementById(elementId).replaceChildren(...steps);
+  }
+
+  function showRoute() {
+    const route = routes[document.getElementById('net-destination').value];
     document.getElementById('net-target').textContent = route.destination + ' · ' + route.network;
-    document.getElementById('net-route').replaceChildren(...steps);
+    showStations('net-route', route.devices);
     document.getElementById('net-route-note').textContent = route.message;
+  }
+
+  const projectPaths = {
+    ssh: {
+      devices: ['Computer als SSH-Client', 'Projektnetz', 'Raspberry Pi als SSH-Server'],
+      service: 'SSH auf TCP-Port 22',
+      request: 'Nach der Anmeldung sendest du über das Terminal den Befehl hostname an den Pi.',
+      response: 'Der Pi führt den Befehl aus. Sein Gerätename erscheint im Terminal am Computer.'
+    },
+    http: {
+      devices: ['ESP32 als HTTP-Client', 'Access Point und Projektnetz', 'Raspberry Pi mit HTTP-API'],
+      service: 'HTTP auf TCP-Port 5000',
+      request: 'Der ESP32 schickt per POST an /api/messwerte zum Beispiel den Messwert 21,4 °C.',
+      response: 'Im Projekt bestätigt der Pi die Speicherung mit dem HTTP-Status 201.'
+    }
+  };
+
+  function showProjectPath() {
+    const selected = projectPaths[document.getElementById('net-project-task').value];
+    showStations('net-project-route', selected.devices);
+    document.getElementById('net-project-service').textContent = selected.service;
+    document.getElementById('net-project-request').textContent = selected.request;
+    document.getElementById('net-project-response').textContent = selected.response;
   }
 
   document.getElementById('net-subnet-form').addEventListener('submit', event => {
@@ -67,6 +94,8 @@
   });
   document.getElementById('net-prefix').addEventListener('change', showSubnet);
   document.getElementById('net-destination').addEventListener('change', showRoute);
+  document.getElementById('net-project-task').addEventListener('change', showProjectPath);
   showSubnet();
   showRoute();
+  showProjectPath();
 })();
