@@ -188,6 +188,146 @@
 .wb-book [data-net-plan] .wb-categorize-zone .wb-categorize-chip {
   color: var(--wb-text);
 }
+.net-school-plan {
+  container-type: inline-size;
+  margin: 0;
+  --wb-text: #173144;
+  --wb-muted: #405c69;
+  --wb-head-bg: #eaf3f8;
+  --wb-block-bg: #f9fcff;
+  --wb-line: #b8ccd6;
+  color: var(--wb-text);
+}
+.net-school-scene {
+  display: grid;
+  gap: 8px;
+  padding: 8px;
+  border: 1px solid var(--wb-line);
+  border-radius: 12px;
+  background: #eaf4f8;
+}
+.net-school-drawing { display: none; }
+.net-school-title {
+  padding: 18px 12px 6px;
+  border-radius: 8px;
+  clip-path: polygon(0 100%, 0 46%, 50% 0, 100% 46%, 100% 100%);
+  background: #243f52;
+  color: #fff;
+  text-align: center;
+  font-weight: 800;
+}
+.net-school-room {
+  display: grid;
+  gap: 8px;
+  padding: 8px;
+  border-radius: 7px;
+  border: 1px solid var(--wb-line);
+  border-inline-start: 4px solid var(--school-room-accent, #526c7c);
+  background: #fdfcf8;
+  min-width: 0;
+}
+.net-school-classroom { --school-room-accent: #24659c; }
+.net-school-staff { --school-room-accent: #a7462b; }
+.net-school-room-title { font-size: .9rem; }
+.net-school-pc, .net-school-tablet, .net-school-inlet {
+  color: var(--wb-muted);
+  font-size: .83rem;
+}
+.net-school-scene [data-net-slot] { min-width: 0; overflow-wrap: anywhere; }
+.net-school-plan .net-plan-answer { background: #fff; font-size: .85rem; }
+.net-school-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  padding: 8px 10px;
+  background: #eaf4f8;
+  color: var(--wb-text);
+  border-radius: 8px;
+  margin-top: 6px;
+  font-size: .85rem;
+}
+.net-school-key > span { display: inline-flex; align-items: center; gap: 6px; }
+.net-school-key > span::before { content: ""; width: 18px; border-top: 3px solid; }
+.net-school-key .net-school-key-class::before { border-color: #24659c; }
+.net-school-key .net-school-key-staff::before { border-color: #a7462b; }
+.net-school-key .net-school-key-wireless::before { border-top-style: dotted; }
+.wb-book [data-net-plan="net-plan-school"] .wb-block { overflow: clip; }
+.wb-book [data-net-plan="net-plan-school"] .wb-categorize-bank {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #eaf3f8;
+}
+.wb-book:is([data-theme="dark"], [data-theme="dark-blue"]) [data-net-plan="net-plan-school"] .wb-categorize-bank {
+  background: #223546;
+}
+.wb-book [data-net-plan="net-plan-school"] .wb-categorize-zone-head { font-size: .8rem; }
+.wb-book [data-net-plan="net-plan-school"] .wb-categorize-zone-body:empty::after {
+  content: "Karte ablegen";
+}
+@container (min-width: 760px) {
+  .net-school-scene {
+    display: block;
+    position: relative;
+    aspect-ratio: 1000 / 630;
+    padding: 0;
+    border: 0;
+  }
+  .net-school-drawing { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+  .net-school-room { display: contents; }
+  .net-school-room-title,
+  .net-school-scene [data-net-slot],
+  .net-school-pc, .net-school-tablet, .net-school-title, .net-school-inlet {
+    position: absolute;
+    top: var(--school-y);
+    left: var(--school-x);
+    width: var(--school-width, 17.5%);
+    box-sizing: border-box;
+  }
+  .net-school-title {
+    --school-x: 38.3%;
+    --school-y: 13.95%;
+    --school-width: 28.2%;
+    padding: 0;
+    line-height: 1.75;
+    background: transparent;
+    clip-path: none;
+  }
+  .net-school-room-title {
+    --school-y: 20.7%;
+    --school-width: 40%;
+    line-height: 1.55;
+    padding-left: 5px;
+  }
+  .net-school-classroom .net-school-room-title { --school-x: 9%; }
+  .net-school-staff .net-school-room-title { --school-x: 53.1%; }
+  .net-school-utility .net-school-room-title { --school-x: 10.8%; --school-y: 70.5%; }
+  .net-school-scene [data-net-slot="a"] { --school-x: 15%; --school-y: 77.78%; }
+  .net-school-scene [data-net-slot="b"] { --school-x: 41.2%; --school-y: 77.78%; }
+  .net-school-scene [data-net-slot="c"] { --school-x: 13.1%; --school-y: 52.22%; }
+  .net-school-scene [data-net-slot="d"] { --school-x: 13.1%; --school-y: 34.13%; }
+  .net-school-scene [data-net-slot="e"] { --school-x: 33%; --school-y: 34.13%; }
+  .net-school-scene [data-net-slot="f"] { --school-x: 57.3%; --school-y: 52.22%; }
+  .net-school-scene [data-net-slot="g"] { --school-x: 76.5%; --school-y: 52.22%; }
+  .net-school-scene [data-net-slot="h"] { --school-x: 57.3%; --school-y: 34.13%; }
+  .net-school-pc, .net-school-tablet {
+    padding: 6px 8px;
+    border-radius: 6px;
+    background: #f8fcff;
+    border: 1px solid var(--wb-line);
+    text-align: center;
+  }
+  .net-school-pc { --school-x: 33%; --school-y: 54.45%; }
+  .net-school-tablet { --school-x: 76.5%; --school-y: 36.3%; }
+  .net-school-inlet { --school-x: 1%; --school-y: 91%; --school-width: 10%; }
+  .net-school-plan .net-plan-answer { padding: 5px 7px; }
+  .wb-book [data-net-plan="net-plan-school"] .wb-categorize-zone-head {
+    padding: 5px 6px;
+    line-height: 1.2;
+  }
+  .wb-book [data-net-plan="net-plan-school"] .wb-categorize-zone-body { padding: 4px; }
+  .wb-book [data-net-plan="net-plan-school"] .wb-categorize-chip { min-height: 32px; }
+}
 .wb-book .p2 .p2-banks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .wb-book .p2 .p2-banks > div { min-width: 0; }
 .wb-book .p2 .p2-piece {

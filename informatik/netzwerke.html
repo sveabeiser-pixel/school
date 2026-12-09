@@ -122,45 +122,76 @@
     <div class="wb-section-break"></div>
     <h2>Beschrifte den Netzplan der Schule</h2>
     <template id="net-plan-school">
-      <div class="net-plan-building">
-        <div class="net-plan-room">
-          <strong>Technikraum</strong>
-          <div class="net-plan-spine">
-            <span class="net-plan-link">Glasfaser vom Anbieter</span>
+      <figure class="net-school-plan">
+        <div class="net-school-scene">
+          <svg class="net-school-drawing" viewBox="0 0 1000 630" aria-hidden="true" focusable="false">
+            <!-- Gebäudequerschnitt mit zwei Netzen im Obergeschoss -->
+            <rect width="1000" height="630" rx="18" fill="#eaf4f8"/>
+            <path d="M66 599V132H974V599Z" fill="#b8cbd5"/>
+            <path d="M82 592V121H964V592Z" fill="#fdfcf8" stroke="#304958" stroke-width="4"/>
+            <path d="M50 127 523 19 990 127Z" fill="#243f52" stroke="#1b3445" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M104 117 523 31 936 117Z" fill="#31556a"/>
+            <path d="M383 88h282v30H383z" fill="#203a4b"/>
+            <path d="M85 130h437v23H85z" fill="#dbeaf6"/>
+            <path d="M524 130h437v23H524z" fill="#f7e6d9"/>
+            <path d="M523 128v306M82 434h882" fill="none" stroke="#304958" stroke-width="5"/>
+            <path d="M83 439h880v151H83z" fill="#e5edf0"/>
+            <path d="M18 606h964" stroke="#8ba9b6" stroke-width="3" stroke-linecap="round"/>
+
+            <!-- Blaue und rote Leitungen führen vom Router in die beiden Räume -->
+            <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M55 549h95" stroke="#63737a" stroke-width="4"/>
+              <path d="M325 549h87" stroke="#63737a" stroke-width="4"/>
+              <path d="M451 490v-22H108V358h23M218 329v-50M306 357h24" stroke="#24659c" stroke-width="4"/>
+              <path d="M553 490v-22h-3V358h23M660 329v-50M748 357h17" stroke="#a7462b" stroke-width="4"/>
+              <path d="M306 247h24" stroke="#24659c" stroke-width="4" stroke-dasharray="3 7"/>
+              <path d="M748 247h17" stroke="#a7462b" stroke-width="4" stroke-dasharray="3 7"/>
+            </g>
+
+            <!-- Symbole für Glasfaser, WLAN und Endgeräte -->
+            <g fill="none" stroke="#435e6c" stroke-width="3" stroke-linejoin="round">
+              <circle cx="36" cy="549" r="18" fill="#f8fcfd"/>
+              <ellipse cx="36" cy="549" rx="7" ry="18"/>
+              <path d="M18 549h36"/>
+              <path d="M394 179h47v25h-47zM388 208h59l-5 5h-49z" fill="#dcecf4"/>
+              <path d="M390 293h52v30h-52zM415 323v5m-10 0h20" fill="#dcecf4"/>
+              <path d="M838 176h28v36h-28z" fill="#f8e9df"/>
+              <path d="M843 206h18"/>
+              <path d="M837 296v-8h30v8m-36 19v-19h42v19h-6m-30-4h30v15h-30z" fill="#f8e9df"/>
+            </g>
+            <g fill="none" stroke-width="3" stroke-linecap="round">
+              <path d="M205 189q13-12 26 0m-21 6q8-7 16 0m-10 6q2-2 4 0" stroke="#24659c"/>
+              <path d="M647 189q13-12 26 0m-21 6q8-7 16 0m-10 6q2-2 4 0" stroke="#a7462b"/>
+            </g>
+          </svg>
+          <div class="net-school-title">Schule</div>
+          <div class="net-school-room net-school-classroom">
+            <strong class="net-school-room-title">Klassenraum · Unterrichtsnetz</strong>
+            <div data-net-slot="c"></div>
+            <div class="net-school-pc">PC am Kabel</div>
+            <div data-net-slot="d"></div>
+            <div data-net-slot="e"></div>
+          </div>
+          <div class="net-school-room net-school-staff">
+            <strong class="net-school-room-title">Lehrerzimmer · Lehrkräftenetz</strong>
+            <div data-net-slot="f"></div>
+            <div data-net-slot="g"></div>
+            <div data-net-slot="h"></div>
+            <div class="net-school-tablet">Tablet im WLAN</div>
+          </div>
+          <div class="net-school-room net-school-utility">
+            <strong class="net-school-room-title">Technikraum</strong>
+            <span class="net-school-inlet">Glasfaser</span>
             <div data-net-slot="a"></div>
-            <span class="net-plan-link">Netzwerkkabel</span>
             <div data-net-slot="b"></div>
           </div>
         </div>
-        <div class="net-plan-branches">
-          <div class="net-plan-room">
-            <strong>Unterrichtsnetz · Klassenraum</strong>
-            <span class="net-plan-link">Kabel aus dem Technikraum</span>
-            <div class="net-plan-pair">
-              <div data-net-slot="c"></div>
-              <div class="net-plan-leaf">PC per Kabel</div>
-            </div>
-            <span class="net-plan-link">Kabel vom Verteiler</span>
-            <div class="net-plan-pair">
-              <div data-net-slot="d"></div>
-              <div data-net-slot="e"></div>
-            </div>
-          </div>
-          <div class="net-plan-room">
-            <strong>Lehrkräftenetz · Lehrerzimmer</strong>
-            <span class="net-plan-link">Kabel aus dem Technikraum</span>
-            <div class="net-plan-pair">
-              <div data-net-slot="f"></div>
-              <div data-net-slot="g"></div>
-            </div>
-            <span class="net-plan-link">Kabel vom Verteiler</span>
-            <div class="net-plan-pair">
-              <div data-net-slot="h"></div>
-              <div class="net-plan-leaf">Tablet per WLAN</div>
-            </div>
-          </div>
-        </div>
-      </div>
+        <figcaption class="net-school-key">
+          <span class="net-school-key-class">Unterrichtsnetz</span>
+          <span class="net-school-key-staff">Lehrkräftenetz</span>
+          <span class="net-school-key-wireless">WLAN (gepunktet)</span>
+        </figcaption>
+      </figure>
     </template>
     <div data-wb-type="categorize" data-net-plan="net-plan-school">
       <script class="wb-config" type="application/json">
@@ -169,10 +200,10 @@
         "hint":"Ziehe je eine Karte auf ein Feld. Manche Begriffe brauchst du mehrfach. Du kannst erst eine Karte und dann ein Feld antippen oder mit Enter auswählen. Ein neuer Begriff ersetzt die Karte im Feld.",
         "singlePerCategory":true,
         "categories":[
-          {"id":"a","title":"A · Glasfaseranschluss"},{"id":"b","title":"B · Verbindet die Netze"},
+          {"id":"a","title":"A · Glasfaser"},{"id":"b","title":"B · Netzübergang"},
           {"id":"c","title":"C · Kabelverteiler"},{"id":"d","title":"D · Sendet WLAN"},
-          {"id":"e","title":"E · Laptop empfängt WLAN"},{"id":"f","title":"F · Kabelverteiler"},
-          {"id":"g","title":"G · Netzwerkdrucker per Kabel"},{"id":"h","title":"H · Sendet WLAN"}
+          {"id":"e","title":"E · WLAN-Laptop"},{"id":"f","title":"F · Kabelverteiler"},
+          {"id":"g","title":"G · LAN-Drucker"},{"id":"h","title":"H · Sendet WLAN"}
         ],
         "items":[
           {"label":"Modem","category":"a"},{"label":"Router","category":"b"},
