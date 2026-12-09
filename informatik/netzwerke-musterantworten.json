@@ -1,0 +1,9 @@
+{
+  "source": "informatik/netzwerke.html",
+  "output": "informatik/netzwerke-falter68.html",
+  "bookTitle": "Rechnernetze · Musterlösung",
+  "answers": {
+    "net_schulnetz": "<ol><li>Tablet und Drucker haben beide die Netz-ID <code>192.168.10.0</code>. Bei /24 bleiben die ersten drei Blöcke gleich und der letzte wird null. Der Druckauftrag bleibt im selben Subnetz.</li><li>Die neue Netz-ID des Druckers ist <code>192.168.11.0</code>. Ein Router muss die Pakete zwischen diesem Netz und <code>192.168.10.0/24</code> weiterleiten. Voraussetzung ist, dass der Zugriff erlaubt ist.</li><li><code>192.168.10.255</code> ist die Broadcastadresse des Subnetzes. Das Tablet braucht eine freie Hostadresse im Bereich <code>192.168.10.1</code> bis <code>192.168.10.254</code>, zum Beispiel <code>192.168.10.42</code>, falls sie frei ist.</li></ol>",
+    "net_transfer": "<p>Der Access Point verbindet den Laptop über WLAN mit dem lokalen Netz. Der Drucker ist im selben Subnetz, daher kann der Switch die Daten im Heimnetz zum Drucker weiterleiten. Für Webseiten reicht der Laptop die Pakete an den Router weiter. Der Router verbindet das Heimnetz mit dem Netz des Internetanbieters, dessen DSL-Leitung am Modem endet. Wenn das Modem über DSL keine Verbindung zum Anbieter hat, kommen die Internetpakete nicht hinaus, während die lokale Verbindung zum Drucker weiter funktioniert.</p>"
+  }
+}

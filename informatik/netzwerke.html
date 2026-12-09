@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Interaktive Einführung in Rechnernetze, Netzwerkgeräte, IPv4-Adressen und Subnetze.">
+  <title>Rechnernetze und IP-Adressen</title>
+  <link rel="stylesheet" href="../assets/allgemeines_format.css">
+  <link rel="stylesheet" href="netzwerke.css">
+</head>
+<body>
+<div data-wb-book>
+  <script class="wb-book-config" type="application/json">
+  {
+    "bookTitle": "Rechnernetze",
+    "sectionTitle": "Rechnernetze und IP-Adressen",
+    "autoNav": true,
+    "autoNavHeadings": ["h1", "h2"],
+    "autoNavIncludeBlocks": false,
+    "onSubmit": "exportResults",
+    "submitLabel": "Ergebnisse & Abgabe",
+    "studentNameStorageKey": "netzwerke_student"
+  }
+  </script>
+
+  <section data-wb-page="1" data-wb-page-title="Einstieg: Dein Heimnetz">
+    <h1>Wie findet ein Datenpaket sein Ziel?</h1>
+    <p class="net-lead">Dein Laptop soll ein Dokument an den Drucker schicken. Gleich danach öffnest du eine Webseite. Beide Nachrichten starten am selben Gerät. Woran erkennt dein Laptop, welche Nachricht zu Hause bleibt und welche ins Internet muss?</p>
+    <div class="wb-section-break"></div>
+    <h2>Ein Netz verbindet Geräte</h2>
+    <p>Ein Rechnernetz verbindet Geräte, damit sie Daten austauschen können. Dein Heimnetz ist ein <strong>lokales Netz</strong>. Rechner können darin über ein Netzwerkkabel (Ethernet) oder drahtlos über WLAN verbunden sein. Das Internet verbindet viele solcher Netze über Router.</p>
+    <div class="wb-section-break"></div>
+    <figure class="net-figure">
+      <img src="bilder/netzwerk.png" width="1302" height="822" alt="Zwei Netze mit jeweils einem Rechner 3. Ein grüner Pfeil bleibt links im Netz, ein roter führt ins zweite Netz.">
+      <figcaption>Im linken Netz ist „Rechner 3“ eindeutig. Über mehrere Netze hinweg hilft dir der Name allein nicht weiter.</figcaption>
+    </figure>
+    <h2>Absender und Ziel</h2>
+    <p>Ein <strong>Host</strong> ist ein Endgerät im Netz. Dazu gehören etwa Laptop, Smartphone, Drucker und smarte Steckdose. Das Smartphone kann auch über Mobilfunk mit einem anderen Netz verbunden sein. Ein IP-Paket trägt eine <strong>Absender-IP</strong> und eine <strong>Ziel-IP</strong>, ähnlich wie ein Brief zwei Adressen trägt. Die Ziel-IP hilft bei der Zustellung. Die Absender-IP gibt an, wohin eine Antwort gehen kann.</p>
+    <div class="wb-section-break"></div>
+    <div data-wb-type="reveal">
+      <script class="wb-config" type="application/json">
+      {
+        "id":"net_einstieg","title":"Denkfrage zum Einstieg","hint":"Vergleiche das Paket mit einem Brief.",
+        "question":"Warum reicht die Ziel-IP für eine Antwort nicht aus?",
+        "answer":"Die Ziel-IP sagt, wo das Paket ankommen soll. Für die Antwort braucht der Empfänger die Absender-IP des ursprünglichen Pakets. Sie wird beim Antworten zur Ziel-IP."
+      }
+      </script>
+    </div>
+    <div class="wb-section-break"></div>
+    <div data-wb-type="verify">
+      <script class="wb-config" type="application/json">
+      {
+        "id":"net_lokal","title":"Kurzcheck zum Heimnetz","hint":"Denke an Laptop und Drucker im selben lokalen Netz.",
+        "statement":"Ein Druckauftrag im selben lokalen Netz kann den Drucker auch erreichen, wenn der Internetanschluss ausgefallen ist.",
+        "answer":true,"explain":"Wenn das lokale Netz weiter funktioniert und der Drucker direkt im Heimnetz erreichbar ist, bleibt der Druckauftrag dort."
+      }
+      </script>
+    </div>
+    <div class="wb-section-break"></div>
+  </section>
+
+  <section data-wb-page="2" data-wb-page-title="Geräte und ihre Aufgaben">
+    <h1>Welches Gerät übernimmt welche Aufgabe?</h1>
+    <p>Eine FRITZ!Box oder ein Speedport kann je nach Modell mehrere Funktionen in einem Gehäuse vereinen. Im Schaubild siehst du die Funktionen als getrennte Geräte.</p>
+    <div class="wb-section-break"></div>
+    <figure class="net-figure">
+      <img src="bilder/geraete.png" width="1298" height="904" loading="lazy" alt="Vom Internet führt der Weg über Modem und Router zu Hub oder Switch. Am Switch hängt ein Access Point für WLAN-Geräte.">
+      <figcaption>Modem, Router, Switch und WLAN-Zugang haben unterschiedliche Aufgaben.</figcaption>
+    </figure>
+    <h2>Sechs Begriffe für dein Netz</h2>
+    <dl>
+      <dt><strong>Host</strong></dt><dd>Ein Endgerät, das Daten sendet oder empfängt, etwa dein Laptop oder der Drucker.</dd>
+      <dt><strong>Modem</strong></dt><dd>Stellt die Verbindung über die Anschlussleitung zum Internetanbieter her, zum Beispiel über DSL. An einem reinen Modem hängt normalerweise ein Gerät, in der Regel der Router. Das Modem kann eingebaut sein oder separat angeschlossen werden.</dd>
+      <dt><strong>Router</strong></dt><dd>Leitet IP-Pakete zwischen verschiedenen Netzen weiter. Auf dem Weg zu einem Webserver können mehrere Router beteiligt sein.</dd>
+      <dt><strong>Switch</strong></dt><dd>Verbindet Geräte im kabelgebundenen lokalen Netz. Kennt er den Anschluss des Zielgeräts, leitet er die Daten gezielt dorthin. So bleibt der Druckauftrag im lokalen Netz.</dd>
+      <dt><strong>Hub</strong></dt><dd>Wiederholt das empfangene Signal an allen anderen Anschlüssen. Die Geräte teilen sich die Bandbreite, Signale können kollidieren, und andere angeschlossene Geräte können den Datenverkehr leichter mitlesen. Im lokalen Netz übernimmt heute meist ein Switch diese Aufgabe.</dd>
+      <dt><strong>Wireless Access Point (AP)</strong></dt><dd>Verbindet WLAN-Geräte mit dem kabelgebundenen Netz. Du erkennst sein WLAN am Namen (<strong>SSID</strong>). Routing und automatische IP-Vergabe sind eigene Funktionen, die im selben Gehäuse dazukommen können.</dd>
+    </dl>
+    <details class="net-panel">
+      <summary>Fotos von Router, Switch, Hub und Access Point</summary>
+      <div class="net-grid">
+        <figure class="net-figure"><img src="bilder/router.png" width="1080" height="706" loading="lazy" alt="Rückseite eines WLAN-Routers mit Antennen und Kabelanschlüssen"><figcaption>WLAN-Router mit Anschlüssen für Netzwerkkabel.</figcaption></figure>
+        <figure class="net-figure"><img src="bilder/switch.png" width="1196" height="774" loading="lazy" alt="Switch mit mehreren eingesteckten Netzwerkkabeln"><figcaption>Switch mit mehreren belegten Anschlüssen.</figcaption></figure>
+        <figure class="net-figure"><img src="bilder/hub.png" width="830" height="434" loading="lazy" alt="Kompaktes Netzwerkgerät mit vier Kabelanschlüssen nebeneinander"><figcaption>Hub als älteres Gerät zur lokalen Verteilung.</figcaption></figure>
+        <figure class="net-figure"><img src="bilder/wireless_access_point.png" width="830" height="716" loading="lazy" alt="Wireless Access Point mit vier Antennen"><figcaption>Wireless Access Point für den WLAN-Zugang.</figcaption></figure>
+      </div>
+    </details>
+    <div class="wb-section-break"></div>
+    <div class="p2" data-p2 data-p2-id="net_geraete" data-p2-title="Gerät und Funktion zuordnen" data-p2-hint="Tippe zuerst eine Karte und dann ihr Gegenstück an. Du kannst die Karten auch ziehen.">
+      <div class="p2-banks">
+        <div>
+          <div class="p2-col-title">Gerät</div>
+          <div class="p2-bank" data-left-bank>
+            <div class="p2-piece p2-left" data-side="L" data-pair="host">Host</div>
+            <div class="p2-piece p2-left" data-side="L" data-pair="modem">Modem</div>
+            <div class="p2-piece p2-left" data-side="L" data-pair="router">Router</div>
+            <div class="p2-piece p2-left" data-side="L" data-pair="switch">Switch</div>
+            <div class="p2-piece p2-left" data-side="L" data-pair="hub">Hub</div>
+            <div class="p2-piece p2-left" data-side="L" data-pair="ap">Wireless Access Point</div>
+          </div>
+        </div>
+        <div>
+          <div class="p2-col-title">Funktion</div>
+          <div class="p2-bank" data-right-bank>
+            <div class="p2-piece p2-right" data-side="R" data-pair="host">Sendet und empfängt Daten als Endgerät.</div>
+            <div class="p2-piece p2-right" data-side="R" data-pair="modem">Stellt die Verbindung über die Leitung zum Anbieter her.</div>
+            <div class="p2-piece p2-right" data-side="R" data-pair="router">Leitet IP-Pakete zwischen Netzen weiter.</div>
+            <div class="p2-piece p2-right" data-side="R" data-pair="switch">Leitet Daten im LAN gezielt an einen bekannten Zielanschluss.</div>
+            <div class="p2-piece p2-right" data-side="R" data-pair="hub">Wiederholt das Signal an allen anderen Anschlüssen.</div>
+            <div class="p2-piece p2-right" data-side="R" data-pair="ap">Verbindet WLAN-Geräte mit dem kabelgebundenen Netz.</div>
+          </div>
+        </div>
+      </div>
+      <div class="p2-row">
+        <button class="wb-btn primary" type="button" data-check>Überprüfen</button>
+        <button class="wb-btn" type="button" data-reset>Zurücksetzen</button>
+        <span class="p2-score" data-score aria-live="polite"></span>
+      </div>
+      <div class="p2-col-title">Deine Paare</div>
+      <div class="p2-solved" data-solved></div>
+    </div>
+    <div class="wb-section-break"></div>
+    <p class="net-panel"><strong>Jetzt hast du gelernt:</strong> Der Switch vermittelt im lokalen Netz. Der Router verbindet Netze. Der Access Point bringt WLAN-Geräte ins lokale Netz, während das Modem den Anschluss zum Anbieter herstellt.</p>
+  </section>
+
+  <section data-wb-page="3" data-wb-page-title="IP-Adressen lesen">
+    <h1>Eine IPv4-Adresse hat vier Zahlenblöcke</h1>
+    <p>IPv4 und IPv6 sind zwei Versionen des Internetprotokolls. Hier arbeitest du mit <strong>IPv4</strong>. Eine IPv4-Adresse besteht aus 32 Bit. Damit du sie leichter lesen kannst, schreibst du vier Blöcke mit je acht Bit als Dezimalzahlen und trennst sie mit Punkten.</p>
+    <div class="wb-section-break"></div>
+    <div class="net-scroll" tabindex="0" role="region" aria-label="IPv4-Adresse dezimal und binär">
+      <table>
+        <caption>Dieselbe Adresse in zwei Schreibweisen</caption>
+        <thead><tr><th scope="col">Darstellung</th><th scope="col">Block 1</th><th scope="col">Block 2</th><th scope="col">Block 3</th><th scope="col">Block 4</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Dezimal</th><td>192</td><td>168</td><td>178</td><td>15</td></tr>
+          <tr><th scope="row">Binär</th><td><code>11000000</code></td><td><code>10101000</code></td><td><code>10110010</code></td><td><code>00001111</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Mit acht Bit kannst du Zahlen von <strong>0 bis 255</strong> ausdrücken. Darum kann in keinem der vier Blöcke eine 256 stehen. IPv6 nutzt 128 Bit und bietet entsprechend mehr Adressen. Du erkennst eine typische IPv6-Schreibweise an den Doppelpunkten, zum Beispiel <code>2001:db8::1</code>.</p>
+    <div class="wb-section-break"></div>
+    <h2>Wie bekommt dein Laptop seine Adresse?</h2>
+    <p>Im Heimnetz sind Adressen wie <code>192.168.178.15</code> privat. Verschiedene Heimnetze dürfen denselben privaten Adressbereich verwenden. Im selben lokalen Netz braucht jede aktive Schnittstelle ihre eigene IPv4-Adresse. Über <strong>DHCP</strong> bekommt ein Gerät meist automatisch eine Adresse, die Subnetzmaske und das Standardgateway. Alternativ kannst du die Werte passend zum Netz manuell einstellen.</p>
+    <div class="wb-section-break"></div>
+    <div data-wb-type="trace">
+      <script class="wb-config" type="application/json">
+      {
+        "id":"net_ipv4_trace","title":"Ablaufspur: Lies die vier Blöcke","hint":"Wandle für jeden Block die acht Binärstellen um. Addiere die Stellenwerte mit einer 1.",
+        "columns":[{"label":"Block"},{"label":"Binärdarstellung"},{"label":"Dezimalwert","hint":"Ganze Zahl von 0 bis 255."}],
+        "rows":[
+          {"cells":[{"given":"1"},{"given":"11000000","code":true},{"answers":["192"],"ariaLabel":"Dezimalwert Block 1"}]},
+          {"cells":[{"given":"2"},{"given":"10101000","code":true},{"answers":["168"],"ariaLabel":"Dezimalwert Block 2"}]},
+          {"cells":[{"given":"3"},{"given":"00001010","code":true},{"answers":["10"],"ariaLabel":"Dezimalwert Block 3"}]},
+          {"cells":[{"given":"4"},{"given":"00011000","code":true},{"answers":["24"],"ariaLabel":"Dezimalwert Block 4"}]}
+        ]
+      }
+      </script>
+    </div>
+    <div class="wb-section-break"></div>
+    <div data-wb-type="mcq">
+      <script class="wb-config" type="application/json">
+      {
+        "id":"net_ipv4_check","title":"Kurzcheck zur Schreibweise","hint":"Prüfe die Anzahl der Blöcke und den Wertebereich.",
+        "questions":[{
+          "text":"Welche Adresse hat die richtige IPv4-Schreibweise?",
+          "choices":[{"id":"a","label":"192.168.10.256"},{"id":"b","label":"192.168.10"},{"id":"c","label":"192.168.10.24"},{"id":"d","label":"192.168.10.24.1"}],
+          "correct":["c"],"explain":"Eine IPv4-Adresse hat genau vier Blöcke. Jeder Block liegt zwischen 0 und 255."
+        }]
+      }
+      </script>
+    </div>
+    <div class="wb-section-break"></div>
+    <p class="net-panel"><strong>Jetzt hast du gelernt:</strong> Vier Zahlen von 0 bis 255 genügen für die Schreibweise einer IPv4-Adresse. Als Nächstes liest du aus der Adresse und der Maske, zu welchem Netz sie gehört.</p>
+  </section>
+
+  <section data-wb-page="4" data-wb-page-title="Netz-ID, Hostbereich und Broadcast">
+    <h1>Welcher Teil der IP-Adresse bezeichnet das Netz?</h1>
+    <p>Du brauchst die IP-Adresse <strong>und</strong> ihre Subnetzmaske. Die Maske legt fest, wo der Netzteil endet. <strong>255.255.255.0</strong> hat 24 Einsen am Anfang und heißt deshalb kurz <strong>/24</strong>. Die ersten drei Blöcke gehören hier zum Netz. Den letzten Block kannst du als Hostteil lesen.</p>
+    <div class="wb-section-break"></div>
+    <div class="net-panel">
+      <h2>Beispiel 192.168.178.15/24</h2>
+      <p class="net-address"><code>192.168.178</code><span>.</span><code class="net-host">15</code></p>
+      <p>Links steht der Netzteil. Der hervorgehobene letzte Block ist der Hostteil. Für die <strong>Netz-ID</strong> setzt du alle Hostbits auf 0, für die <strong>Broadcastadresse</strong> auf 1. Dazwischen liegen die Adressen, die du Endgeräten zuteilen kannst.</p>
+    </div>
+    <div class="net-scroll" tabindex="0" role="region" aria-label="Adressbereich von 192.168.178.0/24">
+      <table>
+        <thead><tr><th scope="col">Rolle</th><th scope="col">Adresse oder Bereich</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Netz-ID</th><td><code>192.168.178.0</code></td></tr>
+          <tr><th scope="row">Hosts</th><td><code>192.168.178.1</code> bis <code>192.168.178.254</code></td></tr>
+          <tr><th scope="row">Broadcast</th><td><code>192.168.178.255</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Mit einem Broadcast kannst du alle Hosts dieses Subnetzes gleichzeitig adressieren. Netz-ID und Broadcastadresse bleiben reserviert. Für Geräte stehen die 254 Adressen dazwischen zur Verfügung. Der Router hat im Beispiel die lokale Adresse <code>192.168.178.1</code>. Die erste Hostadresse ist dafür häufig gewählt, aber nicht vorgeschrieben.</p>
+    <div class="wb-section-break"></div>
+    <div class="net-panel" data-wb-simulation>
+      <h2>IP-Labor</h2>
+      <p>Ändere die letzte Zahl. Probiere bei /24 etwa 0, 15 und 255. Schau, welche Rolle die eingegebene Adresse hat. In der Vertiefung darunter kannst du auch /25 vergleichen.</p>
+      <div class="wb-section-break"></div>
+      <form id="net-subnet-form" class="net-controls">
+        <label for="net-address">IPv4-Adresse<input id="net-address" type="text" value="192.168.178.15" maxlength="15" spellcheck="false" autocomplete="off" aria-describedby="net-subnet-error"></label>
+        <label for="net-prefix">Präfix<select id="net-prefix"><option value="24">/24</option><option value="25">/25</option></select></label>
+        <button class="wb-btn primary" type="submit">Adresse prüfen</button>
+      </form>
+      <div aria-live="polite">
+        <p id="net-subnet-error" class="net-error" hidden>Gib vier Zahlen von 0 bis 255 mit Punkten dazwischen ein. Lass führende Nullen weg.</p>
+        <dl id="net-subnet-output" class="net-output">
+          <dt>Subnetzmaske</dt><dd id="net-mask"></dd>
+          <dt>Netz-ID</dt><dd id="net-network"></dd>
+          <dt>Hostbereich</dt><dd id="net-hosts"></dd>
+          <dt>Broadcast</dt><dd id="net-broadcast"></dd>
+          <dt>Eingegebene Adresse</dt><dd id="net-role"></dd>
+        </dl>
+      </div>
+    </div>
+    <details class="net-panel">
+      <summary>Kurz vertieft: Aus einem /24 werden zwei /25</summary>
+      <p>Ein zusätzliches Netzbit teilt den letzten Block in zwei Hälften. Die neue Maske ist <code>255.255.255.128</code>. Ein Schulnetz kann so zum Beispiel getrennte Bereiche für Gäste und Unterricht bekommen.</p>
+      <ul>
+        <li><code>192.168.178.0/25</code> hat Hostadressen mit den Endungen 1 bis 126 und Broadcast .127.</li>
+        <li><code>192.168.178.128/25</code> hat Hostadressen mit den Endungen 129 bis 254 und Broadcast .255.</li>
+      </ul>
+    </details>
+    <div class="wb-section-break"></div>
+    <div data-wb-type="categorize">
+      <script class="wb-config" type="application/json">
+      {
+        "id":"net_bereiche","title":"Adressen im Beispielnetz zuordnen","hint":"Beziehe alle Adressen auf 192.168.178.0/24.",
+        "categories":[{"id":"network","title":"Netz-ID"},{"id":"host","title":"Hostadresse"},{"id":"broadcast","title":"Broadcastadresse"}],
+        "items":[{"label":"192.168.178.255","category":"broadcast"},{"label":"192.168.178.15","category":"host"},{"label":"192.168.178.0","category":"network"},{"label":"192.168.178.254","category":"host"}]
+      }
+      </script>
+    </div>
+    <div class="wb-section-break"></div>
+  </section>
+
+  <section data-wb-page="5" data-wb-page-title="Lokal zustellen oder zum Router?">
+    <h1>Der Laptop vergleicht Netz-IDs</h1>
+    <p>Dein Laptop hat <code>192.168.178.15/24</code>. Er wendet seine Subnetzmaske auch auf die Ziel-IP an. Kommt dieselbe Netz-ID heraus, stellt er das Paket im eigenen Netz zu. Liegt das Ziel außerhalb, gibt er das Paket im Heimnetz an das <strong>Standardgateway</strong> weiter. Das ist hier sein Router.</p>
+    <div class="wb-section-break"></div>
+    <figure class="net-figure">
+      <img src="bilder/netzID.png" width="1294" height="784" loading="lazy" alt="Links liegen die IPv4-Adressen 192.168.178.15 und 192.168.178.96. Rechts liegt 192.168.179.96. Alle verwenden 255.255.255.0.">
+      <figcaption>Mit /24 gehören .178.15 und .178.96 zusammen. Bei .179.96 ist der Netzteil anders. Der rote Pfeil zeigt das Ziel über die Netzgrenze hinweg.</figcaption>
+    </figure>
+    <div class="net-panel" data-wb-simulation>
+      <h2>Paketweg ausprobieren</h2>
+      <p>Wähle ein Ziel. Dein Laptop ist per WLAN im Heimnetz. Der Webserver hat im Modell eine Beispieladresse.</p>
+      <div class="wb-section-break"></div>
+      <div class="net-controls"><label for="net-destination">Ziel
+        <select id="net-destination"><option value="printer">Drucker im Heimnetz</option><option value="internet">Webserver im Internet</option></select>
+      </label></div>
+      <div aria-live="polite">
+        <p><strong>Ziel-IP und Netz:</strong> <span id="net-target" class="net-code"></span></p>
+        <ol class="net-route" id="net-route" aria-label="Stationen auf dem Paketweg"></ol>
+        <p id="net-route-note"></p>
+      </div>
+    </div>
+    <figure class="net-figure">
+      <img src="bilder/heimnetz.png" width="1210" height="762" loading="lazy" alt="Das Heimnetz ist über den Heimrouter mit mehreren Routern von Internetanbietern verbunden.">
+      <figcaption>Der Heimrouter verbindet dein lokales Netz mit dem Anschluss zum Anbieter. Im Internet können weitere Router das Paket weiterleiten.</figcaption>
+    </figure>
+    <div class="wb-section-break"></div>
+    <div data-wb-type="order">
+      <script class="wb-config" type="application/json">
+      {
+        "id":"net_paketweg","title":"Ordne die Entscheidungsschritte","hint":"Beginne am Laptop und ende beim nächsten Gerät außerhalb des eigenen Netzes.",
+        "items":[
+          "Der Laptop bestimmt aus der Ziel-IP und seiner Maske die Netz-ID des Ziels.",
+          "Er vergleicht das Ergebnis mit der eigenen Netz-ID und erkennt das fremde Netz.",
+          "Er sendet das Paket an sein Standardgateway im Heimnetz.",
+          "Der Heimrouter leitet das Paket in Richtung Zielnetz weiter."
+        ]
+      }
+      </script>
+    </div>
+    <div class="wb-section-break"></div>
+    <p class="net-panel"><strong>Jetzt hast du gelernt:</strong> Gleiche Netz-ID bedeutet in deinem Beispiel lokale Zustellung. Bei einem anderen Netz schickt der Laptop das Paket zuerst an den Heimrouter.</p>
+  </section>
+
+  <section data-wb-page="6" data-wb-page-title="Transfer und Quellen">
+    <h1>Kann das Tablet den Drucker erreichen?</h1>
+    <p>Die IP-Adresse ist nur der Anfang. Du brauchst die Subnetzmaske, um die Netz-ID zu bestimmen. Daraus leitest du ab, ob das Ziel lokal ist oder ob ein Router übernehmen muss. Prüfe bei der Adressvergabe außerdem, ob es sich um eine Hostadresse handelt.</p>
+    <div class="wb-section-break"></div>
+    <div data-wb-type="heftaufgabe">
+      <script class="wb-config" type="application/json">
+      {
+        "id":"net_schulnetz","title":"Heftaufgabe zum Schulnetz","hint":"Halte zu jeder Entscheidung die passende Netz-ID oder die Rolle der Adresse fest.",
+        "tasks":[
+          {"prompt":"Ein Tablet hat 192.168.10.32/24, der Drucker 192.168.10.81/24. Bestimme beide Netz-IDs. Bleibt der Druckauftrag im selben Subnetz?","hint":"Bei /24 setzt du den letzten Block der IP-Adresse auf 0."},
+          {"prompt":"Der Drucker zieht ins Nachbarnetz und bekommt 192.168.11.81/24. Bestimme die neue Netz-ID. Welche Funktion muss zwischen den beiden Netzen vermitteln, wenn das Drucken erlaubt ist?","hint":"Vergleiche die ersten drei Blöcke mit der Netz-ID des Tablets."},
+          {"prompt":"Jemand möchte dem Tablet im Netz 192.168.10.0/24 die Adresse 192.168.10.255 geben. Erkläre das Problem und nenne eine passende freie Beispieladresse.","hint":"Unterscheide Hostbereich und letzte Adresse des Subnetzes."}
+        ]
+      }
+      </script>
+    </div>
+    <div class="wb-section-break"></div>
+    <div data-wb-type="essay">
+      <script class="wb-config" type="application/json">
+      {
+        "id":"net_transfer","title":"Erkläre einen Ausfall","hint":"Nutze vier bis sechs Sätze und nenne die beteiligten Netzwerkgeräte.",
+        "fields":[{"label":"Deine Erklärung","key":"text","kind":"textarea","prompt":"Dein Laptop ist weiter per WLAN verbunden. Der Drucker 192.168.178.5 ist erreichbar, Webseiten laden jedoch nicht. Erkläre, warum beides zusammen möglich ist, wenn die DSL-Verbindung ausgefallen ist. Beschreibe, welche Aufgaben Access Point, Switch, Router und Modem dabei haben."}]
+      }
+      </script>
+    </div>
+    <div class="wb-section-break"></div>
+    <div data-wb-type="cloze">
+      <script class="wb-config" type="application/json">
+      {
+        "id":"net_abschluss","title":"Abschlusscheck","hint":"Setze die vier passenden Begriffe ein.",
+        "bank":["Subnetzmaske","Netz-ID","Router","Broadcastadresse","SSID"],
+        "segments":[
+          {"t":"text","v":"Die "},{"t":"gap","a":"Subnetzmaske"},{"t":"text","v":" legt fest, welche Bits zum Netzteil gehören. Aus ihr und der IP-Adresse ergibt sich die "},{"t":"gap","a":"Netz-ID"},{"t":"text","v":". Zwischen verschiedenen Netzen vermittelt ein "},{"t":"gap","a":"Router"},{"t":"text","v":". Für eine Nachricht an alle Hosts eines Subnetzes gibt es die "},{"t":"gap","a":"Broadcastadresse"},{"t":"text","v":"."}
+        ]
+      }
+      </script>
+    </div>
+    <div class="wb-section-break"></div>
+    <h2>Weiterforschen &amp; Quellen</h2>
+    <p>Wenn du mehr ausprobieren möchtest, baue in Filius ein Modell mit zwei Netzen. Ändere dort die Maske und beobachte, welche Geräte der Laptop als lokal einstuft. Aufgaben und Anleitungen findest du im <a href="https://www.lernsoftware-filius.de/Begleitmaterial" target="_blank" rel="noopener">Filius-Begleitmaterial</a>.</p>
+    <div class="wb-section-break"></div>
+    <ul>
+      <li>Anna-Marie Lauber, <cite>Lerneinheit C5 – Rechnernetze I: Grundlagen der Kommunikation und Adressierung</cite>, bereitgestelltes PDF. Verwendet wurden besonders die Abschnitte zu Netzgeräten, IP-Adressen, Netz-ID und Subnetzen (PDF-Seiten 4–6, 12–20, 24–29 und 35–58).</li>
+      <li>Bilder aus den bereitgestellten Materialien. Die Geräteübersicht wird im PDF Baeldung zugeschrieben, die Fotos von Hub und Access Point der Computerwoche und die Heimnetz-Grafik dem ADILT Informatik-Grundlagenkurs der Universität Konstanz.</li>
+      <li><a href="https://www.rfc-editor.org/rfc/rfc791.html" target="_blank" rel="noopener">IPv4 (RFC 791)</a>, <a href="https://www.rfc-editor.org/rfc/rfc8200.html" target="_blank" rel="noopener">IPv6 (RFC 8200)</a>, <a href="https://www.rfc-editor.org/rfc/rfc1918.html#section-3" target="_blank" rel="noopener">private IPv4-Adressen (RFC 1918)</a>, <a href="https://www.rfc-editor.org/rfc/rfc4632.html#section-3.1" target="_blank" rel="noopener">Präfixe (RFC 4632)</a> und <a href="https://www.rfc-editor.org/rfc/rfc2131.html" target="_blank" rel="noopener">DHCP (RFC 2131)</a>.</li>
+    </ul>
+    <p>Deine digitalen Antworten findest du unter „Ergebnisse &amp; Abgabe“. Dort kannst du sie als PDF speichern.</p>
+    <div class="wb-section-break"></div>
+  </section>
+</div>
+<script src="../assets/allgemeines_format.js"></script>
+<script>SBLibrary.autoMountAll({storagePrefix:'netzwerke__'});</script>
+<script src="netzwerke-lab.js"></script>
+</body>
+</html>
